@@ -12,7 +12,7 @@
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#060908' : '#f3f6f5');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0f0d0b' : '#f6f2eb');
     if (toggle) toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
   function savedTheme() {
@@ -24,7 +24,17 @@
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      /* Fade colours across instead of snapping. */
+      /* The new look opens in a circle from the switch; older browsers fade colours across. */
+      if (!reduce && document.startViewTransition) {
+        var box = toggle.getBoundingClientRect();
+        root.style.setProperty('--tx', (box.left + box.width / 2) + 'px');
+        root.style.setProperty('--ty', (box.top + box.height / 2) + 'px');
+        root.classList.add('theme-wipe');
+        var wipe = document.startViewTransition(function () { applyTheme(next); });
+        wipe.finished.then(function () { root.classList.remove('theme-wipe'); });
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        return;
+      }
       if (!reduce) {
         root.classList.add('theme-fade');
         setTimeout(function () { root.classList.remove('theme-fade'); }, 600);
@@ -79,15 +89,6 @@
     onTrack();
   }
 
-  /* Hero mouths lean away from the pointer a little (mouse only). */
-  var floaters = document.querySelector('.floaters');
-  if (floaters && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    window.addEventListener('pointermove', function (e) {
-      floaters.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-      floaters.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-    }, { passive: true });
-  }
-
   /* Phones: the download bar shows while neither big download button is on screen. */
   var dock = document.getElementById('dock');
   var ctas = document.querySelectorAll('#hero-cta, #closing-cta');
@@ -105,8 +106,151 @@
     ctas.forEach(function (c) { dio.observe(c); });
   }
 
+  /* Scroll effects, all in one frame loop:
+     - hero: --p goes 0 → 1 over the first screen, so the photo blurs and dims as the page covers it;
+     - zoom: --q grows the middle photo to full screen, --c brings in its words;
+     - full-width photos drift a little slower than the page (--y). */
+  var hero = document.getElementById('hero');
+  var zoom = document.querySelector('.zoom');
+  var stage = zoom && zoom.querySelector('.zoom__stage');
+  var zgrid = zoom && zoom.querySelector('.zoom__grid');
+  var slot = zoom && zoom.querySelector('.zoom__slot');
+  var drifting = document.querySelectorAll('.panel__media img, .payoff__media img, .closing__media img');
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  /* Where the middle slot sits inside the stage, from layout (not transforms). */
+  function measureZoom() {
+    if (!stage || !slot || !zgrid) return;
+    var top = zgrid.offsetTop + slot.offsetTop;
+    var left = zgrid.offsetLeft + slot.offsetLeft;
+    zoom.style.setProperty('--t', top + 'px');
+    zoom.style.setProperty('--l', left + 'px');
+    zoom.style.setProperty('--r', (stage.clientWidth - left - slot.offsetWidth) + 'px');
+    zoom.style.setProperty('--b', (stage.clientHeight - top - slot.offsetHeight) + 'px');
+  }
+
+  var ticking = false;
+  var lastP = -1;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight;
+    if (hero) {
+      var p = clamp01(window.scrollY / vh);
+      if (Math.abs(p - lastP) > 0.001) { hero.style.setProperty('--p', p.toFixed(3)); lastP = p; }
+    }
+    if (zoom) {
+      var zr = zoom.getBoundingClientRect();
+      if (zr.bottom > 0 && zr.top < vh) {
+        var total = zr.height - vh;
+        var raw = total > 0 ? clamp01(-zr.top / total) : 1;
+        zoom.style.setProperty('--q', easeInOut(clamp01((raw - 0.08) / 0.58)).toFixed(4));
+        zoom.style.setProperty('--c', clamp01((raw - 0.62) / 0.24).toFixed(3));
+      }
+    }
+    drifting.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      img.style.setProperty('--y', ((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1));
+    });
+  }
+  function onScrollFx() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  if (!reduce) {
+    measureZoom();
+    window.addEventListener('scroll', onScrollFx, { passive: true });
+    window.addEventListener('resize', function () { measureZoom(); onScrollFx(); });
+    window.addEventListener('load', function () { measureZoom(); onScrollFx(); });
+    frame();
+  }
+
+  /* Features: one item open at a time, its photo on the right. Moves on by itself every
+     few seconds while on screen, until the visitor picks one. */
+  var fItems = document.querySelectorAll('.fi');
+  var fPics = document.querySelectorAll('.feats__media img, .feats__shot img');
+  var fShot = document.querySelector('.feats__shot');
+  if (fItems.length) {
+    var fNow = 0, fTimer = null, fPicked = false, fSeen = false;
+    var showFeat = function (i) {
+      fNow = i;
+      fItems.forEach(function (li, k) {
+        li.classList.toggle('is-on', k === i);
+        li.querySelector('.fi__head').setAttribute('aria-expanded', k === i ? 'true' : 'false');
+      });
+      var hasScreen = false;
+      fPics.forEach(function (img) {
+        var on = Number(img.getAttribute('data-i')) === i;
+        img.classList.toggle('is-on', on);
+        if (on && fShot && fShot.contains(img)) hasScreen = true;
+      });
+      if (fShot) fShot.classList.toggle('is-off', !hasScreen);
+    };
+    var stopFeat = function () { clearInterval(fTimer); fTimer = null; };
+    var runFeat = function () {
+      if (fTimer || fPicked || reduce || !fSeen) return;
+      fTimer = setInterval(function () { showFeat((fNow + 1) % fItems.length); }, 5000);
+    };
+    fItems.forEach(function (li, i) {
+      li.querySelector('.fi__head').addEventListener('click', function () { fPicked = true; stopFeat(); showFeat(i); });
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        fSeen = entries[0].isIntersecting;
+        if (fSeen) runFeat(); else stopFeat();
+      }, { threshold: 0.4 }).observe(document.querySelector('.feats'));
+    }
+  }
+
+  /* Headlines on the home page: wrap each word so it can rise out of its line (styles.css, ".split").
+     The headline keeps its full text as a label for screen readers. */
+  function splitHeadline(h) {
+    var label = '';
+    var n = 0;
+    var last = null;   // the last wrapped piece
+    var gap = true;    // was there a space since it?
+    var wrap = function (node) {
+      var outer = document.createElement('span');
+      var inner = document.createElement('span');
+      outer.className = 'w';
+      inner.style.setProperty('--w', n++);
+      inner.appendChild(node);
+      outer.appendChild(inner);
+      last = inner;
+      gap = false;
+      return outer;
+    };
+    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) {
+        label += node.nodeValue;
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); gap = true; }
+          else if (!gap && last) last.appendChild(document.createTextNode(part)); // "Rusty" + "." stay together
+          else frag.appendChild(wrap(document.createTextNode(part)));
+        });
+        h.replaceChild(frag, node);
+      } else if (node.nodeType === 1 && node.nodeName === 'BR') {
+        label += ' ';
+        gap = true;
+      } else if (node.nodeType === 1) {
+        label += node.getAttribute('alt') || node.textContent || '';
+        var mark = document.createComment('');
+        h.replaceChild(mark, node);
+        h.replaceChild(wrap(node), mark);
+      }
+    });
+    h.setAttribute('aria-label', label.replace(/\s+/g, ' ').trim());
+    h.classList.remove('reveal');
+    h.classList.add('split');
+  }
+  if (!reduce && document.body.classList.contains('home')) {
+    document.querySelectorAll('main h1, main h2').forEach(function (h) {
+      if (!h.closest('.zoom')) splitHeadline(h);
+    });
+  }
+
   /* Scroll reveal: elements with .reveal fade up once. Children of [data-stagger] follow one by one. */
-  var revealTargets = document.querySelectorAll('.reveal, [data-stagger]');
+  var revealTargets = document.querySelectorAll('.reveal, .split, [data-stagger]');
   document.querySelectorAll('[data-stagger]').forEach(function (group) {
     Array.prototype.forEach.call(group.children, function (child, i) {
       child.style.setProperty('--i', i);
@@ -137,12 +281,69 @@
     revealTargets.forEach(function (el) { rio.observe(el); });
   }
 
-  /* Nav gets a frosted look once the page scrolls. */
-  var nav = document.querySelector('.nav');
-  if (nav) {
-    var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+  /* Header: clear over the home page's photo, cream elsewhere; hides while scrolling down,
+     comes back on the way up. The Menu button unrolls the menu over a blurred page. */
+  var head = document.getElementById('site-head');
+  if (head) {
+    var isHome = document.body.classList.contains('home');
+    var menuBtn = head.querySelector('.menu-btn');
+    var menu = document.getElementById('menu');
+    var scrim = head.querySelector('.menu-scrim');
+    var lastY = window.scrollY;
+    var headTick = false;
+    var menuOpen = function () { return head.classList.contains('is-menu'); };
+    var updateHead = function () {
+      headTick = false;
+      var y = window.scrollY;
+      head.classList.toggle('is-clear', isHome && y < 40 && !menuOpen());
+      if (!menuOpen()) {
+        if (y < 140) head.classList.remove('is-hidden');
+        else if (y > lastY + 4) head.classList.add('is-hidden');
+        else if (y < lastY - 4) head.classList.remove('is-hidden');
+      }
+      lastY = y;
+    };
+    window.addEventListener('scroll', function () {
+      if (!headTick) { headTick = true; requestAnimationFrame(updateHead); }
+    }, { passive: true });
+    updateHead();
+
+    /* Underline the link of the part of the page you're in. */
+    var spyLinks = {};
+    head.querySelectorAll('.site-head__links a').forEach(function (a) {
+      var id = (a.getAttribute('href') || '').split('#')[1];
+      if (id && document.getElementById(id)) spyLinks[id] = a;
+    });
+    if (isHome && 'IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (spyLinks[e.target.id]) spyLinks[e.target.id].classList.toggle('is-current', e.isIntersecting);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(spyLinks).forEach(function (id) { spy.observe(document.getElementById(id)); });
+    }
+
+    if (menuBtn && menu) {
+      menu.querySelectorAll('.menu__col li').forEach(function (li, i) { li.style.setProperty('--i', i); });
+      var setMenu = function (open) {
+        head.classList.toggle('is-menu', open);
+        head.classList.remove('is-hidden');
+        root.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menu.inert = !open;
+        updateHead();
+        if (open) {
+          var first = menu.querySelector('a');
+          if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
+        }
+      };
+      menuBtn.addEventListener('click', function () { setMenu(!menuOpen()); });
+      if (scrim) scrim.addEventListener('click', function () { setMenu(false); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuOpen()) { setMenu(false); menuBtn.focus(); }
+      });
+    }
   }
 
   /* Reveal animations (level gauge): start once scrolled into view. */
@@ -161,7 +362,7 @@
     gauges.forEach(function (g) { gio.observe(g); });
   }
 
-  /* Photos: if a file isn't there yet, show its shot brief instead of a broken image. */
+  /* Photos: if a file doesn't load, show the plain tile instead of a broken image. */
   document.querySelectorAll('.photo img').forEach(function (img) {
     function missing() { img.parentElement.classList.add('is-missing'); }
     if (img.complete && img.naturalWidth === 0) missing();
@@ -170,10 +371,10 @@
 
   /* Videos: play only while on screen (saves battery and data).
      With reduced motion, they stay paused and get controls. */
-  var videos = document.querySelectorAll('.phone video');
+  var videos = document.querySelectorAll('.shot video');
   /* The phone shows a drawn call until a real recording has loaded over it. */
   videos.forEach(function (v) {
-    var phone = v.closest('.phone');
+    var phone = v.closest('.shot');
     function ready() { if (phone) phone.classList.add('has-video'); }
     if (v.readyState >= 2) ready(); else v.addEventListener('loadeddata', ready);
   });
