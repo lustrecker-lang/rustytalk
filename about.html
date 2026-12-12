@@ -13,7 +13,7 @@
   <meta property="og:image" content="rusty_appicon.png">
   <link rel="icon" type="image/png" href="rusty_appicon.png">
   <link rel="apple-touch-icon" href="art/touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261213">
+  <link rel="stylesheet" href="styles.css?v=20261214">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -143,6 +143,32 @@
       </div>
     </section>
 
+    <!-- The founder. Photo: save it as photos/founder.jpg (upright, 4:5) and swap the <span> for
+         <img src="photos/founder.jpg" alt="Luiz Strecker" loading="lazy">. -->
+    <section class="sect founder" id="founder" aria-labelledby="founder-title">
+      <div class="founder__photo reveal reveal--scale"><span aria-hidden="true">L</span></div>
+      <div>
+        <h2 id="founder-title" class="reveal">From the founder</h2>
+        <div class="founder__words reveal" style="--i:1">
+          <p>I wanted a language teacher in my pocket. Someone who knows my life, remembers what we talked about, and calls me when I’d never get round to calling them.</p>
+          <p>Someone who gets me talking, and never makes me feel bad for missing a day. So I’m building Rusty.</p>
+        </div>
+        <p class="founder__name reveal" style="--i:2"><strong>Luiz Strecker</strong><span>Founder</span></p>
+      </div>
+    </section>
+
+    <!-- The team, ready for when there are people to show: fill in the cards and take away this line and the closing
+         one below.
+    <section class="sect team" id="team" aria-labelledby="team-title">
+      <h2 id="team-title" class="reveal">The team</h2>
+      <ul class="team__list" data-stagger>
+        <li><div class="team__photo"><span aria-hidden="true">A</span></div><h3>Name</h3><p>What they do</p></li>
+        <li><div class="team__photo"><span aria-hidden="true">B</span></div><h3>Name</h3><p>What they do</p></li>
+        <li><div class="team__photo"><span aria-hidden="true">C</span></div><h3>Name</h3><p>What they do</p></li>
+      </ul>
+    </section>
+    The team ends here. -->
+
     <section class="sect faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="reveal">Questions people ask</h2>
       <div class="faq__list reveal" style="--i:1">
@@ -256,6 +282,6 @@
     <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
   </footer>
 
-  <script src="script.js?v=20261213"></script>
+  <script src="script.js?v=20261214"></script>
 </body>
 </html>

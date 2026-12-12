@@ -397,12 +397,17 @@
    server, which keeps them for us to read. Nothing is sent until the visitor presses the button. */
 (function () {
   var ENDPOINT = 'https://europe-west1-acquired-app.cloudfunctions.net/lead';
+  /* Cloudflare Turnstile keeps robots out. This is the public key; the secret one is on the server. On localhost
+     it's Cloudflare's own test key, which always says yes. */
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var SITE_KEY = LOCAL ? '1x00000000000000000000BB' : '0x4AAAAAAGsQnla4k2AIkXPq';
   var forms = document.querySelectorAll('form[data-lead]');
   if (!forms.length || !window.fetch || !window.FormData) return;
   var SORRY = {
     email: 'That email doesn’t look right. Could you check it?',
     missing: 'Please fill in the fields that aren’t marked optional.',
-    limit: 'That’s a lot from one place today. Please write to support@rusty.talk instead.'
+    limit: 'That’s a lot from one place today. Please write to support@rusty.talk instead.',
+    check: 'We couldn’t check that you’re a person. Please try again, or write to support@rusty.talk.'
   };
   var FAILED = 'That didn’t go through. Please try again, or write to support@rusty.talk.';
 
@@ -418,8 +423,68 @@
     return out;
   }
 
+  /* Turnstile is fetched when someone starts on a form, so a visit that only reads never loads it. */
+  var turnstile;
+  function loadTurnstile() {
+    if (!turnstile) {
+      turnstile = new Promise(function (ok, no) {
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        s.async = true;
+        s.onload = function () { if (window.turnstile) ok(window.turnstile); else no(new Error('check')); };
+        s.onerror = function () { turnstile = null; s.remove(); no(new Error('check')); };
+        document.head.appendChild(s);
+      });
+      turnstile.catch(function () {});
+    }
+    return turnstile;
+  }
+
+  /* One token per send: they work once. Nearly everyone is checked without seeing anything; when Cloudflare isn't
+     sure it shows a box to tick, and then we wait for them. */
+  function checker(form) {
+    var box = document.createElement('div');
+    box.className = 'form__check';
+    form.querySelector('.form__foot').before(box);
+    var id = null;
+    var waiting = null;
+    function settle(token) {
+      if (!waiting) return;
+      clearTimeout(waiting.timer);
+      var w = waiting;
+      waiting = null;
+      if (token) w.ok(token); else w.no(new Error('check'));
+    }
+    return function () {
+      return loadTurnstile().then(function (t) {
+        return new Promise(function (ok, no) {
+          waiting = { ok: ok, no: no, timer: setTimeout(function () { settle(''); }, 15000) };
+          if (id === null) {
+            id = t.render(box, {
+              sitekey: SITE_KEY,
+              action: form.getAttribute('data-lead'),
+              execution: 'execute',
+              appearance: 'interaction-only',
+              'response-field': false,
+              theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+              callback: settle,
+              'error-callback': function () { settle(''); return true; },
+              'timeout-callback': function () { settle(''); },
+              'before-interactive-callback': function () { if (waiting) clearTimeout(waiting.timer); }
+            });
+          } else {
+            t.reset(id);
+          }
+          t.execute(id);
+        });
+      });
+    };
+  }
+
   forms.forEach(function (form) {
     var error = form.querySelector('.form__error');
+    var getToken = checker(form);
+    form.addEventListener('focusin', loadTurnstile, { once: true });
     var done = form.querySelector('.form__done');
     /* "Another language" opens a field to name it. */
     var pick = form.querySelector('select[name="language"]');
@@ -448,7 +513,11 @@
       if (missing) { fail('missing'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email || '')) { fail('email'); return; }
       form.classList.add('is-sending');
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      getToken()
+        .then(function (token) {
+          lead.check = token;
+          return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+        })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             if (!r.ok || !j.ok) throw new Error(j.error || 'failed');

@@ -1577,6 +1577,29 @@ html.menu-open { overflow: hidden; }
 .band p { max-width: 48ch; margin: 1.5rem auto 0; font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: rgba(243, 237, 228, 0.7); }
 .band + .sect { padding-top: var(--section); }
 
+/* About us: the founder, and the team when there is one */
+.founder { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: clamp(28px, 6.5vw, 96px); align-items: center; }
+.founder h2, .team h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.founder__photo, .team__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--green-soft);
+}
+.founder__photo span, .team__photo span { font-family: var(--serif); font-size: clamp(4rem, 9vw, 7rem); line-height: 1; color: var(--green); }
+.founder__photo img, .team__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.founder__words { max-width: 34ch; margin-top: clamp(16px, 2.2vw, 26px); font-family: var(--serif); font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.4; letter-spacing: -0.01em; }
+.founder__words p + p { margin-top: 0.9em; }
+.founder__name { display: grid; gap: 2px; margin-top: clamp(20px, 2.6vw, 30px); }
+.founder__name span, .team p { color: var(--muted); }
+.team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: clamp(22px, 3vw, 40px); }
+.team__list h3 { margin-top: 14px; }
+
+/* Where Cloudflare's "are you a person" box goes, on the rare visit it's needed */
+.form__check:empty { display: none; }
+
 /* Rows that lead somewhere */
 .rows { margin-top: clamp(14px, 2.2vw, 26px); }
 .rows li + li { border-top: 1px solid var(--hair); }
@@ -1697,7 +1720,8 @@ html.menu-open { overflow: hidden; }
 .waitlist .form { margin-top: clamp(22px, 3vw, 34px); }
 
 @media (max-width: 900px) {
-  .duo, .faq, .ask { grid-template-columns: 1fr; }
+  .duo, .faq, .ask, .founder { grid-template-columns: 1fr; }
+  .founder__photo { width: min(220px, 58%); }
   .duo--flip > :first-child { order: 0; }
   .duo__media { aspect-ratio: 4 / 3; }
   .duo__shot { right: 5%; bottom: -8%; width: 28%; }
