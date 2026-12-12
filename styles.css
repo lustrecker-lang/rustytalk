@@ -1579,10 +1579,10 @@ html.menu-open { overflow: hidden; }
 .band p { max-width: 48ch; margin: 1.5rem auto 0; font-size: clamp(1.02rem, 1.5vw, 1.18rem); color: rgba(243, 237, 228, 0.7); }
 .band + .sect { padding-top: var(--section); }
 
-/* About us: the founder, and the team when there is one */
+/* About us: the founder */
 .founder { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: clamp(28px, 6.5vw, 96px); align-items: center; }
-.founder h2, .team h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
-.founder__photo, .team__photo {
+.founder h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.founder__photo {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
@@ -1590,14 +1590,144 @@ html.menu-open { overflow: hidden; }
   overflow: hidden;
   background: var(--green-soft);
 }
-.founder__photo span, .team__photo span { font-family: var(--serif); font-size: clamp(4rem, 9vw, 7rem); line-height: 1; color: var(--green); }
-.founder__photo img, .team__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.founder__photo span { font-family: var(--serif); font-size: clamp(4rem, 9vw, 7rem); line-height: 1; color: var(--green); }
+.founder__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .founder__words { max-width: 34ch; margin-top: clamp(16px, 2.2vw, 26px); font-family: var(--serif); font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.4; letter-spacing: -0.01em; }
 .founder__words p + p { margin-top: 0.9em; }
 .founder__name { display: grid; gap: 2px; margin-top: clamp(20px, 2.6vw, 30px); }
-.founder__name span, .team p { color: var(--muted); }
-.team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: clamp(22px, 3vw, 40px); }
-.team__list h3 { margin-top: 14px; }
+.founder__name span { color: var(--muted); }
+
+/* People, as big portraits on a dark band: the team, the language experts. The plus opens each person's story over their own photo. */
+.people { padding: var(--section) 0; color: var(--cream-ink); background: var(--ink-warm); }
+:root[data-theme="dark"] .people { background: var(--night-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .people { background: var(--night-2); } }
+.people + .sect { padding-top: var(--section); }
+.people h2 { padding: 0 var(--pad); text-align: center; font-size: clamp(1.9rem, 4vw, 3rem); }
+.people__lede { max-width: 40ch; margin: 0.9rem auto 0; padding: 0 var(--pad); text-align: center; color: rgba(243, 237, 228, 0.7); }
+/* Under a page's top photo it becomes a card of the same shape */
+.people--card { width: calc(100% - 2 * clamp(10px, 2vw, 24px)); max-width: 1680px; margin: clamp(10px, 2vw, 24px) auto 0; border-radius: var(--radius); }
+.person__bio .person__line { margin: 8px 0 1.2em; color: #fff; }
+.people__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+  max-width: calc(var(--wrap) + 120px);
+  margin: clamp(24px, 3.6vw, 48px) auto 0;
+  padding: 0 var(--pad);
+}
+.person {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 3 / 4;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: var(--radius);
+  color: #fff;
+  background: linear-gradient(165deg, #5b4c3e, #362b22 70%);
+}
+.person__photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1.1s var(--ease); }
+/* The photo melts into a blur under the name */
+.person::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(27, 20, 14, 0.78), rgba(27, 20, 14, 0.3) 60%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent);
+  mask-image: linear-gradient(0deg, #000 45%, transparent);
+}
+.person__name { font-size: clamp(1.4rem, 2vw, 1.7rem); line-height: 1.15; }
+.person__line { max-width: 34ch; margin-top: 8px; font-size: 0.95rem; line-height: 1.45; color: rgba(255, 255, 255, 0.86); }
+.person__name, .person__line { transition: opacity 0.3s ease, transform 0.6s var(--ease); }
+.person__more { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.person__more:focus-visible { outline: none; }
+.person__more:focus-visible .person__plus { outline: 2px solid #fff; outline-offset: 3px; }
+.person__plus { position: absolute; top: clamp(14px, 1.5vw, 18px); right: clamp(14px, 1.5vw, 18px); width: 44px; height: 44px; border-radius: 50%; color: var(--ink-warm); background: var(--cream); transition: transform 0.6s var(--ease); }
+.person__plus::before, .person__plus::after { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 1.5px; margin: -0.75px 0 0 -7px; border-radius: 2px; background: currentColor; }
+.person__plus::after { transform: rotate(90deg); }
+.person__bio {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(74px, 6.4vw, 84px) clamp(20px, 2.2vw, 28px) 28px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(44, 34, 26, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(130%);
+  backdrop-filter: blur(26px) saturate(130%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s 0.4s;
+}
+.person__bio > * { transform: translateY(14px); transition: transform 0.6s var(--ease); }
+.person__bio h3 { font-size: clamp(1.4rem, 2vw, 1.7rem); line-height: 1.15; color: #fff; }
+.person__bio h4 { margin-top: 1.3em; font-family: var(--font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; color: #fff; }
+.person__bio ul { margin-top: 0.4em; padding-left: 1.1em; list-style: disc; }
+.person__bio p + p { margin-top: 0.8em; }
+.person__bio a { color: #fff; }
+.person.is-open .person__bio { opacity: 1; visibility: visible; transition: opacity 0.4s ease; }
+.person.is-open .person__bio > * { transform: none; }
+.person.is-open .person__plus { transform: rotate(135deg); }
+.person.is-open .person__photo { transform: scale(1.05); }
+.person.is-open > .person__name, .person.is-open > .person__line { opacity: 0; transform: translateY(-10px); }
+/* Open: only the round button closes it, so the story can be scrolled and its links used */
+.person.is-open .person__more { inset: 0 0 auto auto; width: 76px; height: 76px; }
+@media (hover: hover) {
+  .person:not(.is-open):hover .person__photo { transform: scale(1.03); }
+  .person:not(.is-open):hover .person__plus { transform: rotate(90deg); }
+}
+@media (max-width: 860px) {
+  /* Phones and small tablets: one row that slides sideways, the next card peeking in */
+  .people__list { display: flex; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+  .people__list::-webkit-scrollbar { display: none; }
+  .person { flex: 0 0 min(80vw, 340px); scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .person__photo, .person__plus, .person__name, .person__line, .person__bio, .person__bio > * { transition: none !important; }
+}
+
+/* Language experts: the longer list. A small portrait, a name, a language and what they bring. */
+.roster { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); gap: clamp(24px, 6vw, 88px); align-items: start; }
+.roster h2, .join h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.roster .lede { margin-left: 0; }
+.roster__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.6vw, 36px); }
+.roster__list > li { display: grid; grid-template-columns: clamp(84px, 8.6vw, 108px) 1fr; gap: 16px; align-items: start; padding: 16px 0; }
+.roster__list > li + li { border-top: 1px solid var(--hair); }
+.roster__list > li:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+.roster__photo { aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--ink) 8%, var(--bg)); }
+.roster__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 0.9s var(--ease); }
+.roster__list > li:hover .roster__photo img { transform: scale(1.05); }
+.roster h3 { margin-top: 4px; font-size: 1.22rem; }
+.roster__lang { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 0.94rem; }
+.roster__lang img { width: 20px; height: 20px; }
+.roster__facts { margin-top: 10px; font-size: 0.94rem; line-height: 1.45; color: var(--muted); }
+
+/* A photo with a glass card on it, in the same frame as a page's top photo */
+.phero--card { align-items: center; min-height: min(84svh, 720px); margin-top: 0; padding: clamp(14px, 4.4vw, 64px); }
+.phero--card .phero__media::after { background: rgba(14, 10, 6, 0.12); }
+.phero--card .panel__card { position: relative; width: 100%; }
+
+/* Language experts: the closing invitation */
+.join { text-align: center; }
+.join h2 { max-width: 17ch; margin: 0 auto; }
+.join__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; margin-top: 1.8rem; }
+.join__actions a:not(.btn) { text-decoration-color: var(--green); text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .roster { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .roster__list { grid-template-columns: 1fr; }
+  .roster__list > li:nth-child(2) { border-top: 1px solid var(--hair); padding-top: 16px; }
+  .phero--card { align-items: flex-end; min-height: 0; padding: 38svh 10px 10px; }
+}
 
 /* Where Cloudflare's "are you a person" box goes, on the rare visit it's needed */
 .form__check:empty { display: none; }
@@ -1753,7 +1883,6 @@ html.menu-open { overflow: hidden; }
   .phero__media::after { background: linear-gradient(0deg, rgba(14, 10, 6, 0.8) 0%, rgba(14, 10, 6, 0.36) 55%, rgba(14, 10, 6, 0.05) 82%); }
   .phero .btn { width: 100%; max-width: 360px; text-align: center; }
   .form__row { grid-template-columns: 1fr; gap: 16px; }
-  .team__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .form__foot .btn { width: 100%; }
   .cards { grid-template-columns: 1fr; }
   .duo__shot { width: 34%; }

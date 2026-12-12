@@ -13,7 +13,7 @@
   <meta property="og:image" content="rusty_appicon.png">
   <link rel="icon" type="image/png" href="rusty_appicon.png">
   <link rel="apple-touch-icon" href="art/touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261216">
+  <link rel="stylesheet" href="styles.css?v=20261218">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -74,6 +74,7 @@
             <p class="menu__label">Company</p>
             <ul>
               <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
               <li><a href="affiliates.html">Affiliates</a></li>
               <li><a href="about.html#contact">Contact us</a></li>
               <li><a href="privacy.html">Privacy</a></li>
@@ -157,15 +158,37 @@
       </div>
     </section>
 
-    <!-- The team. To add someone: save their photo in photos/ (upright, 4:5), then fill in a card like this:
-         <li><div class="team__photo"><img src="photos/name.jpg" alt="Their name" loading="lazy"></div><h3>Their name</h3><p>What they do</p></li>
-         One <li> per person; add or remove as many as you like. -->
-    <section class="sect team" id="team" aria-labelledby="team-title">
+    <!-- The team. One <li class="person"> per person; add or remove as many as you like.
+         Photo: save it in photos/ (upright, 3:4, face in the upper half) and add it as the card's first line:
+         <img class="person__photo" src="photos/name.jpg" alt="" loading="lazy">
+         Then fill in the name (twice: the title and the button), the role and the story. -->
+    <section class="people" id="team" aria-labelledby="team-title">
       <h2 id="team-title" class="reveal">The team</h2>
-      <ul class="team__list" data-stagger>
-        <li><div class="team__photo"></div><h3>Name to come</h3><p>Role to come</p></li>
-        <li><div class="team__photo"></div><h3>Name to come</h3><p>Role to come</p></li>
-        <li><div class="team__photo"></div><h3>Name to come</h3><p>Role to come</p></li>
+      <ul class="people__list" data-stagger>
+        <li class="person">
+          <h3 class="person__name">Name to come</h3>
+          <p class="person__line">Role to come</p>
+          <button class="person__more" type="button" aria-expanded="false" aria-controls="person-1"><span class="person__plus" aria-hidden="true"></span><span class="visually-hidden">More about Name to come</span></button>
+          <div class="person__bio" id="person-1" inert>
+            <p>Their story to come.</p>
+          </div>
+        </li>
+        <li class="person">
+          <h3 class="person__name">Name to come</h3>
+          <p class="person__line">Role to come</p>
+          <button class="person__more" type="button" aria-expanded="false" aria-controls="person-2"><span class="person__plus" aria-hidden="true"></span><span class="visually-hidden">More about Name to come</span></button>
+          <div class="person__bio" id="person-2" inert>
+            <p>Their story to come.</p>
+          </div>
+        </li>
+        <li class="person">
+          <h3 class="person__name">Name to come</h3>
+          <p class="person__line">Role to come</p>
+          <button class="person__more" type="button" aria-expanded="false" aria-controls="person-3"><span class="person__plus" aria-hidden="true"></span><span class="visually-hidden">More about Name to come</span></button>
+          <div class="person__bio" id="person-3" inert>
+            <p>Their story to come.</p>
+          </div>
+        </li>
       </ul>
     </section>
 
@@ -256,6 +279,7 @@
           <p class="site-foot__label">Company</p>
           <ul>
             <li><a href="about.html" aria-current="page">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
             <li><a href="affiliates.html">Affiliates</a></li>
             <li><a href="about.html#contact">Contact us</a></li>
             <li><a href="index.html#pricing">Invite-only: how it works</a></li>
@@ -282,6 +306,6 @@
     <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
   </footer>
 
-  <script src="script.js?v=20261216"></script>
+  <script src="script.js?v=20261218"></script>
 </body>
 </html>

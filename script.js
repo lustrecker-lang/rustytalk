@@ -552,3 +552,34 @@
     });
   });
 })();
+
+/* People cards (the team, the language experts): the plus opens a person's story over their photo, one at a time. */
+(function () {
+  var cards = document.querySelectorAll('.person');
+  function set(card, open) {
+    card.classList.toggle('is-open', open);
+    card.querySelector('.person__more').setAttribute('aria-expanded', open ? 'true' : 'false');
+    card.querySelector('.person__bio').inert = !open;
+  }
+  cards.forEach(function (card) {
+    /* The name and the line lead the story too, so they're written once in the page and copied here. */
+    var bio = card.querySelector('.person__bio');
+    var name = document.createElement('h3');
+    name.textContent = card.querySelector('.person__name').textContent;
+    var line = document.createElement('p');
+    line.className = 'person__line';
+    line.textContent = card.querySelector('.person__line').textContent;
+    bio.insertBefore(line, bio.firstChild);
+    bio.insertBefore(name, line);
+    card.querySelector('.person__more').addEventListener('click', function () {
+      var open = !card.classList.contains('is-open');
+      cards.forEach(function (other) { set(other, other === card && open); });
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && card.classList.contains('is-open')) {
+        set(card, false);
+        card.querySelector('.person__more').focus();
+      }
+    });
+  });
+})();
