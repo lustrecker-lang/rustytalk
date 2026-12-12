@@ -121,6 +121,8 @@ body::before {
     radial-gradient(70vmax 60vmax at 8% -12%, var(--wash-a), transparent 62%),
     radial-gradient(70vmax 60vmax at 96% 104%, var(--wash-b), transparent 62%);
 }
+/* Only the home page, whose photo fills the top, keeps the green corner. Elsewhere it sat right under the cream bar and showed an edge. */
+body:not(.home)::before { background: radial-gradient(70vmax 60vmax at 96% 104%, var(--wash-b), transparent 62%); }
 h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { max-width: 100%; }
