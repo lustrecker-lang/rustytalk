@@ -1733,6 +1733,7 @@ html.menu-open { overflow: hidden; }
   .phero__media::after { background: linear-gradient(0deg, rgba(14, 10, 6, 0.8) 0%, rgba(14, 10, 6, 0.36) 55%, rgba(14, 10, 6, 0.05) 82%); }
   .phero .btn { width: 100%; max-width: 360px; text-align: center; }
   .form__row { grid-template-columns: 1fr; gap: 16px; }
+  .team__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .form__foot .btn { width: 100%; }
   .cards { grid-template-columns: 1fr; }
   .duo__shot { width: 34%; }
