@@ -448,6 +448,7 @@
     form.querySelector('.form__foot').before(box);
     var id = null;
     var waiting = null;
+    var tell = function () {};
     function settle(token) {
       if (!waiting) return;
       clearTimeout(waiting.timer);
@@ -455,7 +456,9 @@
       waiting = null;
       if (token) w.ok(token); else w.no(new Error('check'));
     }
-    return function () {
+    /* onAsk(true) when the box shows and they have to tick it, onAsk(false) once they have. */
+    return function (onAsk) {
+      tell = onAsk;
       return loadTurnstile().then(function (t) {
         return new Promise(function (ok, no) {
           waiting = { ok: ok, no: no, timer: setTimeout(function () { settle(''); }, 15000) };
@@ -470,7 +473,8 @@
               callback: settle,
               'error-callback': function () { settle(''); return true; },
               'timeout-callback': function () { settle(''); },
-              'before-interactive-callback': function () { if (waiting) clearTimeout(waiting.timer); }
+              'before-interactive-callback': function () { if (waiting) clearTimeout(waiting.timer); box.classList.add('is-asking'); tell(true); },
+              'after-interactive-callback': function () { box.classList.remove('is-asking'); tell(false); }
             });
           } else {
             t.reset(id);
@@ -494,6 +498,21 @@
       pick.addEventListener('change', sync);
       sync();
     }
+    /* What the button says while it works; '' puts its own words back. It keeps its width, so nothing jumps. */
+    var button = form.querySelector('button[type="submit"]');
+    var words = button.innerHTML;
+    function busy(text) {
+      if (!text) {
+        button.innerHTML = words;
+        button.style.minWidth = '';
+        button.removeAttribute('aria-busy');
+        return;
+      }
+      if (!button.style.minWidth) button.style.minWidth = button.offsetWidth + 'px';
+      button.setAttribute('aria-busy', 'true');
+      button.innerHTML = '<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span role="status"></span>';
+      button.lastChild.textContent = text;
+    }
     function fail(code) {
       error.textContent = SORRY[code] || FAILED;
       error.hidden = false;
@@ -513,7 +532,8 @@
       if (missing) { fail('missing'); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email || '')) { fail('email'); return; }
       form.classList.add('is-sending');
-      getToken()
+      busy('Sending…');
+      getToken(function (asking) { busy(asking ? 'Tick the box above' : 'Sending…'); })
         .then(function (token) {
           lead.check = token;
           return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
@@ -528,7 +548,7 @@
           if (done) done.focus({ preventScroll: true });
         })
         .catch(function (err) { fail(err && err.message); })
-        .then(function () { form.classList.remove('is-sending'); });
+        .then(function () { form.classList.remove('is-sending'); busy(''); });
     });
   });
 })();
