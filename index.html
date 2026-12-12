@@ -15,7 +15,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png">
   <link rel="apple-touch-icon" href="art/touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="stylesheet" href="styles.css?v=20261213">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -73,9 +73,11 @@
             </ul>
           </div>
           <div class="menu__col">
-            <p class="menu__label">Help</p>
+            <p class="menu__label">Company</p>
             <ul>
-              <li><a href="mailto:support@rusty.talk">Contact us</a></li>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="affiliates.html">Affiliates</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
               <li><a href="privacy.html">Privacy</a></li>
               <li><a href="terms.html">Terms</a></li>
             </ul>
@@ -361,7 +363,7 @@
         <li class="lang lang--next">
           <h3>Yours next?</h3>
           <p>Tell us which language you’re waiting for.</p>
-          <a href="mailto:support@rusty.talk?subject=Please%20add%20my%20language">Ask for it</a>
+          <a href="#waitlist">Ask for it</a>
         </li>
       </ul>
     </section>
@@ -386,7 +388,7 @@
     </section>
 
     <!-- Who it's for: a half-circle level gauge, A1 to B2 highlighted -->
-    <section class="fit" aria-labelledby="fit-title">
+    <section class="fit" id="fit" aria-labelledby="fit-title">
       <h2 id="fit-title" class="reveal">Built for A1 to B2.</h2>
       <p class="lede reveal" style="--i:1">Past your first words, not yet fluent. That’s where talking helps the most.</p>
 
@@ -505,7 +507,37 @@
           </tbody>
         </table>
       </div>
-      <p class="small reveal">Rusty is invite-only for now: start with a code from a member, or join the waiting list in the app. Prices in US dollars; the App Store shows your local price. Pro renews every month until you cancel.</p>
+      <p class="small reveal">Rusty is invite-only for now: start with a code from a member, or <a href="#waitlist">join the waiting list</a>. Prices in US dollars; the App Store shows your local price. Pro renews every month until you cancel.</p>
+    </section>
+
+    <!-- No code yet: the waiting list. Sent to the server by script.js (form[data-lead]). -->
+    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+      <h2 id="waitlist-title" class="reveal">No code yet?</h2>
+      <p class="lede reveal" style="--i:1">Rusty is full right now. Leave your email and we’ll write to you when a place opens.</p>
+      <form class="form glass reveal" style="--i:2" data-lead="waitlist" novalidate>
+        <div class="form__body">
+          <div class="form__row">
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="you@example.com"></label>
+            <label class="field"><span>Language you want to speak</span>
+              <span class="field__select"><select name="language" required>
+                <option value="Russian">Russian</option>
+                <option value="German">German</option>
+                <option value="Mandarin">Mandarin</option>
+                <option value="other">Another language</option>
+              </select></span>
+            </label>
+          </div>
+          <label class="field" data-other hidden><span>Which one?</span><input type="text" name="otherLanguage" maxlength="60" placeholder="Spanish, Arabic, Japanese…"></label>
+          <label class="form__hp" aria-hidden="true">Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
+          <div class="form__foot">
+            <p class="form__note">We’ll only use it to write to you about your place. <a href="privacy.html">Privacy policy</a></p>
+            <button class="btn" type="submit">Join the waiting list</button>
+          </div>
+          <p class="form__error" role="alert" hidden></p>
+        </div>
+        <div class="form__done" tabindex="-1"><svg class="form__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>You’re on the list.</h3><p>We’ll write to you when a place opens.</p></div>
+      </form>
+      <noscript><p class="small">Or write to <a href="mailto:support@rusty.talk">support@rusty.talk</a>.</p></noscript>
     </section>
 
     <!-- Closing: one more full-width photo -->
@@ -516,7 +548,7 @@
       <div class="closing__inner">
         <h2 class="reveal">Stop studying.<br>Start speaking.</h2>
         <a class="btn btn--light btn--store btn--lg reveal" id="closing-cta" style="--i:1" href="#"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Download on the App Store</a>
-        <p class="small reveal" style="--i:2">For iPhone · Invite-only for now. Got a code from a friend? You’re in. No code? Join the waiting list in the app.</p>
+        <p class="small reveal" style="--i:2">For iPhone · Invite-only for now. Got a code from a friend? You’re in. No code? <a href="#waitlist">Join the waiting list</a>.</p>
       </div>
     </section>
     </div>
@@ -542,9 +574,11 @@
           </ul>
         </div>
         <div>
-          <p class="site-foot__label">Help</p>
+          <p class="site-foot__label">Company</p>
           <ul>
-            <li><a href="mailto:support@rusty.talk">Contact us</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="affiliates.html">Affiliates</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
             <li><a href="#pricing">Invite-only: how it works</a></li>
           </ul>
         </div>
@@ -576,6 +610,6 @@
     <a class="btn btn--small btn--store" href="#" tabindex="-1"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Get</a>
   </div>
 
-  <script src="script.js?v=20261212"></script>
+  <script src="script.js?v=20261213"></script>
 </body>
 </html>

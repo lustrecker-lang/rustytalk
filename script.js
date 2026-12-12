@@ -392,3 +392,74 @@
     videos.forEach(function (v) { io.observe(v); });
   }
 })();
+
+/* Forms that send us something (the waiting list, an affiliate application, a message): posted to the
+   server, which keeps them for us to read. Nothing is sent until the visitor presses the button. */
+(function () {
+  var ENDPOINT = 'https://europe-west1-acquired-app.cloudfunctions.net/lead';
+  var forms = document.querySelectorAll('form[data-lead]');
+  if (!forms.length || !window.fetch || !window.FormData) return;
+  var SORRY = {
+    email: 'That email doesn’t look right. Could you check it?',
+    missing: 'Please fill in the fields that aren’t marked optional.',
+    limit: 'That’s a lot from one place today. Please write to support@rusty.talk instead.'
+  };
+  var FAILED = 'That didn’t go through. Please try again, or write to support@rusty.talk.';
+
+  /* Where the visitor came from, if the link said so (utm_source and friends). */
+  function campaign() {
+    var out = {};
+    try {
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        var m = /^utm_(source|medium|campaign)$/.exec(k);
+        if (m && v) out[m[1]] = v.slice(0, 100);
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  forms.forEach(function (form) {
+    var error = form.querySelector('.form__error');
+    var done = form.querySelector('.form__done');
+    /* "Another language" opens a field to name it. */
+    var pick = form.querySelector('select[name="language"]');
+    var other = form.querySelector('[data-other]');
+    if (pick && other) {
+      var sync = function () { other.hidden = pick.value !== 'other'; };
+      pick.addEventListener('change', sync);
+      sync();
+    }
+    function fail(code) {
+      error.textContent = SORRY[code] || FAILED;
+      error.hidden = false;
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.classList.contains('is-sending')) return;
+      error.hidden = true;
+      var lead = { kind: form.getAttribute('data-lead'), page: location.pathname, referrer: (document.referrer || '').slice(0, 300), campaign: campaign(), locale: navigator.language || '', fields: {} };
+      new FormData(form).forEach(function (v, k) {
+        v = String(v).trim();
+        if (k === 'name' || k === 'email' || k === 'message' || k === 'hp') lead[k] = v;
+        else if (v) lead.fields[k] = v;
+      });
+      if (other && other.hidden) delete lead.fields.otherLanguage;
+      var missing = Array.prototype.some.call(form.querySelectorAll('[required]'), function (el) { return !el.closest('[hidden]') && !el.value.trim(); });
+      if (missing) { fail('missing'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email || '')) { fail('email'); return; }
+      form.classList.add('is-sending');
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || !j.ok) throw new Error(j.error || 'failed');
+          });
+        })
+        .then(function () {
+          form.classList.add('is-done');
+          if (done) done.focus({ preventScroll: true });
+        })
+        .catch(function (err) { fail(err && err.message); })
+        .then(function () { form.classList.remove('is-sending'); });
+    });
+  });
+})();
