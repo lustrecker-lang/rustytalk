@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="195 196 634 634" width="512" height="512">
+  <defs>
+    <clipPath id="flag-silhouette">
+      <path d="M 252 376 C 252 358, 265 350.5, 284 344 C 360 318, 440 318, 512 342 C 584 366, 664 366, 740 340 C 759 333.5, 772 354, 772 372 L 772 650 C 772 668, 759 675.5, 740 682 C 664 708, 584 708, 512 684 C 440 660, 360 660, 284 686 C 265 692.5, 252 672, 252 654 Z" />
+    </clipPath>
+    <clipPath id="fold-region">
+      <path d="M 532 300 C 512 430, 522 580, 502 730 L 795 730 L 795 300 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="german-flag" clip-path="url(#flag-silhouette)">
+    <g id="flag-main-stripes">
+      <path id="stripe-black" fill="#2A2520" d="M 230 300 L 795 300 L 795 454 C 664 480, 584 480, 512 456 C 440 432, 360 432, 230 462 Z" />
+      <path id="stripe-red" fill="#CA564B" d="M 230 458 C 360 432, 440 432, 512 456 C 584 480, 664 480, 795 454 L 795 568 C 664 594, 584 594, 512 570 C 440 546, 360 546, 230 576 Z" />
+      <path id="stripe-yellow" fill="#F5CC5E" d="M 230 572 C 360 546, 440 546, 512 570 C 584 594, 664 594, 795 568 L 795 730 L 230 730 Z" />
+    </g>
+
+    <g id="flag-fold-depth" clip-path="url(#fold-region)">
+      <path id="stripe-black-dark" fill="#1B1814" d="M 230 300 L 795 300 L 795 454 C 664 480, 584 480, 512 456 C 440 432, 360 432, 230 462 Z" />
+      <path id="stripe-red-dark" fill="#B0443A" d="M 230 458 C 360 432, 440 432, 512 456 C 584 480, 664 480, 795 454 L 795 568 C 664 594, 584 594, 512 570 C 440 546, 360 546, 230 576 Z" />
+      <path id="stripe-yellow-dark" fill="#DFAF40" d="M 230 572 C 360 546, 440 546, 512 570 C 584 594, 664 594, 795 568 L 795 730 L 230 730 Z" />
+    </g>
+  </g>
+</svg>
