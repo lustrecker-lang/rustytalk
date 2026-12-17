@@ -718,3 +718,67 @@
   pick.addEventListener('change', show);
   show(); /* a browser going back keeps what was picked */
 })();
+
+/* Works with how you already learn: pick an app, and see the two together. Arrow keys move between them. */
+(function () {
+  var tabs = document.querySelectorAll('.pairing [role="tab"]');
+  if (!tabs.length) return;
+  /* The week, drawn from the days: the app on top, Rusty underneath. */
+  document.querySelectorAll('.week').forEach(function (week) {
+    var app = week.getAttribute('data-app').split(','), rusty = week.getAttribute('data-rusty').split(',');
+    var n = 0;
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (letter, day) {
+      var col = document.createElement('div');
+      var name = document.createElement('b');
+      name.textContent = letter;
+      col.appendChild(name);
+      [[app, week.getAttribute('data-icon')], [rusty, 'art/touch-icon.png']].forEach(function (row) {
+        var there = row[0].indexOf(String(day)) >= 0;
+        var cell = document.createElement(there ? 'img' : 'i');
+        if (there) { cell.src = row[1]; cell.alt = ''; cell.width = cell.height = 120; cell.style.setProperty('--n', n++); }
+        col.appendChild(cell);
+      });
+      week.appendChild(col);
+    });
+  });
+  function pick(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pick(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+})();
+
+/* Ten minutes a day: the photo melts into the next place, and the words say which one. Only while it's on screen. */
+(function () {
+  var pics = document.querySelectorAll('.ten .closing__media img');
+  var words = document.querySelectorAll('.ten__where span');
+  if (pics.length < 2 || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var now = 0, timer = null;
+  function next() {
+    var to = (now + 1) % pics.length;
+    if (!pics[to].complete || !pics[to].naturalWidth) return; /* not here yet: stay a little longer */
+    pics.forEach(function (p, i) { p.classList.toggle('was-on', i === now); p.classList.toggle('is-on', i === to); });
+    words.forEach(function (w, i) { w.classList.toggle('is-on', i === to); });
+    now = to;
+  }
+  new IntersectionObserver(function (entries) {
+    clearInterval(timer);
+    if (entries[0].isIntersecting) {
+      pics.forEach(function (p) { p.loading = 'eager'; });
+      timer = setInterval(next, 5600);
+    }
+  }, { threshold: 0.25 }).observe(document.querySelector('.ten'));
+})();

@@ -202,19 +202,6 @@ p { text-wrap: pretty; }
   background: var(--green);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent);
 }
-.tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  vertical-align: 0.18em;
-  color: color-mix(in srgb, var(--green) 62%, var(--ink)); /* the green, pulled toward the text colour so it reads in light and dark */
-  background: var(--green-soft);
-}
 
 .brand {
   justify-self: start;
@@ -709,7 +696,7 @@ html.menu-open { overflow: hidden; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
-  max-width: 24rem;
+  max-width: 15rem;
   min-width: 0;
   margin: clamp(24px, 3vw, 34px) 0 0;
   padding: 4px;
@@ -730,11 +717,11 @@ html.menu-open { overflow: hidden; }
   transform: translateX(calc(var(--at, 0) * 100%));
   transition: transform 0.45s var(--ease);
 }
-.pick label { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 4px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; line-height: 1.2; color: var(--muted); cursor: pointer; transition: color 0.25s ease; }
-.pick label:has(:checked), .pick label:hover { color: var(--ink); }
+.pick label { position: relative; display: grid; place-items: center; height: 48px; border-radius: 999px; cursor: pointer; }
+.pick img { width: 36px; height: 36px; opacity: 0.5; transform: scale(0.88); transition: opacity 0.3s ease, transform 0.45s var(--ease); }
+.pick label:has(:checked) img, .pick label:hover img { opacity: 1; transform: none; }
 .pick label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 1px; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.pick img { flex: none; width: 24px; height: 24px; }
 html:not(.js) .pick { display: none; }
 
 /* Three more things it knows, in a row under the example and the phone */
@@ -745,6 +732,15 @@ html:not(.js) .pick { display: none; }
 /* Ten minutes a day: one photo, its words at the bottom left */
 .closing.ten { display: flex; align-items: flex-end; margin-top: 0; text-align: left; }
 .closing.ten .closing__media::after { background: linear-gradient(0deg, rgba(14, 10, 6, 0.72) 0%, rgba(14, 10, 6, 0.1) 66%); }
+/* One photo melts into the next: the new one comes in on top of the old one, so it never gets dark in between,
+   and each drifts very slowly closer while it's there */
+.ten .closing__media { isolation: isolate; } /* the photos stack among themselves, never over the words */
+.ten .closing__media img { position: absolute; inset: 0; object-position: var(--at); opacity: 0; scale: 1.07; transition: opacity 0s linear 2.4s, scale 0s linear 2.4s; }
+.ten .closing__media img.was-on { scale: 1; transition: opacity 0s linear 2.4s, scale 9s linear; }
+.ten .closing__media img.is-on { z-index: 1; opacity: 1; scale: 1; transition: opacity 2.2s ease-in-out, scale 9s linear; }
+.ten .closing__media::after { z-index: 2; }
+.ten__where span { color: rgba(255, 255, 255, 0.68); transition: color 1.2s ease; }
+.ten__where span.is-on { color: #fff; }
 .ten__copy { position: relative; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: var(--section) var(--pad) clamp(48px, 9vh, 92px); }
 .closing.ten h2 { font-size: clamp(2.6rem, 6.6vw, 5.5rem); line-height: 1.03; letter-spacing: -0.028em; }
 .ten p { max-width: 42ch; margin-top: 1.2rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: rgba(255, 255, 255, 0.9); }
@@ -1006,24 +1002,66 @@ html:not(.js) .pick { display: none; }
 }
 .how__copy > p:not(.talk__note) { margin-top: 1.2rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); max-width: 42ch; color: var(--muted); }
 
-/* Pair: works alongside other ways of learning */
-/* App tiles on a glass tray. Wraps and centres, so add as many as you like. */
-.apps {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(18px, 3vw, 32px) clamp(10px, 2.4vw, 28px);
-  max-width: 920px;
-  margin: clamp(28px, 5vw, 56px) auto 0;
-  padding: clamp(22px, 4vw, 40px) clamp(14px, 3vw, 36px);
-}
+/* Works with how you already learn: pick what you use, and the two together show underneath */
+.pairing { max-width: 980px; margin: clamp(28px, 5vw, 56px) auto 0; padding: clamp(20px, 3vw, 34px) clamp(18px, 4vw, 48px) clamp(26px, 4vw, 48px); text-align: left; }
+.apps { display: flex; justify-content: space-between; gap: 10px; padding-bottom: clamp(20px, 3vw, 32px); border-bottom: 1px solid var(--hair); }
 .app {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  width: clamp(84px, 12vw, 112px);
+  width: clamp(72px, 9vw, 92px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
+.app:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 18px; }
+/* The one picked stands forward, the others wait */
+.app .app__icon, .app .app__name { opacity: 0.5; }
+.app .app__icon { transform: scale(0.9); }
+.app[aria-selected="true"] .app__icon, .app[aria-selected="true"] .app__name { opacity: 1; }
+.app[aria-selected="true"] .app__icon { transform: translateY(-3px); }
+
+/* Every panel sits in the same place, so nothing jumps: one leaves, then the next one comes */
+.withs { display: grid; margin-top: clamp(24px, 3.6vw, 42px); }
+.with { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(24px, 5vw, 64px); align-items: center; visibility: hidden; opacity: 0; transition: opacity 0.16s ease, visibility 0s linear 0.16s; }
+.with.is-on { visibility: visible; opacity: 1; transition: opacity 0.4s ease 0.16s, visibility 0s linear 0.16s; }
+.with h3 { margin-top: 1.3rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem); line-height: 1.12; text-wrap: balance; }
+.with__copy p { max-width: 40ch; margin-top: 0.8rem; color: var(--muted); }
+/* The two icons come together */
+.with__two { display: flex; align-items: center; gap: 13px; }
+.with__two img { width: 62px; height: 62px; border-radius: 23%; box-shadow: 0 0 0 1px var(--hair), 0 12px 22px -14px var(--shadow); }
+.with__two i { position: relative; width: 14px; height: 14px; color: var(--muted); }
+.with__two i::before, .with__two i::after { content: ""; position: absolute; inset: 6px 0; border-radius: 2px; background: currentColor; }
+.with__two i::after { transform: rotate(90deg); }
+/* A week: the app on top, Rusty underneath, a dot where there's nothing */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.week div { display: grid; justify-items: center; gap: 8px; }
+.week b { margin-bottom: 2px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.week img { width: min(38px, 84%); height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: 0 0 0 1px var(--hair); }
+.week i { width: min(38px, 84%); aspect-ratio: 1; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 20%, transparent) 0 2.5px, transparent 3px); }
+.with__talk { display: grid; gap: 10px; margin-top: clamp(18px, 2.4vw, 26px); }
+.with__talk .say { padding: 12px 18px 13px; border-radius: 20px 20px 20px 7px; }
+.with__talk .say--you { border-radius: 20px 20px 7px 20px; }
+:root[data-theme="dark"] .with__talk .say:not(.say--you) { background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: none; }
+.with__talk .say p { font-size: 1.08rem; }
+.pair > .small { max-width: 60ch; margin: 1.3rem auto 0; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .with.is-on .with__two img:first-child { animation: meet-l 0.7s var(--ease) 0.16s backwards; }
+  .with.is-on .with__two img:last-child { animation: meet-r 0.7s var(--ease) 0.16s backwards; }
+  .with.is-on .with__two i { animation: pop-in 0.45s var(--ease) 0.5s backwards; }
+  .with.is-on .week img { animation: drop-in 0.5s var(--ease) calc(0.22s + var(--n) * 0.035s) backwards; }
+  .with.is-on .with__talk .say { animation: say-in 0.55s var(--ease) 0.62s backwards; }
+  .with.is-on .with__talk .say + .say { animation-delay: 1.05s; }
+}
+@keyframes meet-l { from { opacity: 0; transform: translateX(-22px) rotate(-8deg); } }
+@keyframes meet-r { from { opacity: 0; transform: translateX(22px) rotate(8deg); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.3); } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-12px) scale(0.7); } }
+@keyframes say-in { from { opacity: 0; transform: translateY(8px); } }
 /* Placeholder: a rounded square with the app's first letter.
    Drop an <img> inside and it covers the letter. */
 .app__icon {
@@ -1036,7 +1074,7 @@ html:not(.js) .pick { display: none; }
   border-radius: 23%;
   background: color-mix(in srgb, var(--ink) 7%, var(--bg));
   box-shadow: 0 10px 20px -12px var(--shadow);
-  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  transition: transform 0.45s var(--ease), opacity 0.3s ease, box-shadow 0.45s var(--ease);
 }
 .app__icon::before {
   content: attr(data-initial);
@@ -1055,7 +1093,8 @@ html:not(.js) .pick { display: none; }
 }
 .app__name { font-size: 0.86rem; font-weight: 600; text-align: center; line-height: 1.25; }
 @media (hover: hover) {
-  .app:hover .app__icon { transform: translateY(-6px) scale(1.05); box-shadow: 0 18px 28px -12px var(--shadow); }
+  .app:hover .app__icon, .app:hover .app__name { opacity: 1; }
+  .app:hover .app__icon { transform: translateY(-4px); box-shadow: 0 18px 28px -12px var(--shadow); }
 }
 
 /* A phone showing a real screen of the app. Sizes are relative, so it scales with its width. */
@@ -1941,7 +1980,6 @@ html:not(.js) .pick { display: none; }
 .faq details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
 .faq details p { max-width: 58ch; padding: 0 2px 20px; color: var(--muted); }
 .faq a, .ask a, .form a, .small a { text-decoration-color: var(--green); text-underline-offset: 3px; }
-.faq__more { margin-top: 1rem; }
 .faq + .closing { margin-top: 0; }
 .ask .lede { margin-left: 0; }
 .ask__mail { margin-top: 1.2rem; color: var(--muted); }
@@ -2134,7 +2172,7 @@ html:not(.js) .pick { display: none; }
   }
   .hero__inner { padding-bottom: 110px; }
   .hero .btn--lg, .closing .btn--lg, .payoff .btn--lg { width: 100%; max-width: 360px; text-align: center; }
-  .ten .closing__media img { object-position: 51% 50% !important; }
+  .ten .closing__media img { object-position: var(--at-phone); }
   .hero__scroll { display: none; }
   .zoom__grid { grid-template-columns: 1fr 1.4fr 1fr; padding-inline: 10px; gap: 6px; }
   .zt__label { display: none; }
@@ -2163,9 +2201,6 @@ html:not(.js) .pick { display: none; }
   .how { gap: 36px; }
   .knows { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
   .how .shot { justify-self: center; }
-  .pick { max-width: none; }
-  .pick label { gap: 5px; font-size: 0.88rem; letter-spacing: -0.01em; }
-  .pick img { width: 21px; height: 21px; }
 
   .card { flex-basis: 86%; }
   .stories__nav { display: none; } /* swipe instead */
@@ -2179,9 +2214,12 @@ html:not(.js) .pick { display: none; }
   .gauge__big { font-size: 84px; }
   .gauge__small { font-size: 19px; }
 
-  .apps { gap: 20px 6px; padding: 24px 10px; }
-  .app { width: 30%; max-width: 104px; }
-  .app__icon { width: 76%; }
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; justify-items: center; }
+  .app { width: 88px; gap: 7px; }
+  .app__icon { width: 58px; }
+  .app__name { font-size: 0.8rem; }
+  .with { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
+  .with__two img { width: 52px; height: 52px; }
 
   .glance, .dodont { grid-template-columns: 1fr; }
   .legal__full p, .legal__full li { padding-left: 0; }
