@@ -731,12 +731,6 @@ html:not(.js) .trait + .trait { margin-top: 40px; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 html:not(.js) .pick { display: none; }
 
-/* The way to the longer story */
-.how__copy > p.how__more:not(.talk__note) { margin-top: 2rem; color: var(--ink); font-weight: 600; }
-.how__more a { display: inline-block; padding: 6px 0; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.how__more span { display: inline-block; margin-left: 0.4em; transition: transform 0.3s var(--ease); }
-.how__more a:hover span { transform: translateX(4px); }
-
 /* Ten minutes a day: one photo, its words at the bottom left */
 .closing.ten { display: flex; align-items: flex-end; margin-top: 0; text-align: left; }
 .closing.ten .closing__media::after { background: linear-gradient(0deg, rgba(14, 10, 6, 0.72) 0%, rgba(14, 10, 6, 0.1) 66%); }
@@ -981,9 +975,9 @@ html:not(.js) .pick { display: none; }
 .how__shot { order: -1; justify-self: center; } /* the phone on the left; on a phone the words come first */
 .how__copy > p:not(.talk__note) { margin-top: 1.2rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); max-width: 46ch; text-wrap: balance; color: var(--muted); }
 
-/* Works with how you already learn: pick what you use, and the two together show underneath */
-.pairing { max-width: 980px; margin: clamp(28px, 5vw, 56px) auto 0; padding: clamp(20px, 3vw, 34px) clamp(18px, 4vw, 48px) clamp(26px, 4vw, 48px); text-align: left; }
-.apps { display: flex; justify-content: space-between; gap: 10px; padding-bottom: clamp(20px, 3vw, 32px); border-bottom: 1px solid var(--hair); }
+/* Works with how you already learn: pick what you use, and the two together open underneath; again, and it closes */
+.pairing { max-width: 980px; margin: clamp(28px, 5vw, 56px) auto 0; padding: clamp(22px, 3vw, 36px) clamp(18px, 4vw, 48px); text-align: left; }
+.apps { display: flex; justify-content: space-between; gap: 10px; }
 .app {
   display: flex;
   flex-direction: column;
@@ -998,16 +992,25 @@ html:not(.js) .pick { display: none; }
   cursor: pointer;
 }
 .app:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 18px; }
-/* The one picked stands forward, the others wait */
-.app .app__icon, .app .app__name { opacity: 0.5; }
-.app .app__icon { transform: scale(0.9); }
-.app[aria-selected="true"] .app__icon, .app[aria-selected="true"] .app__name { opacity: 1; }
-.app[aria-selected="true"] .app__icon { transform: translateY(-3px); }
+/* Once one is picked it stands forward, and the others wait */
+.is-open .app[aria-expanded="false"] :is(.app__icon, .app__name) { opacity: 0.5; }
+.is-open .app[aria-expanded="false"] .app__icon { transform: scale(0.9); }
+.app[aria-expanded="true"] .app__icon { transform: translateY(-3px); }
+/* While nothing is open: what to do. It makes room when something opens. */
+.apps__hint { display: grid; grid-template-rows: 1fr; text-align: center; color: var(--muted); transition: grid-template-rows 0.5s var(--ease), opacity 0.4s ease 0.15s; }
+.apps__hint span { min-height: 0; overflow: hidden; }
+.apps__hint span::before { content: ""; display: block; height: clamp(18px, 2.4vw, 26px); }
+.is-open .apps__hint { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.15s ease; }
+html:not(.js) .apps__hint { display: none; }
 
 /* Every panel sits in the same place, so nothing jumps: one leaves, then the next one comes */
-.withs { display: grid; margin-top: clamp(24px, 3.6vw, 42px); }
-.with { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(24px, 5vw, 64px); align-items: center; visibility: hidden; opacity: 0; transition: opacity 0.16s ease, visibility 0s linear 0.16s; }
+.withs { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
+.is-open .withs { grid-template-rows: 1fr; }
+.withs__in { --line: clamp(20px, 3vw, 32px); position: relative; display: grid; min-height: 0; margin-inline: -18px; padding-inline: 18px; overflow: hidden; }
+.withs__in::before { content: ""; position: absolute; top: var(--line); left: 18px; right: 18px; height: 1px; background: var(--hair); }
+.with { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding: calc(var(--line) + clamp(24px, 3.6vw, 42px)) 0 clamp(6px, 1vw, 12px); visibility: hidden; opacity: 0; transition: opacity 0.16s ease, visibility 0s linear 0.16s; }
 .with.is-on { visibility: visible; opacity: 1; transition: opacity 0.4s ease 0.16s, visibility 0s linear 0.16s; }
+html:not(.js) .withs { display: none; }
 .with h3 { margin-top: 1.3rem; font-size: clamp(1.5rem, 2.7vw, 2.05rem); line-height: 1.12; text-wrap: balance; }
 .with__copy p { max-width: 40ch; margin-top: 0.8rem; color: var(--muted); }
 /* The two icons come together */
@@ -1062,9 +1065,9 @@ html:not(.js) .pick { display: none; }
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
 }
-.app__name { font-size: 0.86rem; font-weight: 600; text-align: center; line-height: 1.25; }
+.app__name { font-size: 0.86rem; font-weight: 600; text-align: center; line-height: 1.25; transition: opacity 0.3s ease; }
 @media (hover: hover) {
-  .app:hover .app__icon, .app:hover .app__name { opacity: 1; }
+  .pairing .app:hover :is(.app__icon, .app__name) { opacity: 1; }
   .app:hover .app__icon { transform: translateY(-4px); box-shadow: 0 18px 28px -12px var(--shadow); }
 }
 
@@ -2117,9 +2120,11 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
 
   .fit__copy { order: 0; }
 
-  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; justify-items: center; }
-  .app { width: 88px; gap: 7px; }
-  .app__icon { width: 58px; }
+  /* One row that slides sideways, out to the edges of the card and fading there */
+  .apps { justify-content: flex-start; gap: 6px; margin: -14px -18px; padding: 14px 18px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 34px), transparent); }
+  .apps::-webkit-scrollbar { display: none; }
+  .app { flex: none; width: 88px; gap: 8px; }
+  .app__icon { width: 64px; }
   .app__name { font-size: 0.8rem; }
   .with { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; }
   .with__two img { width: 52px; height: 52px; }
@@ -2160,6 +2165,6 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .wl, .wl::backdrop, .site-head, .menu, .menu-scrim, .menu__col li, .menu__card img { transition: none !important; }
   .js .zoom { height: auto; --q: 1; --c: 1; }
   .js .zoom__stage { position: relative; }
-  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
+  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .apps__hint, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
   .btn:hover, .app:hover .app__icon, .card:hover .photo img { transform: none; }
 }

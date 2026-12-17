@@ -665,10 +665,11 @@
   show(); /* a browser going back keeps what was picked */
 })();
 
-/* Works with how you already learn: pick an app, and see the two together. Arrow keys move between them. */
+/* Works with how you already learn: pick an app, and the two together open underneath. The same app again closes it. */
 (function () {
-  var tabs = document.querySelectorAll('.pairing [role="tab"]');
-  if (!tabs.length) return;
+  var card = document.querySelector('.pairing');
+  if (!card) return;
+  var row = card.querySelector('.apps'), apps = card.querySelectorAll('.app');
   /* The week, drawn from the days: the app on top, Rusty underneath. */
   document.querySelectorAll('.week').forEach(function (week) {
     var app = week.getAttribute('data-app').split(','), rusty = week.getAttribute('data-rusty').split(',');
@@ -687,24 +688,20 @@
       week.appendChild(col);
     });
   });
-  function pick(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', on);
+  function pick(app) {
+    var open = app.getAttribute('aria-expanded') !== 'true';
+    apps.forEach(function (a) {
+      var on = open && a === app;
+      a.setAttribute('aria-expanded', on ? 'true' : 'false');
+      document.getElementById(a.getAttribute('aria-controls')).classList.toggle('is-on', on);
     });
-    if (focus) tab.focus();
+    card.classList.toggle('is-open', open);
+    /* On a phone the apps are one long row: the one picked comes to the middle */
+    if (!open || row.scrollWidth <= row.clientWidth) return;
+    var r = row.getBoundingClientRect(), b = app.getBoundingClientRect();
+    row.scrollBy({ left: b.left + b.width / 2 - r.left - r.width / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) {
-      var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      pick(tabs[(to + tabs.length) % tabs.length], true);
-    });
-  });
+  apps.forEach(function (a) { a.addEventListener('click', function () { pick(a); }); });
 })();
 
 /* Ten minutes a day: the photo melts into the next place, and the words say which one. Only while it's on screen. */

@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270126">
+  <link rel="stylesheet" href="styles.css?v=20270127">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -317,7 +317,6 @@
             <p>So you practise the past tense by talking about padel.</p>
           </div>
         </div>
-        <p class="how__more reveal"><a href="how.html">How Rusty works<span aria-hidden="true">→</span></a></p>
       </div>
       <!-- The app's real screens, with an example learner -->
       <div class="shot how__shot reveal reveal--scale" style="--i:1">
@@ -417,41 +416,43 @@
       </div>
     </section>
 
-    <!-- Complementary, not a replacement. Pick what you use, and see how it goes together with Rusty.
+    <!-- Complementary, not a replacement. Closed at first: pick what you use, and its week with Rusty opens underneath;
+         the same one again closes it.
          To add an app: a button in .apps, and its panel in .withs (script.js draws the week from data-app and
          data-rusty: the days, 0 Monday to 6 Sunday). Only say what the app really does. -->
     <section class="pair" aria-labelledby="pair-title">
       <h2 id="pair-title" class="reveal">Works with how you already learn.</h2>
       <p class="lede reveal" style="--i:1">Your app teaches you words. Your tutor sees you once a week. Rusty is where you say them, every day in between.</p>
       <div class="pairing glass reveal" style="--i:2">
-        <div class="apps" role="tablist" aria-label="What you use today">
-          <button class="app" type="button" role="tab" id="pair-preply" aria-controls="with-preply" aria-selected="true">
+        <div class="apps" role="group" aria-label="What you use today">
+          <button class="app" type="button" id="pair-preply" aria-controls="with-preply" aria-expanded="false">
             <span class="app__icon" data-initial="P" aria-hidden="true"><img src="icons/preply.jpg" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Preply</span>
           </button>
-          <button class="app" type="button" role="tab" id="pair-italki" aria-controls="with-italki" aria-selected="false" tabindex="-1">
+          <button class="app" type="button" id="pair-italki" aria-controls="with-italki" aria-expanded="false">
             <span class="app__icon" data-initial="i" aria-hidden="true"><img src="icons/italky.jpg" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">italki</span>
           </button>
-          <button class="app" type="button" role="tab" id="pair-duolingo" aria-controls="with-duolingo" aria-selected="false" tabindex="-1">
+          <button class="app" type="button" id="pair-duolingo" aria-controls="with-duolingo" aria-expanded="false">
             <span class="app__icon" data-initial="D" aria-hidden="true"><img src="icons/duolingo.jpg" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Duolingo</span>
           </button>
-          <button class="app" type="button" role="tab" id="pair-babbel" aria-controls="with-babbel" aria-selected="false" tabindex="-1">
+          <button class="app" type="button" id="pair-babbel" aria-controls="with-babbel" aria-expanded="false">
             <span class="app__icon" data-initial="B" aria-hidden="true"><img src="icons/babbel.jpg" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Babbel</span>
           </button>
-          <button class="app" type="button" role="tab" id="pair-busuu" aria-controls="with-busuu" aria-selected="false" tabindex="-1">
+          <button class="app" type="button" id="pair-busuu" aria-controls="with-busuu" aria-expanded="false">
             <span class="app__icon" data-initial="B" aria-hidden="true"><img src="icons/busuu.jpg" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Busuu</span>
           </button>
-          <button class="app" type="button" role="tab" id="pair-teacher" aria-controls="with-teacher" aria-selected="false" tabindex="-1">
+          <button class="app" type="button" id="pair-teacher" aria-controls="with-teacher" aria-expanded="false">
             <span class="app__icon" data-initial="T" aria-hidden="true"><img src="icons/teacher.jpg?v=2" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Your teacher</span>
           </button>
         </div>
-        <div class="withs">
-          <div class="with is-on" role="tabpanel" id="with-preply" aria-labelledby="pair-preply">
+        <p class="apps__hint"><span>Pick yours to see your week.</span></p>
+        <div class="withs"><div class="withs__in">
+          <div class="with" role="group" id="with-preply" aria-labelledby="pair-preply">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/preply.jpg" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Six days between lessons. Now you talk on them.</h3>
@@ -461,7 +462,7 @@
               <div class="week" role="img" aria-label="A week: a Preply lesson on Tuesday, Rusty on all the other days." data-icon="icons/preply.jpg" data-app="1" data-rusty="0,2,3,4,5,6"></div>
             </div>
           </div>
-          <div class="with" role="tabpanel" id="with-italki" aria-labelledby="pair-italki">
+          <div class="with" role="group" id="with-italki" aria-labelledby="pair-italki">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/italky.jpg" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Say it once before the lesson.</h3>
@@ -471,7 +472,7 @@
               <div class="week" role="img" aria-label="A week: italki lessons on Wednesday and Saturday, Rusty on the days before and after." data-icon="icons/italky.jpg" data-app="2,5" data-rusty="0,1,3,4,6"></div>
             </div>
           </div>
-          <div class="with" role="tabpanel" id="with-duolingo" aria-labelledby="pair-duolingo">
+          <div class="with" role="group" id="with-duolingo" aria-labelledby="pair-duolingo">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/duolingo.jpg" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Learn the words there. Say them here.</h3>
@@ -481,7 +482,7 @@
               <div class="week" role="img" aria-label="A week: Duolingo and Rusty, both every day." data-icon="icons/duolingo.jpg" data-app="0,1,2,3,4,5,6" data-rusty="0,1,2,3,4,5,6"></div>
             </div>
           </div>
-          <div class="with" role="tabpanel" id="with-babbel" aria-labelledby="pair-babbel">
+          <div class="with" role="group" id="with-babbel" aria-labelledby="pair-babbel">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/babbel.jpg" alt="" width="120" height="120" loading="lazy"></div>
               <h3>You know the dialogue. Now someone answers.</h3>
@@ -491,7 +492,7 @@
               <div class="week" role="img" aria-label="A week: Babbel on Monday, Wednesday and Friday, Rusty every day." data-icon="icons/babbel.jpg" data-app="0,2,4" data-rusty="0,1,2,3,4,5,6"></div>
             </div>
           </div>
-          <div class="with" role="tabpanel" id="with-busuu" aria-labelledby="pair-busuu">
+          <div class="with" role="group" id="with-busuu" aria-labelledby="pair-busuu">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/busuu.jpg" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Corrected there. Used here.</h3>
@@ -501,7 +502,7 @@
               <div class="week" role="img" aria-label="A week: Busuu on Monday, Thursday and Saturday, Rusty on the days in between." data-icon="icons/busuu.jpg" data-app="0,3,5" data-rusty="1,2,4,6"></div>
             </div>
           </div>
-          <div class="with" role="tabpanel" id="with-teacher" aria-labelledby="pair-teacher">
+          <div class="with" role="group" id="with-teacher" aria-labelledby="pair-teacher">
             <div class="with__copy">
               <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/teacher.jpg?v=2" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Homework you do out loud.</h3>
@@ -511,7 +512,7 @@
               <div class="week" role="img" aria-label="A week: class on Monday and Thursday, Rusty every day." data-icon="icons/teacher.jpg?v=2" data-app="0,3" data-rusty="0,1,2,3,4,5,6"></div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -653,7 +654,7 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270125"></script>
+  <script src="script.js?v=20270127"></script>
   <script src="mouth.js?v=20270125"></script>
   <script src="try.js?v=20270125"></script>
   <script src="voices.js?v=20270125" defer></script>
