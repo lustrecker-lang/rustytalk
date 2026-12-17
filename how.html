@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Rusty works · Rusty</title>
+  <meta name="description" content="What happens in a call, what Rusty does when you get stuck, how it works out your level, and what it remembers. With examples in Russian, German and Mandarin.">
+  <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta property="og:title" content="How Rusty works · Rusty">
+  <meta property="og:description" content="What happens in a call, what Rusty does when you get stuck, how it works out your level, and what it remembers. With examples in Russian, German and Mandarin.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rusty.talk/how.html">
+  <meta property="og:url" content="https://rusty.talk/how.html">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
+  <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=20261224">
+  <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      if (/[?&]font=system/.test(location.search)) document.documentElement.classList.add('font-system');
+    })();
+  </script>
+</head>
+<body>
+
+
+  <header class="site-head" id="site-head">
+    <div class="site-head__bar">
+      <a class="brand" href="index.html#top" aria-label="Rusty, home">
+        <img src="rusty_appicon.png?v=2" alt="" width="34" height="34">
+        <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
+      </a>
+      <nav class="site-head__links" aria-label="Main">
+        <a href="how.html">How it works</a>
+        <a href="moments.html">Where you’ll use it</a>
+        <a href="index.html#languages">Languages</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+      <div class="site-head__end">
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The menu: drops down from the bar, over a blurred page -->
+    <div class="menu" id="menu" inert>
+      <div class="menu__main">
+        <div class="menu__cols">
+          <div class="menu__col">
+            <p class="menu__label">Rusty</p>
+            <ul>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="moments.html">Where you’ll use it</a></li>
+              <li><a href="index.html#languages">Languages</a></li>
+              <li><a href="index.html#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <p class="menu__label">Company</p>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
+              <li><a href="affiliates.html">Affiliates</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__foot">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@rusty.talk">support@rusty.talk</a>
+          <span>Invite-only for now</span>
+        </div>
+      </div>
+      <a class="menu__card" href="#waitlist">
+        <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
+        <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="page">
+
+    <section class="phero">
+      <div class="phero__media"><img src="photos/voice-closeup-profile-02.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 34%" fetchpriority="high"></div>
+      <div class="phero__copy">
+        <h1>How Rusty<br>works.</h1>
+        <p>You talk. Rusty listens, remembers, and plans the next call around you.</p>
+      </div>
+    </section>
+
+    <!-- A call, to read and to hear.
+         The words are an example until there is a recording. To add one:
+         1. save it as audio/call.mp3 and write that in data-audio below: the play button appears by itself;
+         2. put what is really said in the lines, and the second each one starts in data-at (they light up in turn);
+         3. change the last line from "An example call" to "A real call". -->
+    <section class="call" id="call" data-audio="" aria-labelledby="call-title">
+      <div class="call__copy">
+        <h2 id="call-title" class="reveal">It’s just a conversation.</h2>
+        <p class="reveal" style="--i:1">Stuck on a word? Say it in English, and you get a nudge, not a lecture. Then you carry on.</p>
+        <div class="player reveal" style="--i:2" hidden>
+          <button class="player__btn" type="button" aria-label="Listen to the call">
+            <svg class="player__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>
+            <svg class="player__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          </button>
+          <div class="player__body">
+            <span class="player__label">Tap to listen</span>
+            <span class="player__bar" aria-hidden="true"><i></i></span>
+          </div>
+          <span class="player__time" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="call__talk">
+        <ol class="talk" data-stagger>
+          <li class="say" data-at="0"><span class="visually-hidden">Rusty: </span><p lang="de">Und, was hast du am Wochenende gemacht?</p><small>So, what did you do at the weekend?</small></li>
+          <li class="say say--you" data-at="4"><span class="visually-hidden">You: </span><p><span lang="de">Ich habe gekocht. Mit…</span> how do you say ‘mushrooms’?</p></li>
+          <li class="say" data-at="10"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze! Und was hast du mit den Pilzen gekocht?</p><small>Mushrooms! And what did you cook with them?</small></li>
+          <li class="say say--you" data-at="15"><span class="visually-hidden">You: </span><p lang="de">Eine Suppe mit Pilzen!</p><small>A soup with mushrooms!</small></li>
+        </ol>
+        <p class="talk__note">An example call, in German.</p>
+      </div>
+    </section>
+
+    <!-- The shape of a normal call. What's said here is what the app does: docs/brain.md in the app's project, "The shape of a normal call". -->
+    <section class="sect duo inside" aria-labelledby="shape-title">
+      <div class="duo__stage reveal reveal--scale">
+        <div class="duo__media"><img src="photos/wood-wall-voice-01.jpg" alt="A woman outside, talking into her phone." style="object-position: 50% 25%" loading="lazy"></div>
+        <div class="shot duo__shot"><div class="shot__screen"><img class="is-on" src="screens/call.jpg?v=2" alt="Rusty during a call, with the word “утром”, in the morning." width="644" height="1400" loading="lazy"></div></div>
+      </div>
+      <div>
+        <h2 id="shape-title" class="reveal">What happens in a call</h2>
+        <ol class="points" data-stagger>
+          <li><h3>It starts with you</h3><p>How the move went. What you did today. The first question is always an easy one.</p></li>
+          <li><h3>You warm up</h3><p>A minute on things you can already say, so you’re talking before you have time to freeze.</p></li>
+          <li><h3>Then, today’s part</h3><p>A scene to act out, a story to tell back, new words, some practice, or just catching up. It changes from call to call.</p></li>
+          <li><h3>One more try</h3><p>Near the end, one thing that went wrong comes back, and this time you get to say it right.</p></li>
+          <li><h3>Something for next time</h3><p>‘Tell me tomorrow how the meeting went.’ And next time, Rusty asks.</p></li>
+        </ol>
+        <p class="inside__note reveal">Not in the mood for that? Say so, and you’ll do something else.</p>
+      </div>
+    </section>
+
+    <!-- Four moments and what Rusty does. To add one: copy an <li>. The lines are examples. -->
+    <section class="sect stuck" aria-labelledby="stuck-title">
+      <h2 id="stuck-title" class="reveal">When it gets hard</h2>
+      <ul class="stuck__list">
+        <li class="reveal">
+          <div>
+            <h3>You didn’t catch it</h3>
+            <p>Ask again. You hear the same words, slowly and clearly.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="ru">Ещё раз, пожалуйста?</p><small>Once more, please?</small></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="ru">Какие… у тебя… планы на выходные?</p><small>What are your plans for the weekend?</small></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>You’re lost</h3>
+            <p>Rusty says it in English, and gives you a way to answer.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p>Sorry, I don’t understand.</p></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p>What do you do after work? You could say: <span lang="zh">我回家做饭。</span></p><small>I go home and cook.</small></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>You make a mistake</h3>
+            <p>You hear it said right, once, and the conversation goes on. How much gets corrected is your choice: light, normal or strict.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ich <span class="slip">habe</span> gestern ins Kino gegangen.</p><small>I went to the cinema yesterday.</small></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Ah, du <span class="fix">bist</span> ins Kino gegangen! Was hast du gesehen?</p><small>Oh, you went to the cinema! What did you see?</small></div>
+          </div>
+        </li>
+        <li class="reveal">
+          <div>
+            <h3>The whole call is too much</h3>
+            <p>Rusty notices and makes it easier on the spot: short sentences, common words, questions you can answer in one.</p>
+          </div>
+          <div class="talk">
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="ru">Ты сегодня дома или на работе?</p><small>Are you at home today, or at work?</small></div>
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="ru">Дома!</p><small>At home!</small></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- What counts. The rules are the app's own: a skill is known after two different days right without help; a word
+         when they've said it; the first two calls find the level, and in doubt it starts lower. -->
+    <section class="people people--card proof" aria-labelledby="proof-title">
+      <div class="proof__in">
+        <div>
+          <h2 id="proof-title" class="reveal">What counts is what you say.</h2>
+          <p class="proof__lede reveal" style="--i:1">No quizzes. After each call, Rusty goes through what you said and updates your progress.</p>
+          <dl class="proof__list" data-stagger>
+            <div><dt>Your level</dt><dd>Your first two calls find it, from A1 to B2. If it’s between two, you start at the lower one, and the next calls keep checking.</dd></div>
+            <div><dt>Your skills</dt><dd>Around 80 in each language, like talking about the past. One counts once you’ve got it right on two different days, without help.</dd></div>
+            <div><dt>Your words</dt><dd>A word is yours when you’ve said it in a conversation.</dd></div>
+            <div><dt>Your next call</dt><dd>Planned from all of it: what’s due to come back, what keeps going wrong, and what’s going on in your life.</dd></div>
+          </dl>
+        </div>
+        <div class="shot reveal reveal--scale"><div class="shot__screen"><img class="is-on" src="screens/progress.jpg?v=2" alt="Rusty’s Progress screen: a stamp for the stage “The Explorer”, level A2.2, and bars for understanding and speaking." width="644" height="1400" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <section class="phero phero--card keeps" aria-labelledby="keeps-title">
+      <div class="phero__media"><img src="photos/checking-app-by-window.jpg" alt="A woman by a window, her phone in her hand." style="object-position: 50% 30%" loading="lazy"></div>
+      <div class="panel__card reveal">
+        <h2 id="keeps-title">You decide what Rusty knows.</h2>
+        <ul class="panel__list">
+          <li><strong>See it</strong><span>What Rusty knows about you has its own page in the app.</span></li>
+          <li><strong>Change it</strong><span>Add something, or delete it.</span></li>
+          <li><strong>Leave things out</strong><span>Name a topic to avoid, and Rusty won’t bring it up.</span></li>
+          <li><strong>Your calls aren’t recorded</strong><span>Unless you switch it on. What was said is kept as text. <a href="privacy.html">How we handle your voice</a></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sect join" aria-labelledby="join-title">
+      <h2 id="join-title" class="reveal">It makes more sense out loud.</h2>
+      <div class="join__actions reveal" style="--i:1">
+        <a class="btn btn--lg" href="#waitlist">Join the waiting list</a>
+        <a href="index.html#pricing">See what it costs</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a class="foot-card" href="#waitlist">
+        <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+
+      <div class="site-foot__cols" data-stagger>
+        <div>
+          <p class="site-foot__label">Rusty</p>
+          <ul>
+            <li><a href="how.html" aria-current="page">How it works</a></li>
+            <li><a href="moments.html">Where you’ll use it</a></li>
+            <li><a href="index.html#languages">Languages</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Company</p>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
+            <li><a href="affiliates.html">Affiliates</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
+            <li><a href="index.html#invite-only">Invite-only: how it works</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Legal</p>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-foot__bar">
+        <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js?v=20261224"></script>
+</body>
+</html>

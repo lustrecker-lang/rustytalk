@@ -3,19 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rusty · Stop studying. Start speaking.</title>
-  <meta name="description" content="You know the words. You just don’t get to say them. Rusty is a teacher who calls you and talks with you in the language you’re learning, at your level, from A1 to B2. Between lessons, before a trip, after years of apps. For iPhone.">
+  <title>Rusty · A teacher who calls you, so you finally speak</title>
+  <meta name="description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
   <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f6f2eb">
-  <meta property="og:title" content="Rusty · Stop studying. Start speaking.">
-  <meta property="og:description" content="You know the words. Rusty is a teacher who calls you, so you finally say them. Between lessons, before a trip, after years of apps.">
+  <meta property="og:title" content="Rusty · A teacher who calls you, so you finally speak">
+  <meta property="og:description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="rusty_appicon.png?v=2">
+  <link rel="canonical" href="https://rusty.talk/">
+  <meta property="og:url" content="https://rusty.talk/">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- TODO: add the Smart App Banner once the App Store ID exists:
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20261219">
+  <link rel="stylesheet" href="styles.css?v=20261224">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -32,10 +39,6 @@
 </head>
 <body class="home">
 
-  <!-- Apple logo, reused inside the App Store buttons (same artwork as applelogo.svg). -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="apple-logo" viewBox="0 0 814 1000"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76.5 0-103.7 40.8-165.9 40.8s-105.6-57-155.5-127C46.7 790.7 0 663 0 541.8c0-194.4 126.4-297.5 250.8-297.5 66.1 0 121.2 43.4 162.7 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></symbol>
-  </svg>
 
   <header class="site-head is-clear" id="site-head">
     <div class="site-head__bar">
@@ -44,14 +47,13 @@
         <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
       </a>
       <nav class="site-head__links" aria-label="Main">
-        <a href="#features">How it works</a>
-        <a href="#moments">Where you’ll use it</a>
+        <a href="how.html">How it works</a>
+        <a href="moments.html">Where you’ll use it</a>
         <a href="#languages">Languages</a>
         <a href="#pricing">Pricing</a>
       </nav>
       <div class="site-head__end">
-        <!-- TODO: replace "#" with the App Store URL (all download links). -->
-        <a class="btn btn--small btn--store site-head__store" href="#"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>App Store</a>
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
           <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
           <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
@@ -66,8 +68,8 @@
           <div class="menu__col">
             <p class="menu__label">Rusty</p>
             <ul>
-              <li><a href="#features">How it works</a></li>
-              <li><a href="#moments">Where you’ll use it</a></li>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="moments.html">Where you’ll use it</a></li>
               <li><a href="#languages">Languages</a></li>
               <li><a href="#pricing">Pricing</a></li>
             </ul>
@@ -91,10 +93,10 @@
           <span>Invite-only for now</span>
         </div>
       </div>
-      <a class="menu__card" href="#">
+      <a class="menu__card" href="#waitlist">
         <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
         <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
-        <span class="btn btn--light btn--small btn--store"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Download on the App Store</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
       </a>
     </div>
     <div class="menu-scrim" aria-hidden="true"></div>
@@ -110,22 +112,18 @@
       <div class="hero__inner">
         <div class="hero__copy">
           <h1>You know the words.<br>You’re just <img class="wordmark" src="rustywordmark.svg" alt="Rusty" width="895" height="339">.</h1>
-          <p class="sub">Rusty is a teacher who calls you and talks with you, out loud, at your level. Between lessons, before a trip, or after years of apps that never got you speaking.</p>
-          <a class="btn btn--light btn--store btn--lg" id="hero-cta" href="#"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Download on the App Store</a>
+          <p class="sub">Rusty is a teacher who calls you, gets to know you, and talks with you out loud, at your level. In Russian, German or Mandarin.</p>
+          <a class="btn btn--light btn--lg" id="hero-cta" href="#waitlist">Join the waiting list</a>
+          <p class="small">For iPhone. Invite-only for now.</p>
         </div>
-<!-- Scan to download. The code opens rusty.talk/get, which forwards to the App Store (see get/index.html). -->
-        <div class="qr" role="img" aria-label="QR code: scan with your iPhone to download Rusty">
-          <span class="qr__code"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM25 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM25 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM25 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM1 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM1 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM1 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1z"/></svg></span>
-          <span class="qr__text"><strong>Scan to get Rusty</strong><em>Point your iPhone’s camera here</em></span>
-        </div>
-        <a class="hero__scroll" href="#stories-title">Scroll down</a>
+        <a class="hero__scroll" href="#stories">Scroll down</a>
       </div>
     </section>
 
     <div class="sheet">
 
-    <!-- The people it helps: a horizontal, snap-scrolling row -->
-    <section class="stories" aria-labelledby="stories-title">
+    <!-- The people it helps: a horizontal, snap-scrolling row. Two more are on moments.html. -->
+    <section class="stories" id="stories" aria-labelledby="stories-title">
       <div class="stories__head reveal">
         <h2 id="stories-title">Sound like you?</h2>
         <div class="stories__nav">
@@ -145,7 +143,7 @@
           </figure>
           <div class="card__cap">
             <h3>Great class on Thursday. Gone by Monday.</h3>
-            <p>Your teacher calls the days in between. Talk it through, and it stays.</p>
+            <p>Rusty calls on the days in between. Talk it through, and it stays.</p>
           </div>
         </li>
         <li class="card">
@@ -176,15 +174,6 @@
           </div>
         </li>
         <li class="card">
-          <figure class="photo" data-brief="Photo: an office kitchen. Colleagues laugh in a tight circle; one stands just outside it, holding a mug.">
-            <img src="photos/coworking-laptops-table.jpg" alt="Two colleagues laugh together at a table, a laptop open between them." style="object-position: 42% 50%" loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>The real meeting happens before the meeting.</h3>
-            <p>Be part of the chat before the agenda starts, not just the slides after it.</p>
-          </div>
-        </li>
-        <li class="card">
           <figure class="photo" data-brief="Photo: someone packing a suitcase, earbuds in, talking and smiling.">
             <img src="photos/packing-suitcase.jpg" alt="A woman packs a suitcase on a wooden bench, her phone beside it." style="object-position: 40% 50%" loading="lazy">
           </figure>
@@ -193,58 +182,8 @@
             <p>A call a day, and you land ready to speak.</p>
           </div>
         </li>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: a kitchen, a tablet video call with a grandmother; her grandson listening hard, hand at his mouth.">
-            <img src="photos/one-on-one-listening-closeup.jpg" alt="A woman listens closely to an older woman." loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>I understand every word. I answer in English.</h3>
-            <p>It’s all still in there. A few calls a week bring it back.</p>
-          </div>
-        </li>
       </ul>
       <div class="dots" id="story-dots" aria-hidden="true"></div>
-    </section>
-
-    <!-- Where people call: a mosaic whose middle photo grows to fill the screen as you scroll -->
-    <section class="zoom" id="moments" aria-labelledby="moments-title">
-      <div class="zoom__stage">
-        <ul class="zoom__grid">
-          <li class="zt" style="grid-area: a">
-            <figure class="photo"><img src="photos/table-voice-closeup.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 40%" loading="lazy"></figure>
-            <span class="zt__label">At home</span>
-          </li>
-          <li class="zt" style="grid-area: b">
-            <figure class="photo"><img src="photos/running-city-street.jpg" alt="A woman runs down a leafy city street." loading="lazy"></figure>
-            <span class="zt__label">On a run</span>
-          </li>
-          <li class="zt" style="grid-area: c">
-            <figure class="photo" data-brief="Photo: someone cooking dinner, phone propped up on speaker, talking."><img src="photos/table-voice-side-02.jpg" alt="A woman sits at a kitchen table, talking into her phone." style="object-position: 75% 50%" loading="lazy"></figure>
-            <span class="zt__label">At the kitchen table</span>
-          </li>
-          <li class="zt" style="grid-area: d">
-            <figure class="photo"><img src="photos/coastal-suv-phone-mount.jpg" alt="A woman drives along a coast road, her phone in a dashboard mount." style="object-position: 8% 50%" loading="lazy"></figure>
-            <span class="zt__label">In the car</span>
-          </li>
-          <li class="zt" style="grid-area: e">
-            <figure class="photo"><img src="photos/wood-wall-voice-01.jpg" alt="A woman steps outside and talks into her phone." style="object-position: 50% 25%" loading="lazy"></figure>
-            <span class="zt__label">Between meetings</span>
-          </li>
-          <li class="zt" style="grid-area: f">
-            <figure class="photo" data-brief="Photo: a traveller at an airport gate, earbuds in, talking."><img src="photos/outdoor-checking-phone-closeup.jpg" alt="A woman looks at her phone outside." loading="lazy"></figure>
-            <span class="zt__label">Waiting for a friend</span>
-          </li>
-          <li class="zoom__slot" style="grid-area: m" aria-hidden="true"></li>
-        </ul>
-        <figure class="zoom__main">
-          <img src="photos/walking-waterfront-voice-02.jpg" alt="A woman walks along a sunny waterfront, talking into her phone." style="object-position: 50% 22%" loading="lazy">
-        </figure>
-        <span class="zoom__label" aria-hidden="true">On a walk</span>
-        <div class="zoom__copy">
-          <h2 id="moments-title">Ten minutes a day.<br><span class="scribble">Out loud.<svg viewBox="0 0 300 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13C58 5 118 4 168 9s88 7 127-3"/></svg></span></h2>
-          <p>On a walk, in the car, between meetings. Whenever your hands are busy and your voice is free.</p>
-        </div>
-      </div>
     </section>
 
     <!-- What's in the app: a list on one side, a big photo for the open item on the other -->
@@ -261,10 +200,10 @@
           </li>
           <li class="fi">
             <button class="fi__head" type="button" aria-expanded="false" aria-controls="fi-1" data-i="1">
-              <span>Your teacher calls you</span>
+              <span>Rusty calls you</span>
               <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="fi__body" id="fi-1"><div><p>Pick a time, and your phone rings. It’s your teacher. Pick up and talk, like you would with a friend.</p></div></div>
+            <div class="fi__body" id="fi-1"><div><p>Pick a time, and your phone rings. Pick up and talk, like you would with a friend.</p></div></div>
           </li>
           <li class="fi">
             <button class="fi__head" type="button" aria-expanded="false" aria-controls="fi-2" data-i="2">
@@ -292,9 +231,10 @@
               <span>Private by default</span>
               <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="fi__body" id="fi-5"><div><p>Your voice isn’t kept unless you choose. No ads, no selling your data. <a href="privacy.html">How it works</a></p></div></div>
+            <div class="fi__body" id="fi-5"><div><p>Calls aren’t recorded unless you switch it on. Voice notes you answer out loud are kept in your account, so you can listen back. No ads, no selling your data. <a href="privacy.html">How we handle your voice</a></p></div></div>
           </li>
         </ul>
+        <p class="feats__more reveal" style="--i:3"><a href="how.html">What happens in a call</a></p>
       </div>
       <!-- Each feature: a photo, and the real screen in a phone in front of it (no phone where there's no screen to show) -->
       <div class="feats__stage reveal reveal--scale" style="--i:1">
@@ -308,7 +248,7 @@
         </div>
         <div class="shot feats__shot">
           <div class="shot__screen">
-            <img class="is-on" src="screens/call.jpg?v=2" alt="Rusty during a call: your teacher on screen, with the word “утром”, in the morning." width="644" height="1400" data-i="0" loading="lazy">
+            <img class="is-on" src="screens/call.jpg?v=2" alt="Rusty during a call, with the word “утром”, in the morning." width="644" height="1400" data-i="0" loading="lazy">
             <img src="screens/missed.jpg?v=2" alt="Rusty’s home screen saying “Your teacher called”, tap to call back." width="644" height="1400" data-i="1" loading="lazy">
             <img src="screens/chat.jpg?v=2" alt="Rusty’s chat: voice notes back and forth, and a gentle correction to say again." width="644" height="1400" data-i="2" loading="lazy">
             <img src="screens/progress.jpg?v=2" alt="Rusty’s Progress screen: a stamp for the stage “The Explorer”, level A2.2, and bars for understanding and speaking." width="644" height="1400" data-i="3" loading="lazy">
@@ -318,20 +258,34 @@
       </div>
     </section>
 
-    <!-- What it actually is, kept short -->
-    <section class="how">
+    <!-- What Rusty knows about you: one thing said in one call, asked about in the next (an example, until there's a real one), then three more. Each is something the app does. -->
+    <section class="how" id="knows" aria-labelledby="knows-title">
       <div class="how__copy">
-        <h2 class="reveal">It’s just a conversation.</h2>
-        <p class="reveal" style="--i:1">Open Rusty, call, and talk. About your day, your trip, whatever you covered in class. It remembers what you talked about last time and picks up from there.</p>
-        <p class="reveal" style="--i:2">Stuck on a word? Ask in English, and you get a nudge, not a lecture. No time to call? Answer a voice note. No drills to tap through, no streak to protect.</p>
+        <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
+        <p class="reveal" style="--i:1">Your life, your words, and where you get stuck. Every call starts from there.</p>
+        <ol class="recall" data-stagger>
+          <li>
+            <h3>On Tuesday, you mention it.</h3>
+            <div class="say say--you"><p lang="ru">Моя сестра выходит замуж в июне.</p><small>My sister is getting married in June.</small></div>
+          </li>
+          <li>
+            <h3>On Friday, Rusty asks.</h3>
+            <div class="say"><p lang="ru">Ну как там сестра? Подарок уже есть?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+          </li>
+        </ol>
+        <p class="talk__note">An example, in Russian.</p>
       </div>
-      <!-- The app's home screen. If videos/how-it-works.mp4 exists, the recording plays on top of it. -->
+      <!-- The app's home screen -->
       <div class="shot how__shot reveal reveal--scale" style="--i:1">
         <div class="shot__screen">
           <img class="is-on" src="screens/home.jpg?v=2" alt="Rusty’s home screen: a phone to tap, “Call your teacher”, and a sentence from your last call." width="644" height="1400" loading="lazy">
-          <video src="videos/how-it-works.mp4" muted loop playsinline preload="metadata" aria-label="A call with Rusty on iPhone"></video>
         </div>
       </div>
+      <ul class="knows" data-stagger>
+        <li><h3>The words you have</h3><p>And the ones that haven’t stuck yet.</p></li>
+        <li><h3>The mistake you keep making</h3><p>It comes back until you get it right.</p></li>
+        <li><h3>The day it was too much</h3><p>The next call is easier.</p></li>
+      </ul>
     </section>
 
     <!-- The languages Rusty speaks today -->
@@ -343,7 +297,7 @@
     <!-- To add a language: copy one <li class="lang">, put its flag in art/, and add a hello to the ribbon above. -->
     <section class="langs" id="languages" aria-labelledby="langs-title">
       <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
-      <p class="lede reveal" style="--i:1">Your teacher talks with you in the language you’re learning, and explains in English when you need it. New languages keep arriving.</p>
+      <p class="lede reveal" style="--i:1">Rusty talks with you in the language you’re learning, and explains in English when you need it. New languages keep arriving.</p>
       <ul class="langs__grid" data-stagger>
         <li class="lang">
           <p class="lang__say" lang="ru">Ну, как дела?</p>
@@ -363,34 +317,15 @@
         <li class="lang lang--next">
           <h3>Yours next?</h3>
           <p>Tell us which language you’re waiting for.</p>
-          <a href="#waitlist">Ask for it</a>
+          <a href="#waitlist" data-language="other">Ask for it</a>
         </li>
       </ul>
-    </section>
-
-    <!-- Who it's for: a full-width photo with a glass panel over it -->
-    <section class="panel" aria-labelledby="panel-title">
-      <div class="panel__media">
-        <img src="photos/modern-kitchen-conversation.jpg" alt="Three friends talk and laugh in a bright kitchen." loading="lazy">
-      </div>
-      <div class="panel__inner">
-        <div class="panel__card reveal">
-          <h2 id="panel-title">For anyone with the words and nowhere to say them.</h2>
-          <ul class="panel__list">
-            <li><strong>You take lessons</strong><span>and go quiet between them.</span></li>
-            <li><strong>You’ve done years on an app</strong><span>and still freeze in a real conversation.</span></li>
-            <li><strong>You live there</strong><span>and get by in English.</span></li>
-            <li><strong>You used to speak it well</strong><span>and it’s gone rusty.</span></li>
-          </ul>
-          <p class="panel__note">If you can put a few sentences together, even slowly, you have enough to start talking.</p>
-        </div>
-      </div>
     </section>
 
     <!-- Who it's for: a half-circle level gauge, A1 to B2 highlighted -->
     <section class="fit" id="fit" aria-labelledby="fit-title">
       <h2 id="fit-title" class="reveal">Built for A1 to B2.</h2>
-      <p class="lede reveal" style="--i:1">Past your first words, not yet fluent. That’s where talking helps the most.</p>
+      <p class="lede reveal" style="--i:1">Past your first words, not yet fluent. If you can put a few sentences together, even slowly, you have enough to start.</p>
 
       <figure class="gauge glass" data-reveal>
         <svg class="gauge__svg" viewBox="-30 -24 660 340" role="img" aria-labelledby="gauge-title">
@@ -437,6 +372,34 @@
       </figure>
     </section>
 
+    <!-- Pricing: Free and Pro side by side -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
+      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Go Pro when you want to talk more.</p>
+      <div class="plans glass reveal" style="--i:2">
+        <table>
+          <caption class="visually-hidden">Free and Pro compared</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
+              <th scope="col" class="is-pro"><span class="plan__name">Pro</span><span class="plan__price">$49<small> / month</small></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
+            <tr><th scope="row">Extra call minutes, every month <span class="tip"><button class="tip__btn" type="button" aria-label="What happens to minutes you don’t use" aria-expanded="false" aria-controls="tip-minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor"/></svg></button><span class="tip__text" id="tip-minutes" role="tooltip">Daily and monthly minutes don’t carry over. Minute packs never expire.</span></span></th><td><span class="no" aria-label="Not included">–</span></td><td>300 min<small>about 600 a month in all</small></td></tr>
+            <tr><th scope="row">Rusty calls you</th><td>1 a day</td><td>Up to 3 a day</td></tr>
+            <tr><th scope="row">Voice notes</th><td>3 a day</td><td>Up to 20 a day</td></tr>
+            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+            <tr><th scope="row">After Class: record a class or a conversation</th><td><span class="no" aria-label="Not included">–</span></td><td>25 hours a month</td></tr>
+            <tr><th scope="row">Top up with minute packs</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small reveal">Rusty is invite-only for now: start with a code from a member, or <a href="#waitlist">join the waiting list</a>. Prices in US dollars; the App Store shows your local price. Pro renews every month until you cancel.</p>
+    </section>
+
     <!-- Complementary, not a replacement.
          To add an app: copy one <li class="app"> and change the name.
          To use a real icon: put the file in an icons/ folder and add
@@ -472,72 +435,46 @@
       </ul>
     </section>
 
-    <!-- Pricing: Free and Pro side by side -->
-    <section class="payoff" aria-labelledby="payoff-title">
-      <div class="payoff__media"><img src="photos/lakeside-picnic-table.jpg" alt="Three friends talk at a picnic table by a lake, among birch and pine trees." loading="lazy"></div>
-      <div class="payoff__copy">
-        <h2 id="payoff-title">And then, one day,<br>you just talk.</h2>
-        <p class="reveal" style="--i:1">At the table, with everyone else, without building the sentence in your head first.</p>
+    <!-- One photo, one thought. The places themselves are on moments.html. -->
+    <section class="closing ten" id="moments" aria-labelledby="moments-title">
+      <div class="closing__media">
+        <img src="photos/running-trail-wide.jpg" alt="A woman runs along a dry, sunny trail." style="object-position: 46% 50%" loading="lazy">
+      </div>
+      <div class="ten__copy reveal">
+        <h2 id="moments-title">Ten minutes a day.<br><span class="scribble">Out loud.<svg viewBox="0 0 300 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13C58 5 118 4 168 9s88 7 127-3"/></svg></span></h2>
+        <p>On a run, in the car, between meetings. Whenever your hands are busy and your voice is free.</p>
+        <a class="more" href="moments.html">Where you’ll use it</a>
       </div>
     </section>
 
-    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
-      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Go Pro when you want to talk more.</p>
-      <div class="plans glass reveal" style="--i:2">
-        <table>
-          <caption class="visually-hidden">Free and Pro compared</caption>
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
-              <th scope="col" class="is-pro"><span class="plan__name">Pro</span><span class="plan__price">$49<small> / month</small></span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
-            <tr><th scope="row">Extra call minutes, every month</th><td><span class="no" aria-label="Not included">–</span></td><td>300 min</td></tr>
-            <tr><th scope="row">Your teacher calls you</th><td>1 a day</td><td>Up to 3 a day</td></tr>
-            <tr><th scope="row">Voice notes</th><td>3 a day</td><td>Up to 20 a day</td></tr>
-            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-            <tr><th scope="row">After Class: record a class or a conversation</th><td><span class="no" aria-label="Not included">–</span></td><td>25 hours a month</td></tr>
-            <tr><th scope="row">Top up with minute packs</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min</td></tr>
-            <tr><th scope="row">Themes and appearance</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="tag">Soon</span></td></tr>
-            <tr><th scope="row">Richer chat, with pictures and quizzes</th><td><span class="no" aria-label="Not included">–</span></td><td><span class="tag">Soon</span></td></tr>
-          </tbody>
-        </table>
+    <!-- A few questions; the rest are on about.html -->
+    <section class="sect faq" id="questions" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" class="reveal">Good to know</h2>
+        <p class="faq__more reveal" style="--i:1"><a href="about.html#questions">More questions</a></p>
       </div>
-      <p class="small reveal">Rusty is invite-only for now: start with a code from a member, or <a href="#waitlist">join the waiting list</a>. Prices in US dollars; the App Store shows your local price. Pro renews every month until you cancel.</p>
-    </section>
-
-    <!-- No code yet: the waiting list. Sent to the server by script.js (form[data-lead]). -->
-    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-      <h2 id="waitlist-title" class="reveal">No code yet?</h2>
-      <p class="lede reveal" style="--i:1">Rusty is full right now. Leave your email and we’ll write to you when a place opens.</p>
-      <form class="form glass reveal" style="--i:2" data-lead="waitlist" novalidate>
-        <div class="form__body">
-          <div class="form__row">
-            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="you@example.com"></label>
-            <label class="field"><span>Language you want to speak</span>
-              <span class="field__select"><select name="language" required>
-                <option value="Russian">Russian</option>
-                <option value="German">German</option>
-                <option value="Mandarin">Mandarin</option>
-                <option value="other">Another language</option>
-              </select></span>
-            </label>
-          </div>
-          <label class="field" data-other hidden><span>Which one?</span><input type="text" name="otherLanguage" maxlength="60" placeholder="Spanish, Arabic, Japanese…"></label>
-          <label class="form__hp" aria-hidden="true">Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
-          <div class="form__foot">
-            <p class="form__note">We’ll only use it to write to you about your place. <a href="privacy.html">Privacy policy</a></p>
-            <button class="btn" type="submit">Join the waiting list</button>
-          </div>
-          <p class="form__error" role="alert" hidden></p>
-        </div>
-        <div class="form__done" tabindex="-1"><svg class="form__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>You’re on the list.</h3><p>We’ll write to you when a place opens.</p></div>
-      </form>
-      <noscript><p class="small">Or write to <a href="mailto:support@rusty.talk">support@rusty.talk</a>.</p></noscript>
+      <div class="faq__list reveal" style="--i:1">
+          <details open>
+            <summary>Is Rusty a real person?</summary>
+            <p>No. Rusty is software with a voice. So you can be slow, get it wrong and start again, as often as you like.</p>
+          </details>
+          <details>
+            <summary>What if I miss a day?</summary>
+            <p>Nothing happens. There are no drills to catch up on and no streak to protect. Pick up when you can, and Rusty carries on from last time.</p>
+          </details>
+          <details>
+            <summary>Is my voice recorded?</summary>
+            <p>Calls aren’t recorded unless you switch it on. What was said is kept as text, so Rusty can remember it. If you answer a voice note out loud, that recording stays in your account. <a href="privacy.html">How we handle your voice</a></p>
+          </details>
+          <details id="invite-only">
+            <summary>Why is it invite-only?</summary>
+            <p>Every call costs us real money, so we open places slowly. With a code from a member you’re in straight away. Without one, <a href="#waitlist">join the waiting list</a>.</p>
+          </details>
+          <details>
+            <summary>Is there an Android app?</summary>
+            <p>Not yet. Rusty is for iPhone today. <a href="#waitlist" data-phone="Android">Tell us you’re on Android</a>, and we’ll know you’re waiting.</p>
+          </details>
+      </div>
     </section>
 
     <!-- Closing: one more full-width photo -->
@@ -547,8 +484,8 @@
       </div>
       <div class="closing__inner">
         <h2 class="reveal">Stop studying.<br>Start speaking.</h2>
-        <a class="btn btn--light btn--store btn--lg reveal" id="closing-cta" style="--i:1" href="#"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Download on the App Store</a>
-        <p class="small reveal" style="--i:2">For iPhone · Invite-only for now. Got a code from a friend? You’re in. No code? <a href="#waitlist">Join the waiting list</a>.</p>
+        <a class="btn btn--light btn--lg reveal" id="closing-cta" style="--i:1" href="#waitlist">Join the waiting list</a>
+        <p class="small reveal" style="--i:2">For iPhone. Got a code from a friend? You’re already in.</p>
       </div>
     </section>
     </div>
@@ -556,21 +493,21 @@
 
   <footer class="site-foot">
     <div class="site-foot__inner">
-      <a class="foot-card" href="#">
+      <a class="foot-card" href="#waitlist">
         <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
-        <span class="foot-card__text">Your teacher is<br>one call away.</span>
-        <span class="foot-card__badge"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg><span><small>Download on the</small><b>App Store</b></span></span>
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
       </a>
 
       <div class="site-foot__cols" data-stagger>
         <div>
           <p class="site-foot__label">Rusty</p>
           <ul>
-            <li><a href="#features">How it works</a></li>
-            <li><a href="#moments">Where you’ll use it</a></li>
+            <li><a href="how.html">How it works</a></li>
+            <li><a href="moments.html">Where you’ll use it</a></li>
             <li><a href="#languages">Languages</a></li>
             <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#">Download</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
           </ul>
         </div>
         <div>
@@ -580,7 +517,7 @@
             <li><a href="experts.html">Language experts</a></li>
             <li><a href="affiliates.html">Affiliates</a></li>
             <li><a href="about.html#contact">Contact us</a></li>
-            <li><a href="#pricing">Invite-only: how it works</a></li>
+            <li><a href="#invite-only">Invite-only: how it works</a></li>
           </ul>
         </div>
         <div>
@@ -594,7 +531,7 @@
 
       <div class="site-foot__bar">
         <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
-        <p class="site-foot__note">Your teacher in Rusty is an AI voice. Rusty is for speaking practice, not official exams or certificates.</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
@@ -604,13 +541,13 @@
     <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
   </footer>
 
-  <!-- Phones only: a download bar that slides up once the first button has scrolled away. -->
+  <!-- Phones only: a bar that slides up once the first button has scrolled away. -->
   <div class="dock" id="dock">
     <img src="rusty_appicon.png?v=2" alt="" width="40" height="40">
     <div class="dock__text"><strong>Rusty</strong><span>Stop studying. Start speaking.</span></div>
-    <a class="btn btn--small btn--store" href="#" tabindex="-1"><svg class="btn__apple" aria-hidden="true" focusable="false"><use href="#apple-logo"/></svg>Get</a>
+    <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20261219"></script>
+  <script src="script.js?v=20261224"></script>
 </body>
 </html>

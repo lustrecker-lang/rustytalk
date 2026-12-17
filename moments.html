@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where you’ll use it · Rusty</title>
+  <meta name="description" content="On a walk, in the car, between meetings: ten minutes of speaking practice fits anywhere. And then it’s there when you need it, at the table and at work.">
+  <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta property="og:title" content="Where you’ll use it · Rusty">
+  <meta property="og:description" content="On a walk, in the car, between meetings: ten minutes of speaking practice fits anywhere. And then it’s there when you need it, at the table and at work.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rusty.talk/moments.html">
+  <meta property="og:url" content="https://rusty.talk/moments.html">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
+  <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=20261224">
+  <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      if (/[?&]font=system/.test(location.search)) document.documentElement.classList.add('font-system');
+    })();
+  </script>
+</head>
+<body>
+
+
+  <header class="site-head" id="site-head">
+    <div class="site-head__bar">
+      <a class="brand" href="index.html#top" aria-label="Rusty, home">
+        <img src="rusty_appicon.png?v=2" alt="" width="34" height="34">
+        <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
+      </a>
+      <nav class="site-head__links" aria-label="Main">
+        <a href="how.html">How it works</a>
+        <a href="moments.html">Where you’ll use it</a>
+        <a href="index.html#languages">Languages</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+      <div class="site-head__end">
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The menu: drops down from the bar, over a blurred page -->
+    <div class="menu" id="menu" inert>
+      <div class="menu__main">
+        <div class="menu__cols">
+          <div class="menu__col">
+            <p class="menu__label">Rusty</p>
+            <ul>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="moments.html">Where you’ll use it</a></li>
+              <li><a href="index.html#languages">Languages</a></li>
+              <li><a href="index.html#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <p class="menu__label">Company</p>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
+              <li><a href="affiliates.html">Affiliates</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__foot">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@rusty.talk">support@rusty.talk</a>
+          <span>Invite-only for now</span>
+        </div>
+      </div>
+      <a class="menu__card" href="#waitlist">
+        <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
+        <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="page">
+
+    <section class="phero">
+      <div class="phero__media"><img src="photos/commuting-subway-reading.jpg" alt="A woman on a commuter train, earbuds in, talking out loud." style="object-position: 50% 30%" fetchpriority="high"></div>
+      <div class="phero__copy">
+        <h1>Ten minutes<br>fit anywhere.</h1>
+        <p>No desk, no book, no free evening. Your phone and your voice are enough.</p>
+      </div>
+    </section>
+
+    <!-- The places: a mosaic whose middle photo grows to fill the screen as you scroll -->
+    <section class="zoom" aria-labelledby="places-title">
+      <div class="zoom__stage">
+        <ul class="zoom__grid">
+          <li class="zt" style="grid-area: a">
+            <figure class="photo"><img src="photos/table-voice-closeup.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 40%" loading="lazy"></figure>
+            <span class="zt__label">At home</span>
+          </li>
+          <li class="zt" style="grid-area: b">
+            <figure class="photo"><img src="photos/running-city-street.jpg" alt="A woman runs down a leafy city street." loading="lazy"></figure>
+            <span class="zt__label">On a run</span>
+          </li>
+          <li class="zt" style="grid-area: c">
+            <figure class="photo" data-brief="Photo: someone cooking dinner, phone propped up on speaker, talking."><img src="photos/table-voice-side-02.jpg" alt="A woman sits at a kitchen table, talking into her phone." style="object-position: 75% 50%" loading="lazy"></figure>
+            <span class="zt__label">At the kitchen table</span>
+          </li>
+          <li class="zt" style="grid-area: d">
+            <figure class="photo"><img src="photos/coastal-suv-phone-mount.jpg" alt="A woman drives along a coast road, her phone in a dashboard mount." style="object-position: 8% 50%" loading="lazy"></figure>
+            <span class="zt__label">In the car</span>
+          </li>
+          <li class="zt" style="grid-area: e">
+            <figure class="photo"><img src="photos/wood-wall-voice-01.jpg" alt="A woman steps outside and talks into her phone." style="object-position: 50% 25%" loading="lazy"></figure>
+            <span class="zt__label">Between meetings</span>
+          </li>
+          <li class="zt" style="grid-area: f">
+            <figure class="photo" data-brief="Photo: a traveller at an airport gate, earbuds in, talking."><img src="photos/outdoor-checking-phone-closeup.jpg" alt="A woman looks at her phone outside." loading="lazy"></figure>
+            <span class="zt__label">Waiting for a friend</span>
+          </li>
+          <li class="zoom__slot" style="grid-area: m" aria-hidden="true"></li>
+        </ul>
+        <figure class="zoom__main">
+          <img src="photos/walking-waterfront-voice-02.jpg" alt="A woman walks along a sunny waterfront, talking into her phone." style="object-position: 50% 22%" loading="lazy">
+        </figure>
+        <span class="zoom__label" aria-hidden="true">On a walk</span>
+        <div class="zoom__copy">
+          <h2 id="places-title">Ten minutes a day.<br><span class="scribble">Out loud.<svg viewBox="0 0 300 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13C58 5 118 4 168 9s88 7 127-3"/></svg></span></h2>
+          <p>Whenever your hands are busy and your voice is free.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Where it counts: two more stories like the ones on the home page -->
+    <section class="sect counts" aria-labelledby="counts-title">
+      <h2 id="counts-title" class="reveal">So it’s there when it counts.</h2>
+      <ul class="counts__list" data-stagger>
+        <li class="card">
+          <figure class="photo" data-brief="Photo: an office kitchen. Colleagues laugh in a tight circle; one stands just outside it, holding a mug.">
+            <img src="photos/coworking-laptops-table.jpg" alt="Two colleagues laugh together at a table, a laptop open between them." style="object-position: 42% 50%" loading="lazy">
+          </figure>
+          <div class="card__cap">
+            <h3>The real meeting happens before the meeting.</h3>
+            <p>Be part of the chat before the agenda starts, not just the slides after it.</p>
+          </div>
+        </li>
+        <li class="card">
+          <figure class="photo" data-brief="Photo: a kitchen, a tablet video call with a grandmother; her grandson listening hard, hand at his mouth.">
+            <img src="photos/one-on-one-listening-closeup.jpg" alt="A woman listens closely to an older woman." loading="lazy">
+          </figure>
+          <div class="card__cap">
+            <h3>I understand every word. I answer in English.</h3>
+            <p>It’s all still in there. A few calls a week bring it back.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="phero phero--card who" aria-labelledby="panel-title">
+      <div class="phero__media"><img src="photos/modern-kitchen-conversation.jpg" alt="Three friends talk and laugh in a bright kitchen." style="object-position: 70% 50%" loading="lazy"></div>
+      <div class="panel__card reveal">
+        <h2 id="panel-title">For anyone with the words and nowhere to say them.</h2>
+        <ul class="panel__list">
+          <li><strong>You take lessons</strong><span>and go quiet between them.</span></li>
+          <li><strong>You’ve done years on an app</strong><span>and still freeze in a real conversation.</span></li>
+          <li><strong>You live there</strong><span>and get by in English.</span></li>
+          <li><strong>You used to speak it well</strong><span>and it’s gone rusty.</span></li>
+        </ul>
+        <p class="panel__note">If you can put a few sentences together, even slowly, you have enough to start talking.</p>
+      </div>
+    </section>
+
+    <!-- The pay-off -->
+    <section class="payoff" aria-labelledby="payoff-title">
+      <div class="payoff__media"><img src="photos/lakeside-picnic-table.jpg" alt="Three friends talk at a picnic table by a lake, among birch and pine trees." loading="lazy"></div>
+      <div class="payoff__copy">
+        <h2 id="payoff-title">And then, one day,<br>you just talk.</h2>
+        <p class="reveal" style="--i:1">At the table, with everyone else, without building the sentence in your head first.</p>
+        <a class="btn btn--light btn--lg reveal" style="--i:2" href="#waitlist">Join the waiting list</a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a class="foot-card" href="#waitlist">
+        <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+
+      <div class="site-foot__cols" data-stagger>
+        <div>
+          <p class="site-foot__label">Rusty</p>
+          <ul>
+            <li><a href="how.html">How it works</a></li>
+            <li><a href="moments.html" aria-current="page">Where you’ll use it</a></li>
+            <li><a href="index.html#languages">Languages</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Company</p>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
+            <li><a href="affiliates.html">Affiliates</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
+            <li><a href="index.html#invite-only">Invite-only: how it works</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Legal</p>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-foot__bar">
+        <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js?v=20261224"></script>
+</body>
+</html>

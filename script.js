@@ -89,21 +89,27 @@
     onTrack();
   }
 
-  /* Phones: the download bar shows while neither big download button is on screen. */
+  /* Phones: the bar at the bottom shows once the page has covered the hero, and steps aside for the last button. (The hero stays put under the page, so its own button never counts as gone: scrolling decides.) */
   var dock = document.getElementById('dock');
-  var ctas = document.querySelectorAll('#hero-cta, #closing-cta');
-  if (dock && ctas.length && 'IntersectionObserver' in window) {
+  if (dock && 'IntersectionObserver' in window) {
     var seen = new Set();
     var dockLink = dock.querySelector('a');
+    var dockUp = null;
+    var setDock = function () {
+      var up = seen.size === 0 && window.scrollY > window.innerHeight * 0.7;
+      if (up === dockUp) return;
+      dockUp = up;
+      dock.classList.toggle('is-up', up);
+      if (dockLink) dockLink.tabIndex = up ? 0 : -1;
+    };
     var dio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
       });
-      var up = seen.size === 0;
-      dock.classList.toggle('is-up', up);
-      if (dockLink) dockLink.tabIndex = up ? 0 : -1;
+      setDock();
     });
-    ctas.forEach(function (c) { dio.observe(c); });
+    document.querySelectorAll('#closing-cta').forEach(function (c) { dio.observe(c); });
+    window.addEventListener('scroll', setDock, { passive: true });
   }
 
   /* Scroll effects, all in one frame loop:
@@ -115,7 +121,7 @@
   var stage = zoom && zoom.querySelector('.zoom__stage');
   var zgrid = zoom && zoom.querySelector('.zoom__grid');
   var slot = zoom && zoom.querySelector('.zoom__slot');
-  var drifting = document.querySelectorAll('.panel__media img, .payoff__media img, .closing__media img');
+  var drifting = document.querySelectorAll('.payoff__media img, .closing__media img');
   function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
@@ -369,28 +375,147 @@
     else img.addEventListener('error', missing);
   });
 
-  /* Videos: play only while on screen (saves battery and data).
-     With reduced motion, they stay paused and get controls. */
-  var videos = document.querySelectorAll('.shot video');
-  /* The phone shows a drawn call until a real recording has loaded over it. */
-  videos.forEach(function (v) {
-    var phone = v.closest('.shot');
-    function ready() { if (phone) phone.classList.add('has-video'); }
-    if (v.readyState >= 2) ready(); else v.addEventListener('loadeddata', ready);
-  });
-  if (reduce) {
-    videos.forEach(function (v) { v.pause(); v.controls = true; });
-  } else if (!('IntersectionObserver' in window)) {
-    videos.forEach(function (v) { v.play().catch(function () {}); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) e.target.play().catch(function () {});
-        else e.target.pause();
-      });
-    }, { threshold: 0.25 });
-    videos.forEach(function (v) { io.observe(v); });
+  /* The example call: a play button, once there is a recording (data-audio in how.html). While it plays,
+     each line lights up at the second it starts (data-at). */
+  var call = document.getElementById('call');
+  var player = call && call.querySelector('.player');
+  if (player && call.getAttribute('data-audio')) {
+    var audio = new Audio();
+    var playBtn = player.querySelector('.player__btn');
+    var playLabel = player.querySelector('.player__label');
+    var playTime = player.querySelector('.player__time');
+    var bar = player.querySelector('.player__bar');
+    var lines = call.querySelectorAll('.say');
+    var clock = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+    var showCall = function () {
+      var t = audio.currentTime;
+      var left = audio.duration - t;
+      if (isFinite(left)) { playTime.textContent = clock(left); bar.style.setProperty('--played', (t / audio.duration).toFixed(4)); }
+      lines.forEach(function (li) { li.classList.toggle('is-said', t >= Number(li.getAttribute('data-at'))); });
+    };
+    var playing = function (on) {
+      call.classList.toggle('is-playing', on);
+      playLabel.textContent = on ? 'Listening' : audio.currentTime > 0 && !audio.ended ? 'Carry on' : 'Tap to listen';
+      playBtn.setAttribute('aria-label', on ? 'Pause the call' : 'Listen to the call');
+    };
+    audio.preload = 'metadata';
+    audio.addEventListener('loadedmetadata', function () { player.hidden = false; showCall(); });
+    audio.addEventListener('timeupdate', showCall);
+    audio.addEventListener('play', function () { call.classList.add('is-started'); showCall(); playing(true); });
+    audio.addEventListener('pause', function () { playing(false); });
+    audio.addEventListener('ended', function () { call.classList.remove('is-started'); audio.currentTime = 0; playLabel.textContent = 'Listen again'; });
+    playBtn.addEventListener('click', function () { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
+    audio.src = call.getAttribute('data-audio');
   }
+
+  /* The i in the pricing table: a tap opens it, a tap anywhere else or Escape closes it. */
+  var tips = document.querySelectorAll('.tip');
+  if (tips.length) {
+    var openTip = function (which) {
+      tips.forEach(function (t) {
+        t.classList.toggle('is-open', t === which);
+        t.querySelector('.tip__btn').setAttribute('aria-expanded', t === which ? 'true' : 'false');
+      });
+    };
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.tip__btn');
+      var tip = btn && btn.parentElement;
+      openTip(tip && !tip.classList.contains('is-open') ? tip : null);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openTip(null); });
+  }
+})();
+
+/* The waiting list: a card that opens over whatever page you're on, from every link to #waitlist. Written here once,
+   so the pages don't each carry a copy. A link can fill something in: data-language="other", data-phone="Android". */
+(function () {
+  var box = document.createElement('dialog');
+  if (!box.showModal) { /* a very old browser: write to us instead */
+    document.querySelectorAll('a[href="#waitlist"]').forEach(function (a) { a.href = 'mailto:support@rusty.talk?subject=Waiting%20list'; });
+    return;
+  }
+  box.className = 'wl';
+  box.setAttribute('aria-labelledby', 'wl-title');
+  box.innerHTML =
+    '<div class="wl__in">' +
+      '<button class="wl__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+      '<div class="wl__head"><h2 id="wl-title" tabindex="-1">We open a few places at a time.</h2>' +
+      '<p>Leave your email, and we’ll write when there’s one for you.</p></div>' +
+      '<form class="form" data-lead="waitlist" novalidate>' +
+        '<div class="form__body">' +
+          '<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="you@example.com"></label>' +
+          '<div class="form__row">' +
+            '<label class="field"><span>Language you want</span><span class="field__select"><select name="language" required>' +
+              '<option value="Russian">Russian</option><option value="German">German</option><option value="Mandarin">Mandarin</option><option value="other">Another language</option>' +
+            '</select></span></label>' +
+            '<label class="field"><span>Your phone</span><span class="field__select"><select name="phone" required>' +
+              '<option value="">Choose one</option><option value="iPhone">iPhone</option><option value="Android">Android</option>' +
+            '</select></span></label>' +
+          '</div>' +
+          '<label class="field" data-other hidden><span>Which one?</span><input type="text" name="otherLanguage" maxlength="60" placeholder="Spanish, Arabic, Japanese…"></label>' +
+          '<label class="form__hp" aria-hidden="true">Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>' +
+          '<div class="form__foot"><button class="btn" type="submit">Join the waiting list</button>' +
+          '<p class="form__note">We’ll only use it to write to you about your place. <a href="privacy.html">Privacy policy</a></p></div>' +
+          '<p class="form__error" role="alert" hidden></p>' +
+        '</div>' +
+        '<div class="form__done" tabindex="-1"><svg class="form__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>You’re on the list.</h3><p>We’ll write when there’s a place for you.</p></div>' +
+      '</form>' +
+    '</div>';
+  document.body.appendChild(box);
+
+  var root = document.documentElement;
+  var form = box.querySelector('form');
+  var closing = null;
+  function open(link) {
+    clearTimeout(closing);
+    ['language', 'phone'].forEach(function (k) {
+      var v = link && link.getAttribute('data-' + k);
+      if (!v) return;
+      form.elements[k].value = v;
+      form.elements[k].dispatchEvent(new Event('change'));
+    });
+    if (!box.open) box.showModal();
+    root.classList.add('menu-open'); /* the page behind stays still */
+    /* With a mouse, straight into the email. On a phone the keyboard would jump up over the card, so it waits for a tap. */
+    var first = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !form.classList.contains('is-done') ? form.elements.email : box.querySelector('#wl-title');
+    first.focus({ preventScroll: true });
+    requestAnimationFrame(function () { box.classList.add('is-open'); });
+  }
+  function close() {
+    box.classList.remove('is-open');
+    root.classList.remove('menu-open');
+    clearTimeout(closing);
+    closing = setTimeout(function () { box.close(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#waitlist"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    open(a);
+  });
+  box.querySelector('.wl__close').addEventListener('click', close);
+  box.addEventListener('cancel', function (e) { if (e.target === box) { e.preventDefault(); close(); } });
+  box.addEventListener('close', function () { box.classList.remove('is-open'); root.classList.remove('menu-open'); });
+  /* A press that starts and ends outside the card closes it (selecting text and letting go outside doesn't). */
+  var outside = false;
+  box.addEventListener('pointerdown', function (e) { outside = e.target === box; });
+  box.addEventListener('click', function (e) { if (outside && e.target === box) close(); });
+
+  /* rusty.talk/#waitlist opens it too, and #invite-only opens that answer. */
+  function fromAddress(e) {
+    if (location.hash === '#waitlist') {
+      history.replaceState(null, '', location.pathname + location.search);
+      open();
+    } else if (location.hash === '#invite-only') {
+      var d = document.getElementById('invite-only');
+      if (d) { d.open = true; d.scrollIntoView({ block: 'center', behavior: e && e.type === 'load' ? 'instant' : 'auto' }); }
+    }
+  }
+  window.addEventListener('hashchange', fromAddress);
+  if (document.readyState === 'complete') fromAddress(); else window.addEventListener('load', fromAddress);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[href="#invite-only"]') && location.hash === '#invite-only') fromAddress();
+  });
 })();
 
 /* Forms that send us something (the waiting list, an affiliate application, a message): posted to the
@@ -423,7 +548,7 @@
     return out;
   }
 
-  /* Turnstile is fetched when someone starts on a form, so a visit that only reads never loads it. */
+  /* Turnstile is fetched when someone starts filling in a form, so a visit that only reads never loads it. */
   var turnstile;
   function loadTurnstile() {
     if (!turnstile) {
@@ -488,7 +613,7 @@
   forms.forEach(function (form) {
     var error = form.querySelector('.form__error');
     var getToken = checker(form);
-    form.addEventListener('focusin', loadTurnstile, { once: true });
+    form.addEventListener('input', loadTurnstile, { once: true });
     var done = form.querySelector('.form__done');
     /* "Another language" opens a field to name it. */
     var pick = form.querySelector('select[name="language"]');
@@ -498,6 +623,9 @@
       pick.addEventListener('change', sync);
       sync();
     }
+    /* On a phone we can guess which one it is; they can still change it. */
+    var phone = form.querySelector('select[name="phone"]');
+    if (phone) phone.value = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone' : '';
     /* What the button says while it works; '' puts its own words back. It keeps its width, so nothing jumps. */
     var button = form.querySelector('button[type="submit"]');
     var words = button.innerHTML;
@@ -545,6 +673,7 @@
         })
         .then(function () {
           form.classList.add('is-done');
+          if (phone && phone.value === 'Android') done.querySelector('p').textContent = 'Rusty is only on iPhone for now. If that changes, we’ll write to you.';
           if (done) done.focus({ preventScroll: true });
         })
         .catch(function (err) { fail(err && err.message); })
