@@ -751,8 +751,6 @@ html:not(.js) .pick { display: none; }
 
 /* Where you'll use it (moments.html) */
 .page > .phero + .zoom { margin-top: clamp(10px, 2vw, 24px); }
-.counts > h2 { max-width: 16ch; }
-.counts__list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(24px, 4vw, 48px); }
 .phero.who { margin-bottom: var(--section); }
 .phero .panel__note { font-size: 1rem; line-height: 1.5; }
 .payoff .btn { margin-top: 2rem; }
@@ -781,7 +779,24 @@ html:not(.js) .pick { display: none; }
 .keeps { margin-top: clamp(10px, 2vw, 24px); }
 .keeps a { text-decoration-color: rgba(255, 255, 255, 0.5); text-underline-offset: 3px; }
 
-/* Stories: one row of photo cards that scrolls sideways and snaps */
+/* What people struggle with (voices.js draws it). Until the script takes over, or with less motion asked for: a plain list. */
+.voices { position: relative; padding: var(--section) var(--pad); text-align: center; }
+.voices__list { display: grid; gap: 1.1rem; max-width: 34ch; margin: 0 auto clamp(40px, 6vw, 72px); font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.3; }
+.voices__list li:not(.is-first) { display: none; }
+.voices__list span::before { content: "“"; }
+.voices__list span::after { content: "”"; }
+.voices__list small { display: block; margin-top: 0.3em; font-family: var(--font); font-size: 0.9rem; color: var(--muted); }
+.voices h2, .voices__say { font-family: var(--serif); font-weight: 600; font-size: clamp(2.3rem, 5.4vw, 4.2rem); line-height: 1.05; letter-spacing: -0.028em; text-wrap: balance; }
+.voices__end { margin-top: 1.2rem; }
+.voices__end p:last-child { max-width: 34ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
+.voices canvas { display: none; }
+.voices.is-live { height: 560vh; padding: 0; }
+.voices.is-live .voices__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.voices.is-live canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.voices.is-live .voices__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
+.voices.is-live .voices__line, .voices.is-live .voices__end { position: absolute; inset: clamp(86px, 13vh, 132px) var(--pad) auto; margin: 0; opacity: 0; }
+
+/* Stories (moments.html): one row of photo cards that scrolls sideways and snaps */
 .stories__head {
   display: flex;
   align-items: flex-end;
@@ -2193,8 +2208,7 @@ html:not(.js) .pick { display: none; }
   .plan__price small { display: block; font-size: 0.78rem; }
 
   .call, .how, .gauge__notes { grid-template-columns: 1fr; }
-  .counts__list { grid-template-columns: 1fr; }
-  .stuck__list > li { grid-template-columns: 1fr; }
+    .stuck__list > li { grid-template-columns: 1fr; }
   .inside__note { padding-left: 0; }
   .player { max-width: none; }
   .gauge__notes p:last-child { text-align: left; }

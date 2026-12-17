@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20261227">
+  <link rel="stylesheet" href="styles.css?v=20261229">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -122,68 +122,117 @@
 
     <div class="sheet">
 
-    <!-- The people it helps: a horizontal, snap-scrolling row. Two more are on moments.html. -->
-    <section class="stories" id="stories" aria-labelledby="stories-title">
-      <div class="stories__head reveal">
-        <h2 id="stories-title">Sound like you?</h2>
-        <div class="stories__nav">
-          <button class="arrow" type="button" data-dir="-1" aria-label="Previous story" aria-controls="story-track">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button class="arrow" type="button" data-dir="1" aria-label="Next story" aria-controls="story-track">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+    <!-- What people struggle with: one thought, then everyone's, then a globe of them, then Rusty's mouth (voices.js).
+         The ones marked is-first take turns as the opening quote, alone on the page: keep them strong and all different.
+         The others appear around it, the first ones nearest to the middle. Written by us from what learners struggle
+         with; swap in real ones as people send them. -->
+    <section class="voices" id="stories" aria-labelledby="voices-title">
+      <div class="voices__stage">
+        <canvas aria-hidden="true"></canvas>
+        <ul class="voices__list" aria-label="Things learners say">
+          <li class="is-first"><span>I understand almost everything. Then it’s my turn, and nothing comes out.</span> <small>Brazil</small></li>
+          <li class="is-first"><span>I had a great class on Thursday. By Monday I’d forgotten everything.</span> <small>France</small></li>
+          <li class="is-first"><span>I lived in Berlin for two years. I can order a coffee, and that’s it.</span> <small>Ireland</small></li>
+          <li class="is-first"><span>I’ve tapped cards for 412&nbsp;days. I still can’t speak.</span> <small>United States</small></li>
+          <li class="is-first"><span>The moment they hear my accent, they switch to English.</span> <small>Netherlands</small></li>
+          <li class="is-first"><span>My in-laws are lovely. I mostly just nod.</span> <small>Canada</small></li>
+          <li class="is-first"><span>I’m fine until they answer.</span> <small>Australia</small></li>
+          <li class="is-first"><span>I did four years of it at school. I can say my name.</span> <small>United Kingdom</small></li>
+          <li class="is-first"><span>I used to be fluent. Then I moved home.</span> <small>South Africa</small></li>
+          <li class="is-first"><span>I can read it. I can write it. I can’t say it.</span> <small>Japan</small></li>
+          <li><span>The word always comes to me ten minutes later.</span> <small>Italy</small></li>
+          <li><span>By the time I’ve built the sentence, they’ve moved on.</span> <small>Mexico</small></li>
+          <li><span>My kids speak it better than I do. They correct me.</span> <small>Germany</small></li>
+          <li><span>I know all the grammar, and I’m still scared of the waiter.</span> <small>Poland</small></li>
+          <li><span>I had lessons every week. We spoke English for most of them.</span> <small>Sweden</small></li>
+          <li><span>Nobody around me speaks it, so I never do either.</span> <small>New Zealand</small></li>
+          <li><span>I passed the exam. I still can’t make small talk.</span> <small>South Korea</small></li>
+          <li><span>I said yes. I have no idea what I agreed to.</span> <small>Portugal</small></li>
+          <li><span>I let the phone ring, because it might be in German.</span> <small>Austria</small></li>
+          <li><span>My grandmother tells me stories. I catch about half.</span> <small>Israel</small></li>
+          <li><span>I fly out in six weeks, and all I can say is thank you.</span> <small>United States</small></li>
+          <li><span>I’m funny in English. In German I’m just polite.</span> <small>United Kingdom</small></li>
+          <li><span>My tutor is great, but it’s one hour a week.</span> <small>Spain</small></li>
+          <li><span>I always let my partner do the talking.</span> <small>Belgium</small></li>
+          <li><span>I hate hearing myself get it wrong, so I say nothing.</span> <small>Finland</small></li>
+          <li><span>In meetings I stay quiet and write an email afterwards.</span> <small>India</small></li>
+          <li><span>I’ve downloaded four apps. I’ve never had one conversation.</span> <small>Canada</small></li>
+          <li><span>My neighbour says hello and I hurry up the stairs.</span> <small>Switzerland</small></li>
+          <li><span>Every January I start again from zero.</span> <small>Norway</small></li>
+          <li><span>The taxi driver asked me one question. I froze.</span> <small>Singapore</small></li>
+          <li><span>I’ve been a beginner for six years.</span> <small>Denmark</small></li>
+          <li><span>Everyone laughs at lunch. I laugh a second too late.</span> <small>Turkey</small></li>
+          <li><span>I order the same thing every time, because I know how to say it.</span> <small>Argentina</small></li>
+          <li><span>I practise in the shower. Never with a person.</span> <small>Colombia</small></li>
+          <li><span>I can read the whole menu. I still just point.</span> <small>Australia</small></li>
+          <li><span>I paid for a year and opened it for two weeks.</span> <small>United Arab Emirates</small></li>
+          <li><span>My colleagues are patient. That almost makes it worse.</span> <small>Ukraine</small></li>
+          <li><span>I get the tones right at home. Then I’m in the shop.</span> <small>Thailand</small></li>
+          <li><span>I can talk about the weather. Only the weather.</span> <small>Scotland</small></li>
+          <li><span>They speak so fast that I only hear the last word.</span> <small>Chile</small></li>
+          <li><span>I translate every sentence in my head first.</span> <small>Greece</small></li>
+          <li><span>My teacher understands me. Nobody else does.</span> <small>Vietnam</small></li>
+          <li><span>I know 2,000 words and can’t find one when I need it.</span> <small>Czech Republic</small></li>
+          <li><span>I moved here for love. I still can’t talk to his mother.</span> <small>Philippines</small></li>
+          <li><span>On the phone I’m completely lost.</span> <small>Egypt</small></li>
+          <li><span>I smile a lot. It hides that I didn’t understand.</span> <small>Indonesia</small></li>
+          <li><span>I went for a month and spoke English the whole time.</span> <small>Ireland</small></li>
+          <li><span>My son asked me what a word meant. I didn’t know.</span> <small>Kazakhstan</small></li>
+          <li><span>I can introduce myself perfectly. Then it’s over.</span> <small>Peru</small></li>
+          <li><span>Group conversations are the worst. I just disappear.</span> <small>Hungary</small></li>
+          <li><span>I only speak it after two glasses of wine.</span> <small>France</small></li>
+          <li><span>My flashcards are perfect. My sentences aren’t.</span> <small>Taiwan</small></li>
+          <li><span>I can’t be myself in it. I sound like a child.</span> <small>Romania</small></li>
+          <li><span>The doctor spoke slowly. I still had to guess.</span> <small>Nigeria</small></li>
+          <li><span>I’ve finished the course twice. I still can’t talk.</span> <small>Malaysia</small></li>
+          <li><span>I watch films with subtitles and call it studying.</span> <small>Morocco</small></li>
+          <li><span>I keep saying sorry for my level.</span> <small>Japan</small></li>
+          <li><span>I know the rule. I think of it after I’ve spoken.</span> <small>Slovakia</small></li>
+          <li><span>My family switches to English to be kind to me.</span> <small>United States</small></li>
+          <li><span>I could do it last summer. Now it’s gone.</span> <small>Italy</small></li>
+          <li><span>I’m on lesson 60. I’ve never spoken to anyone.</span> <small>Brazil</small></li>
+          <li><span>I get one answer out, and then there’s a second question.</span> <small>Serbia</small></li>
+          <li><span>At the bakery I pay and run.</span> <small>Netherlands</small></li>
+          <li><span>I learned it for work. At work I don’t dare.</span> <small>Pakistan</small></li>
+          <li><span>My friends there have stopped waiting for me to finish.</span> <small>Lithuania</small></li>
+          <li><span>I can do it in my head. Out loud it falls apart.</span> <small>Canada</small></li>
+          <li><span>I always stop at the same level.</span> <small>Bulgaria</small></li>
+          <li><span>I have the words. I don’t have the courage.</span> <small>Mexico</small></li>
+          <li><span>I can never remember the endings when I’m talking.</span> <small>Spain</small></li>
+          <li><span>I went quiet for a year after someone laughed.</span> <small>South Korea</small></li>
+          <li><span>My evening class has 18 people. I speak for two minutes.</span> <small>Austria</small></li>
+          <li><span>My dad speaks it. We still talk in English.</span> <small>Australia</small></li>
+          <li><span>I rehearse in the queue and forget it at the counter.</span> <small>Kenya</small></li>
+          <li><span>I can write a good email. Don’t call me.</span> <small>Estonia</small></li>
+          <li><span>I can follow the film. I can’t follow my friends.</span> <small>Croatia</small></li>
+          <li><span>I’ve been meaning to start again for ten years.</span> <small>United Kingdom</small></li>
+          <li><span>I understand the question once I’m back home.</span> <small>Hong Kong</small></li>
+          <li><span>I have nobody to practise with at eleven at night.</span> <small>Qatar</small></li>
+          <li><span>I ask people to repeat it, and then I ask again.</span> <small>Ghana</small></li>
+          <li><span>I can count, order and say sorry.</span> <small>Belgium</small></li>
+          <li><span>Parents’ evening is the worst night of my year.</span> <small>Sri Lanka</small></li>
+          <li><span>I know what I want to say. It comes out much smaller.</span> <small>Uruguay</small></li>
+          <li><span>I study for an hour a day and speak for none.</span> <small>China</small></li>
+          <li><span>I’ve got the pronunciation. I’ve got nothing to say with it.</span> <small>Norway</small></li>
+          <li><span>My partner’s friends are nice. I sit there like furniture.</span> <small>Portugal</small></li>
+          <li><span>I got through the whole textbook, and then I met a person.</span> <small>Latvia</small></li>
+          <li><span>I always say the simple thing, not the thing I mean.</span> <small>Georgia</small></li>
+          <li><span>I learned it in Moscow. That was fifteen years ago.</span> <small>Finland</small></li>
+          <li><span>Every time I speak, I hear my old teacher sigh.</span> <small>Switzerland</small></li>
+          <li><span>One wrong word and I switch to English.</span> <small>Denmark</small></li>
+          <li><span>I can have the conversation, as long as nobody changes the subject.</span> <small>New Zealand</small></li>
+          <li><span>I booked the trip to practise. I used a translator the whole way.</span> <small>Singapore</small></li>
+          <li><span>I’m two people. The one who speaks it is very boring.</span> <small>Luxembourg</small></li>
+          <li><span>I’ve never once called anyone in it.</span> <small>India</small></li>
+          <li><span>I’m good on paper.</span> <small>Slovenia</small></li>
+          <li><span>I don’t want another app. I want to talk.</span> <small>Germany</small></li>
+        </ul>
+        <h2 class="voices__line" id="voices-title">It’s not just you.</h2>
+        <div class="voices__end">
+          <p class="voices__say">So say it to Rusty first.</p>
+          <p>A teacher who calls you, and waits while you find the word.</p>
         </div>
       </div>
-
-      <ul class="track" id="story-track" tabindex="0" aria-label="Stories, scroll sideways for more" data-stagger>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: someone closing a laptop after an online lesson, phone already in hand.">
-            <img src="photos/commuting-subway-reading.jpg" alt="A woman on a commuter train, earbuds in, talking out loud with her course book open on her lap." style="object-position: 40% 50%" loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>Great class on Thursday. Gone by Monday.</h3>
-            <p>Rusty calls on the days in between. Talk it through, and it stays.</p>
-          </div>
-        </li>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: a coffee-shop counter abroad. The barista leans in, mid-question; the customer freezes, phone in hand.">
-            <img src="photos/wood-wall-checking-phone-02.jpg" alt="A woman stands with her phone in her hand, looking away, searching for the word." style="object-position: 70% 50%" loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>412-day streak. I still freeze when someone talks to me.</h3>
-            <p>You’ve done the tapping. Now say it out loud, to someone who waits while you find the word.</p>
-          </div>
-        </li>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: an old apartment stairwell. A chatty elderly neighbour; a man at his door, key in the lock, polite smile.">
-            <img src="photos/outdoor-sunlit-profile.jpg" alt="A woman looks to the side, listening." loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>Two years in Berlin. Still ‘Danke’ and a smile.</h3>
-            <p>Practise the small talk on the phone, then try it on the stairs.</p>
-          </div>
-        </li>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: a lively family dinner, one person leaning in and laughing along.">
-            <img src="photos/one-on-one-smiling-closeup.jpg" alt="A woman listens and smiles as an older woman talks to her." loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>My in-laws are lovely. I mostly nod.</h3>
-            <p>Next dinner, join the conversation instead of watching it.</p>
-          </div>
-        </li>
-        <li class="card">
-          <figure class="photo" data-brief="Photo: someone packing a suitcase, earbuds in, talking and smiling.">
-            <img src="photos/packing-suitcase.jpg" alt="A woman packs a suitcase on a wooden bench, her phone beside it." style="object-position: 40% 50%" loading="lazy">
-          </figure>
-          <div class="card__cap">
-            <h3>I fly out in six weeks.</h3>
-            <p>A call a day, and you land ready to speak.</p>
-          </div>
-        </li>
-      </ul>
-      <div class="dots" id="story-dots" aria-hidden="true"></div>
     </section>
 
     <!-- What's in the app: a list on one side, a big photo for the open item on the other -->
@@ -638,6 +687,7 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20261227"></script>
+  <script src="script.js?v=20261229"></script>
+  <script src="voices.js?v=20261229" defer></script>
 </body>
 </html>
