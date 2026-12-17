@@ -173,7 +173,6 @@
      few seconds while on screen, until the visitor picks one. */
   var fItems = document.querySelectorAll('.fi');
   var fPics = document.querySelectorAll('.feats__media img, .feats__shot img');
-  var fShot = document.querySelector('.feats__shot');
   if (fItems.length) {
     var fNow = 0, fTimer = null, fPicked = false, fSeen = false;
     var showFeat = function (i) {
@@ -182,13 +181,7 @@
         li.classList.toggle('is-on', k === i);
         li.querySelector('.fi__head').setAttribute('aria-expanded', k === i ? 'true' : 'false');
       });
-      var hasScreen = false;
-      fPics.forEach(function (img) {
-        var on = Number(img.getAttribute('data-i')) === i;
-        img.classList.toggle('is-on', on);
-        if (on && fShot && fShot.contains(img)) hasScreen = true;
-      });
-      if (fShot) fShot.classList.toggle('is-off', !hasScreen);
+      fPics.forEach(function (img) { img.classList.toggle('is-on', Number(img.getAttribute('data-i')) === i); });
     };
     var stopFeat = function () { clearInterval(fTimer); fTimer = null; };
     var runFeat = function () {
@@ -796,10 +789,16 @@
   var hello = new IntersectionObserver(function (entries) {
     if (!entries[entries.length - 1].isIntersecting) return;
     hello.disconnect();
-    list.querySelectorAll('.lang').forEach(function (l, i) {
-      setTimeout(function () { l.classList.add('is-hello'); }, 1300 + i * 750);
-      setTimeout(function () { l.classList.remove('is-hello'); }, 3300 + i * 750);
-    });
+    var greet = function (after) {
+      list.querySelectorAll('.lang').forEach(function (l, i) {
+        setTimeout(function () { l.classList.add('is-hello'); }, after + i * 750);
+        setTimeout(function () { l.classList.remove('is-hello'); }, after + 2000 + i * 750);
+      });
+    };
+    /* Behind the invitation of Try Rusty (try.js), they wait until it's their turn */
+    var card = list.closest('.langs');
+    if (card.matches('.is-try:not(.is-pick)')) card.querySelector('.langs__go').addEventListener('click', function () { greet(1100); }, { once: true });
+    else greet(1300);
   }, { threshold: 0.7 });
   hello.observe(list);
 })();

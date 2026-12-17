@@ -1,9 +1,11 @@
-/* Try Rusty: a 30-second live call on the home page (index.html #languages), in the language of the chosen flag.
+/* Try Rusty: a 30-second live call on the home page, in a card (index.html #languages). "Get started" brings the flags,
+   tapping one starts the call in its language; the mouth takes their place until it's over, and then shows one sentence
+   of yours, put right.
 
    The server (acquired/functions/try.js) decides everything that costs money: whether there's a call left, what Rusty is
-   told, when to say goodbye, and when the line is cut. This page asks for the microphone, shows the mouth talking and
-   what Rusty says, and ends with the way onto the waiting list. If the server says there are no calls today, or can't be
-   reached, the section stays what it was: the flags, and each opens the waiting list.
+   told, when to say goodbye, when the line is cut, and which sentence is worth putting right. This page asks for the
+   microphone, shows the mouth talking and what Rusty says, and ends with the way onto the waiting list. If the server says
+   there are no calls today, or can't be reached, the section stays what it was: the flags open the waiting list.
 
    On this Mac: `node functions/try.local.js` in the acquired folder gives real calls (they cost money). Without it, or on
    any address that isn't rusty.talk, the call is played (_tools/pretend.js), so the section can be looked at. */
@@ -28,53 +30,83 @@
   var LAST = { yours: 1, full: 1, off: 1, limit: 1 }; /* nothing more to try today */
 
   var say = box.querySelector('.try__say'), line = say.querySelector('p'), under = say.querySelector('small');
-  var button = box.querySelector('.try__call'), join = box.querySelector('.try__join'), clock = box.querySelector('.try__clock');
+  var button = box.querySelector('.try__call'), join = box.querySelector('.try__join'), again = box.querySelector('.try__again');
   var ring = box.querySelector('.try__ring circle'), status = box.querySelector('[role="status"]');
-  var title = document.getElementById('langs-title'), flags = [].slice.call(section.querySelectorAll('.lang'));
+  var flags = [].slice.call(section.querySelectorAll('.lang'));
   var open = window.RustyMouth.draw(box.querySelector('.try__mouth'));
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var language = 'German', call = null, check = null, pretend = null;
+  var language = '', flag = null, call = null, check = null, pretend = null;
 
   /* MARK: What's written: the old words go before the new ones come */
   var writing = 0;
   function write(words, small, now) {
     clearTimeout(writing);
-    if (now) { line.textContent = words; under.textContent = small || ''; say.classList.remove('is-going'); return; }
-    say.classList.add('is-going');
-    writing = setTimeout(function () { write(words, small, true); }, 200);
+    if (!now) { say.classList.add('is-going'); writing = setTimeout(function () { write(words, small, true); }, 200); return; }
+    line.textContent = words; under.textContent = small || '';
+    say.classList.remove('is-going', 'is-fix');
   }
   function tell(words) { status.textContent = words; }
 
-  function choose(flag) {
-    language = flag.getAttribute('data-language');
-    flags.forEach(function (f) { f.setAttribute('aria-pressed', f === flag ? 'true' : 'false'); });
-    ready();
+  var LANG = { German: 'de', Russian: 'ru', Mandarin: 'zh' };
+  /* What's to be pressed: the hang-up button, or the way on */
+  function offer(onward, more) {
+    button.hidden = onward || more; join.hidden = !onward; again.hidden = !more;
+    if (onward) join.setAttribute('data-language', language);
   }
-  function ready(now) {
-    write('Say something in ' + language + '.', 'Broken is fine. You have 30 seconds.', now);
-    line.removeAttribute('lang');
-    button.hidden = false; join.hidden = true;
-    clock.innerHTML = 'We don’t keep your voice. <a href="privacy.html">Privacy</a>';
+  function backToFlags() {
+    section.classList.remove('is-call');
+    if (flag) flag.focus({ preventScroll: true });
   }
-  /* The end of every call, and of the day: one thing to do */
-  function invite(words, small) {
+  /* The end: one thing to do, and a quiet way back */
+  function invite(words, small, last) {
     line.removeAttribute('lang');
     write(words, small);
-    button.hidden = true; join.hidden = false;
-    join.setAttribute('data-language', language);
-    clock.textContent = '';
+    setTimeout(function () { offer(true, !last); }, 200);
+    again.textContent = 'Call again';
     tell(words);
+  }
+  /* Their own sentence, as they said it, and put right: what changed is green */
+  function putRight(fix) {
+    var cut = function (s) { return language === 'Mandarin' ? s.split('') : (s.match(/\S+\s*/g) || []); };
+    var bare = function (w) { return w.toLowerCase().replace(/[\s.,!?;:«»“”„"。，！？、]+/g, ''); };
+    var was = cut(fix.said).map(bare), now = cut(fix.better), same = [], i, j;
+    for (i = was.length; i >= 0; i--) { same[i] = []; for (j = now.length; j >= 0; j--) {
+      same[i][j] = i === was.length || j === now.length ? 0 : was[i] === bare(now[j]) ? same[i + 1][j + 1] + 1 : Math.max(same[i + 1][j], same[i][j + 1]);
+    } }
+    say.classList.add('is-going');
+    clearTimeout(writing);
+    writing = setTimeout(function () {
+      var mine = document.createElement('span');
+      mine.lang = line.lang = LANG[language];
+      mine.textContent = fix.said;
+      under.replaceChildren('You said: ', mine);
+      line.textContent = '';
+      for (i = 0, j = 0; j < now.length;) {
+        if (i < was.length && was[i] === bare(now[j])) { line.append(now[j]); i++; j++; }
+        else if (i < was.length && same[i + 1][j] >= same[i][j + 1]) i++;
+        else {
+          var b = document.createElement(bare(now[j]) ? 'b' : 'span'), word = now[j].replace(/\s+$/, '');
+          b.textContent = word; line.append(b, now[j].slice(word.length)); j++;
+        }
+      }
+      say.classList.remove('is-going');
+      say.classList.add('is-fix');
+      offer(true, true);
+    }, 200);
+    again.textContent = 'Call again';
+    tell('You said: ' + fix.said + ' Better: ' + fix.better);
   }
 
   /* MARK: The line itself */
   function fail(code) { var e = new Error(code); e.code = code; return e; }
 
-  /* Opens the line to OpenAI, through our server. → {stream, close()}. `on.words(text, startsNew)`, `on.gone()`. */
+  /* Opens the line to OpenAI, through our server. → {stream}. `on.words(text, startsNew)`, `on.gone()`.
+     close(): away, at once. hangUp(): the line only; → the server's last word, {fix} or nothing. */
   function real(on) {
-    var leave = new AbortController(), peer = null, mic = null, closed = false;
-    var close = function () {
+    var leave = new AbortController(), peer = null, mic = null, closed = false, rest = null;
+    var close = function (waiting) {
       closed = true;
-      leave.abort(); /* the server hears this and hangs up */
+      if (waiting !== true) leave.abort(); /* the server hears this and hangs up */
       if (peer) peer.close();
       if (mic) mic.getTracks().forEach(function (t) { t.stop(); });
     };
@@ -119,15 +151,16 @@
         if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw fail(j.error || 'failed'); });
         /* The first line is the answer; the rest comes only when it's over, so it's left open, not waited for */
         var reader = r.body.getReader(), words = new TextDecoder(), got = '';
-        return (function next() {
+        var next = function () {
+          var end = got.indexOf('\n'), one;
+          if (end >= 0) { one = got.slice(0, end); got = got.slice(end + 1); return Promise.resolve(JSON.parse(one)); }
           return reader.read().then(function (part) {
-            got += part.value ? words.decode(part.value, { stream: true }) : '';
-            var end = got.indexOf('\n');
-            if (end >= 0) return JSON.parse(got.slice(0, end));
             if (part.done) throw fail('failed');
+            got += words.decode(part.value, { stream: true });
             return next();
           });
-        })();
+        };
+        return next().then(function (answer) { rest = next(); rest.catch(function () {}); return answer; });
       }).then(function (answer) {
         return peer.setRemoteDescription({ type: 'answer', sdp: answer.sdp });
       }).then(function () { return Promise.all([heard, up]); });
@@ -137,6 +170,11 @@
       throw e.code ? e : fail('failed');
     });
     work.close = close;
+    work.hangUp = function () {
+      close(true);
+      return Promise.race([rest || Promise.resolve(null), new Promise(function (ok) { setTimeout(ok, 9000); })])
+        .catch(function () { return null; }).then(function (last) { leave.abort(); return last; });
+    };
     return work;
   }
 
@@ -149,45 +187,58 @@
     player.setAttribute('playsinline', '');
     var me = call = { live: false, t0: 0, over: false, words: '' };
     box.classList.add('is-on');
-    section.classList.add('is-busy');
-    button.setAttribute('aria-label', 'Hang up');
-    clock.textContent = '';
-    write(pretend ? 'Calling Rusty…' : 'Can Rusty hear you?', pretend ? '' : 'Your browser asks for the microphone.');
+    section.classList.add('is-call');
+    line.removeAttribute('lang');
+    offer(false, false);
+    ring.parentNode.style.setProperty('--left', 1);
+    write(pretend ? 'Calling Rusty…' : 'Allow the microphone.', '', true);
+    /* Said where it matters, while the browser asks */
+    if (!pretend) under.innerHTML = 'We don’t keep your voice. <a href="privacy.html">Privacy</a>';
+    button.focus({ preventScroll: true });
 
     var left = function () { if (document.hidden) finish(); };
     var clean = function () {
       if (me.over) return false;
       me.over = true; call = null;
-      work.close();
       cancelAnimationFrame(me.raf);
       document.removeEventListener('visibilitychange', left);
-      window.removeEventListener('pagehide', finish);
+      window.removeEventListener('pagehide', away);
       player.srcObject = null;
       sound.close();
       open(0);
       box.classList.remove('is-on', 'is-talking');
-      section.classList.remove('is-busy');
-      button.setAttribute('aria-label', 'Call Rusty');
       return true;
     };
+    var away = function () { if (clean()) work.close(); };
     var finish = me.finish = function () {
       var talked = me.live;
       if (!clean()) return;
-      if (talked) invite('Want Rusty to call you?', 'In the app you get ten minutes a day. Free.'); else ready();
+      if (!talked) { work.close(); backToFlags(); return; }
+      /* The server reads the call once more, which takes a second or two */
+      write('', '');
+      button.hidden = true;
+      work.hangUp().then(function (last) {
+        if (call) return;
+        if (last && last.fix) putRight(last.fix);
+        else invite('Want Rusty to call you?', 'In the app you get ten minutes a day. Free.');
+      });
     };
     var stop = function (code) {
       if (!clean()) return;
+      work.close();
       var words = SORRY[code] || (LAST[code] ? SORRY.full : SORRY.failed);
-      if (LAST[code]) { invite(words[0], words[1]); return; }
-      ready(true);
-      line.textContent = words[0]; under.textContent = words[1];
+      if (LAST[code]) { invite(words[0], words[1], true); return; }
+      line.removeAttribute('lang');
+      write(words[0], words[1]);
+      offer(false, true);
+      again.textContent = 'Try again';
       tell(words[0] + ' ' + words[1]);
     };
 
     var work = (pretend || real)({
       words: function (text, fresh) {
         if (me.over) return;
-        if (!me.words) line.lang = { German: 'de', Russian: 'ru', Mandarin: 'zh' }[language];
+        if (!me.words) line.lang = LANG[language];
         if (fresh || !me.words) { me.words = ''; text = text.replace(/^\s+/, ''); }
         me.words += text;
         /* Only what's being said now: the last two sentences */
@@ -206,7 +257,7 @@
       sound.createMediaStreamSource(opened.stream).connect(ear);
       var since = performance.now();
       document.addEventListener('visibilitychange', left);
-      window.addEventListener('pagehide', finish);
+      window.addEventListener('pagehide', away);
       var tick = function (now) {
         ear.getByteTimeDomainData(wave);
         var sum = 0;
@@ -225,7 +276,6 @@
         if (me.live) {
           var t = (now - me.t0) / 1000, rest = Math.max(0, SECONDS - t);
           ring.parentNode.style.setProperty('--left', (rest / SECONDS).toFixed(4));
-          clock.textContent = '0:' + ('0' + Math.ceil(rest)).slice(-2);
           /* The goodbye has been said, or the time is up and Rusty isn't in the middle of a word */
           if ((t > 18 && BYE.test(me.words) && now - quiet > 1600) || (rest <= 0 && (now - quiet > 350 || t > SECONDS + 2))) { finish(); return; }
         }
@@ -235,24 +285,33 @@
     }, function (e) { if (e.code !== 'left') stop(e.code); });
   }
 
-  button.addEventListener('click', function () { if (call) call.finish(); else start(); });
+  button.addEventListener('click', function () { if (call) call.finish(); });
+  again.addEventListener('click', backToFlags);
 
   /* MARK: Opening up, when there's a call to have */
   function appear() {
     check = window.RustyCheck && window.RustyCheck(box.querySelector('.try__check'), 'try');
     if (!check && !pretend) return;
     if (!pretend && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
-    title.textContent = 'Try Rusty.';
-    section.classList.add('is-try');
+    section.querySelector('.langs__start').hidden = false;
+    section.querySelector('.langs__go').addEventListener('click', function () {
+      section.classList.add('is-pick');
+      flags[0].focus({ preventScroll: true });
+    });
     flags.forEach(function (f) {
       f.setAttribute('role', 'button');
+      f.setAttribute('aria-label', 'Call Rusty in ' + f.getAttribute('data-language'));
       /* Before the waiting list's own listener (script.js), which hears the click further up */
-      f.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (!call) choose(f); });
+      f.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (call) return;
+        flag = f; language = f.getAttribute('data-language');
+        start();
+      });
       f.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); f.click(); } });
-      f.setAttribute('aria-pressed', f.getAttribute('data-language') === language ? 'true' : 'false');
     });
-    ready(true);
     box.hidden = false;
+    section.classList.add('is-try');
   }
   function ask() {
     fetch(SERVER).then(function (r) { return r.json(); }).then(function (j) { if (j.open) appear(); }).catch(function () {

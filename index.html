@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270121">
+  <link rel="stylesheet" href="styles.css?v=20270125">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -267,23 +267,15 @@
             </button>
             <div class="fi__body" id="fi-3"><div><p>The days you talked and what each call added, your level, the words you know, and a stamp for every stage from A1 to B2. It all comes from how you actually talk, not from quizzes.</p></div></div>
           </li>
-          <li class="fi">
-            <button class="fi__head" type="button" aria-expanded="false" aria-controls="fi-4" data-i="4">
-              <span>Private by default</span>
-              <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="fi__body" id="fi-4"><div><p>Calls aren’t recorded unless you switch it on. What was said is kept as text, so Rusty can remember it. Voice notes you answer out loud stay in your account. No ads, no selling your data. <a href="privacy.html">How we handle your voice</a></p></div></div>
-          </li>
         </ul>
       </div>
-      <!-- Each feature: a photo, and the real screen in a phone in front of it (no phone where there's no screen to show) -->
+      <!-- Each feature: a photo, and the real screen in a phone in front of it -->
       <div class="feats__stage reveal reveal--scale" style="--i:1">
         <div class="feats__media">
           <img class="is-on" src="photos/table-voice-side-01.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 40%" data-i="0" loading="lazy">
           <img src="photos/wood-wall-checking-phone-01.jpg" alt="A woman looks down at her phone as it rings." style="object-position: 60% 30%" data-i="1" loading="lazy">
           <img src="photos/voice-room-medium.jpg" alt="A woman holds her phone to her mouth, recording a voice note." style="object-position: 50% 30%" data-i="2" loading="lazy">
           <img src="photos/checking-app-by-window.jpg" alt="A woman by a window looks at her phone." style="object-position: 62% 40%" data-i="3" loading="lazy">
-          <img src="photos/voice-closeup-front.jpg" alt="A close-up of a woman speaking quietly into her phone." style="object-position: 50% 30%" data-i="4" loading="lazy">
         </div>
         <div class="shot feats__shot">
           <div class="shot__screen">
@@ -298,35 +290,31 @@
 
     <!-- How Rusty adapts to you, three ways: what it remembers, how fast it goes, what it talks about. Each is something
          the app does: the life it keeps and asks about, the wishes it holds on to for later calls (and a step easier after a
-         hard one), and grammar practised through your own life. The phone shows the same moment. Examples in German. -->
+         hard one), and grammar practised through your own life. Only what you say and what Rusty learns from it; the phone shows the rest. -->
     <section class="how" id="knows" aria-labelledby="knows-title">
       <div class="how__copy">
         <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
-        <p class="reveal" style="--i:1">Most courses teach everyone the same way.<br>Rusty adapts to you.</p>
-        <fieldset class="pick reveal" style="--i:2">
+        <fieldset class="pick reveal" style="--i:1">
           <legend class="visually-hidden">What Rusty adapts</legend>
           <label><input type="radio" name="trait" value="memory" checked><span>Memory</span></label>
           <label><input type="radio" name="trait" value="pace"><span>Pace</span></label>
           <label><input type="radio" name="trait" value="interests"><span>Interests</span></label>
         </fieldset>
-        <div class="traits reveal" style="--i:3">
+        <div class="traits reveal" style="--i:2">
           <div class="trait is-on" data-trait="memory">
-            <h3>On Tuesday, you mention it.</h3>
-            <div class="say say--you"><p lang="de">Meine Schwester heiratet im Juni.</p><small>My sister is getting married in June.</small></div>
-            <h3>On Friday, Rusty asks.</h3>
-            <div class="say"><p lang="de">Und deine Schwester? Schon ein Geschenk?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+            <div class="say say--you"><span class="visually-hidden">You say: </span><p>My sister is getting married in June.</p></div>
+            <h3>Rusty now knows you have a sister.</h3>
+            <p>On Friday, it asks about the wedding.</p>
           </div>
           <div class="trait" data-trait="pace">
-            <h3>Too fast? Say so once.</h3>
-            <div class="say say--you"><p lang="de">Nicht so schnell, bitte.</p><small>Not so fast, please.</small></div>
-            <h3>Rusty slows down, next time too.</h3>
-            <div class="say"><p lang="de">Klar. Was machst du am Wochenende?</p><small>Sure. What are you doing at the weekend?</small></div>
+            <div class="say say--you"><span class="visually-hidden">You say: </span><p>Not so fast, please.</p></div>
+            <h3>Rusty now knows to slow down.</h3>
+            <p>On your next call, too.</p>
           </div>
           <div class="trait" data-trait="interests">
-            <h3>You play padel.</h3>
-            <div class="say say--you"><p lang="de">Am Sonntag spiele ich Padel.</p><small>On Sunday I’m playing padel.</small></div>
-            <h3>So padel is how you practise the past.</h3>
-            <div class="say"><p lang="de">Und, wer hat am Sonntag gewonnen?</p><small>So, who won on Sunday?</small></div>
+            <div class="say say--you"><span class="visually-hidden">You say: </span><p>On Sunday I’m playing padel.</p></div>
+            <h3>Rusty now knows you play padel.</h3>
+            <p>So you practise the past tense by talking about padel.</p>
           </div>
         </div>
         <p class="how__more reveal"><a href="how.html">How Rusty works<span aria-hidden="true">→</span></a></p>
@@ -341,26 +329,19 @@
       </div>
     </section>
 
-    <!-- The languages Rusty speaks today, straight on the page. The flags wave and say hello (script.js); tapping one opens
-         the waiting list in that language. To add one: copy an <li> and put its flag in art/ (plain paths, no transforms).
-         Try Rusty (try.js): when there's a call left today, the section opens up into a 30-second live call, and the flags
-         choose its language. When there isn't, or the server can't be reached, it stays just the flags. -->
+    <!-- Try Rusty (try.js), in one card that changes in place: the invitation (.langs__start), the flags (.langs__pick), and a
+         30-second live call in that language (.try). When there's no call left today, or the server can't be reached, the
+         card is just the flags, and they open the waiting list. The flags wave and say hello (script.js). To add a
+         language: copy an <li> and put its flag in art/ (plain paths, no transforms). -->
     <section class="langs" id="languages" aria-labelledby="langs-title">
-      <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
-      <div class="try" hidden>
-        <svg class="try__mouth" aria-hidden="true"></svg>
-        <div class="try__say"><p></p><small></small></div>
-        <div class="try__check"></div>
-        <div class="try__do">
-          <button class="try__call" type="button" aria-label="Call Rusty">
-            <svg class="try__ring" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" pathLength="1"/></svg>
-            <svg class="try__phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.6c.6-.5 1.5-.4 2 .2l1.9 2.5c.4.6.4 1.3 0 1.9L9.8 9.8c-.2.3-.2.6 0 .9a11 11 0 0 0 3.5 3.5c.3.2.6.2.9 0l1.6-1.2c.6-.4 1.3-.4 1.9 0l2.5 1.9c.6.5.7 1.4.2 2l-1.5 1.9c-.8 1-2.1 1.4-3.3 1C9.6 18 6 14.4 4.2 8.4c-.4-1.2 0-2.5 1-3.3z" fill="currentColor"/></svg>
-          </button>
-          <a class="btn btn--lg try__join" href="#waitlist" hidden>Join the waiting list</a>
-          <p class="try__clock"></p>
-        </div>
-        <p class="visually-hidden" role="status"></p>
+      <div class="langs__start" hidden>
+        <img src="rusty_appicon.png?v=2" alt="" width="104" height="104">
+        <h2>Try Rusty now.</h2>
+        <p>A <span class="nobr">30-second</span> call, right here. Mistakes welcome.</p>
+        <button class="btn btn--lg langs__go" type="button">Get started</button>
       </div>
+      <div class="langs__pick">
+      <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
       <ul class="langs__grid" data-stagger>
         <li><a class="lang" href="#waitlist" data-language="Russian">
           <span class="lang__flag" data-flag="art/flag-russian.svg"><img src="art/flag-russian.svg" alt="" width="256" height="256" loading="lazy"></span>
@@ -376,11 +357,27 @@
         </a></li>
       </ul>
       <p class="langs__next reveal">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
+      </div>
+      <div class="try" hidden>
+        <svg class="try__mouth" aria-hidden="true"></svg>
+        <div class="try__say"><small></small><p></p></div>
+        <div class="try__check"></div>
+        <div class="try__do">
+          <button class="try__call" type="button" aria-label="Hang up">
+            <svg class="try__ring" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" pathLength="1"/></svg>
+            <svg class="try__phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 3.6c.6-.5 1.5-.4 2 .2l1.9 2.5c.4.6.4 1.3 0 1.9L9.8 9.8c-.2.3-.2.6 0 .9a11 11 0 0 0 3.5 3.5c.3.2.6.2.9 0l1.6-1.2c.6-.4 1.3-.4 1.9 0l2.5 1.9c.6.5.7 1.4.2 2l-1.5 1.9c-.8 1-2.1 1.4-3.3 1C9.6 18 6 14.4 4.2 8.4c-.4-1.2 0-2.5 1-3.3z" fill="currentColor"/></svg>
+          </button>
+          <a class="btn btn--lg try__join" href="#waitlist" hidden>Join the waiting list</a>
+          <button class="try__again" type="button" hidden>Call again</button>
+        </div>
+        <p class="visually-hidden" role="status"></p>
+      </div>
     </section>
 
     <!-- Who it's for: a half-circle scale you can slide along, A1 to B2 in green. Each level says something you could say by
          then, one small story that grows; below and above Rusty's range it says where to go instead (script.js). -->
     <section class="fit" id="fit" aria-labelledby="fit-title">
+      <div class="fit__media" aria-hidden="true"><img src="photos/outdoor-earbud-soft.jpg" alt="" width="320" height="213" loading="lazy"></div>
       <div class="fit__copy">
         <h2 id="fit-title" class="reveal">Built for A1 to B2.</h2>
         <p class="reveal" style="--i:1">Past your first words, not yet fluent. If you can put a few sentences together, even slowly, you have enough to start.</p>
@@ -395,8 +392,7 @@
                 <stop class="gauge__to" offset="1"/>
               </linearGradient>
             </defs>
-            <path class="gauge__track" d="M60 300A240 240 0 0 1 540 300"/>
-            <path class="gauge__bed" d="M92.7 179.1A240 240 0 0 1 434.3 101.1"/>
+            <path class="gauge__track" d="M60 300A240 240 0 0 1 79.9 204.3M456.8 118.3A240 240 0 0 1 540 300"/>
             <path class="gauge__range" d="M92.7 179.1A240 240 0 0 1 434.3 101.1"/>
             <path class="gauge__fill" d="M92.7 179.1A240 240 0 0 1 434.3 101.1" pathLength="100"/>
             <circle class="gauge__knob" r="27"/>
@@ -463,10 +459,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: a Preply lesson on Tuesday, Rusty on all the other days." data-icon="icons/preply.jpg" data-app="1" data-rusty="0,2,3,4,5,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>I had my lesson today. We did the past tense.</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Nice. So, what did you do last weekend?</p></div>
-              </div>
             </div>
           </div>
           <div class="with" role="tabpanel" id="with-italki" aria-labelledby="pair-italki">
@@ -477,10 +469,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: italki lessons on Wednesday and Saturday, Rusty on the days before and after." data-icon="icons/italky.jpg" data-app="2,5" data-rusty="0,1,3,4,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>I have a lesson tomorrow. Can we talk about my job?</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Of course. What do you like most about it?</p></div>
-              </div>
             </div>
           </div>
           <div class="with" role="tabpanel" id="with-duolingo" aria-labelledby="pair-duolingo">
@@ -491,10 +479,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: Duolingo and Rusty, both every day." data-icon="icons/duolingo.jpg" data-app="0,1,2,3,4,5,6" data-rusty="0,1,2,3,4,5,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>I learned food words today.</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Good timing. What did you have for lunch?</p></div>
-              </div>
             </div>
           </div>
           <div class="with" role="tabpanel" id="with-babbel" aria-labelledby="pair-babbel">
@@ -505,10 +489,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: Babbel on Monday, Wednesday and Friday, Rusty every day." data-icon="icons/babbel.jpg" data-app="0,2,4" data-rusty="0,1,2,3,4,5,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>Can we practise ordering in a restaurant?</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Good evening! A table for two?</p></div>
-              </div>
             </div>
           </div>
           <div class="with" role="tabpanel" id="with-busuu" aria-labelledby="pair-busuu">
@@ -519,10 +499,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: Busuu on Monday, Thursday and Saturday, Rusty on the days in between." data-icon="icons/busuu.jpg" data-app="0,3,5" data-rusty="1,2,4,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>I keep getting the endings wrong.</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Let’s use them. Who do you live with?</p></div>
-              </div>
             </div>
           </div>
           <div class="with" role="tabpanel" id="with-teacher" aria-labelledby="pair-teacher">
@@ -533,10 +509,6 @@
             </div>
             <div class="with__show">
               <div class="week" role="img" aria-label="A week: class on Monday and Thursday, Rusty every day." data-icon="icons/teacher.jpg?v=2" data-app="0,3" data-rusty="0,1,2,3,4,5,6"></div>
-              <div class="with__talk">
-                <div class="say say--you"><span class="visually-hidden">You: </span><p>We talked about family in class.</p></div>
-                <div class="say"><span class="visually-hidden">Rusty: </span><p>Then tell me about yours. Who’s the loudest?</p></div>
-              </div>
             </div>
           </div>
         </div>
@@ -681,9 +653,9 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270121"></script>
-  <script src="mouth.js?v=20270121"></script>
-  <script src="try.js?v=20270121"></script>
-  <script src="voices.js?v=20270121" defer></script>
+  <script src="script.js?v=20270125"></script>
+  <script src="mouth.js?v=20270125"></script>
+  <script src="try.js?v=20270125"></script>
+  <script src="voices.js?v=20270125" defer></script>
 </body>
 </html>

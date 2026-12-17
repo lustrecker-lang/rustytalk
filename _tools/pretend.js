@@ -19,5 +19,6 @@ window.RustyPretend = function (on, sound) {
       return { stream: out.stream, close: function () {} };
     });
   work.close = function () { closed = true; timers.forEach(clearTimeout); };
+  work.hangUp = function () { work.close(); return new Promise(function (ok) { setTimeout(function () { ok({ fix: { said: 'Ich habe ins Kino gegangen.', better: 'Ich bin ins Kino gegangen.' } }); }, 1200); }); };
   return work;
 };
