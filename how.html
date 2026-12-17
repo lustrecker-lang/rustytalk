@@ -20,7 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270125">
+  <link rel="stylesheet" href="styles.css?v=20270126">
+  <link rel="stylesheet" href="how.css?v=20270126">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -157,139 +158,127 @@
       </div>
     </section>
 
-    <!-- The shape of a normal call. What's said here is what the app does: docs/brain.md in the app's project, "The shape of a normal call". -->
-    <section class="sect duo inside" aria-labelledby="shape-title">
-      <div class="duo__stage reveal reveal--scale">
-        <div class="duo__media"><img src="photos/wood-wall-voice-01.jpg" alt="A woman outside, talking into her phone." style="object-position: 50% 25%" loading="lazy"></div>
-        <div class="shot duo__shot"><div class="shot__screen"><img class="is-on" src="screens/call.jpg?v=4" alt="Rusty during a call." width="644" height="1400" loading="lazy"></div></div>
+    <!-- A call from start to end. What's said here is what the app does: docs/brain.md in the app's project, "The shape of a
+         normal call". how.js plays it: one part after the other, with a line to jump along. data-from and data-to are the
+         clock of an example call of ten minutes. -->
+    <section class="ride" id="during" aria-labelledby="shape-title">
+      <div class="sect ride__head">
+        <h2 id="shape-title" class="reveal">What happens during a call</h2>
+        <p class="why reveal" style="--i:1">Ten minutes, from hello to see you tomorrow.</p>
       </div>
-      <div>
-        <h2 id="shape-title" class="reveal">What happens during a call?</h2>
-        <p class="why reveal" style="--i:1">You’re talking from the first minute.</p>
-        <ol class="points" data-stagger>
-          <li><h3>A personal catch-up</h3><p>How the move went. What you did today. The first question is always an easy one.</p></li>
-          <li><h3>A short warm-up</h3><p>A minute on things you can already say, so you’re talking before you have time to freeze.</p></li>
-          <li><h3>Today’s activity</h3><p>A scene to act out, a story to tell back, new words, some practice, or just catching up. It changes from call to call.</p></li>
-          <li><h3>A second try at a mistake</h3><p>Near the end, one thing that went wrong comes back, and this time you get to say it right.</p></li>
-          <li><h3>A follow-up for next time</h3><p>‘Tell me tomorrow how the meeting went.’ And next time, Rusty asks.</p></li>
+      <div class="ride__card">
+        <div class="ride__media"><img src="photos/table-voice-home.jpg" alt="A woman at a table at home, talking into her phone." loading="lazy"></div>
+        <ol class="ride__parts">
+          <li data-from="0" data-to="120">
+            <h3>A personal catch-up</h3>
+            <p>The first question is about you, and it’s always an easy one.</p>
+            <div class="talk">
+              <div class="say"><span class="visually-hidden">Rusty: </span><p>You moved last week! How’s the new place?</p></div>
+              <div class="say say--you"><span class="visually-hidden">You: </span><p>Good! But there are boxes everywhere.</p></div>
+            </div>
+          </li>
+          <li data-from="120" data-to="180">
+            <h3>A short warm-up</h3>
+            <p>A minute on things you can already say, so you’re talking before you have time to freeze.</p>
+            <div class="talk">
+              <div class="say"><span class="visually-hidden">Rusty: </span><p>What can you see from your window?</p></div>
+              <div class="say say--you"><span class="visually-hidden">You: </span><p>A park. And my neighbour’s cat.</p></div>
+            </div>
+          </li>
+          <li data-from="180" data-to="480">
+            <h3>Today’s activity</h3>
+            <p>A scene to act out, a story to tell back, new words, some practice, or just catching up. It changes from call to call.</p>
+            <div class="talk">
+              <div class="say"><span class="visually-hidden">Rusty: </span><p>Let’s act it out. I’m the neighbour, at your door. Hello?</p></div>
+              <div class="say say--you"><span class="visually-hidden">You: </span><p>Hi! I’m new here. Is that your cat?</p></div>
+            </div>
+          </li>
+          <li data-from="480" data-to="540">
+            <h3>A second try at a mistake</h3>
+            <p>Near the end, one thing that went wrong comes back, and this time you get to say it right.</p>
+            <div class="talk">
+              <div class="say"><span class="visually-hidden">Rusty: </span><p>One more time: when did you move?</p></div>
+              <div class="say say--you"><span class="visually-hidden">You: </span><p>I moved last week. Not ‘I have moved’!</p></div>
+            </div>
+          </li>
+          <li data-from="540" data-to="600">
+            <h3>A follow-up for next time</h3>
+            <p>You leave with a question. And in your next call, Rusty asks.</p>
+            <div class="talk">
+              <div class="say"><span class="visually-hidden">Rusty: </span><p>Tell me tomorrow if you’ve met the neighbour!</p></div>
+              <div class="say say--you"><span class="visually-hidden">You: </span><p>I will. See you tomorrow!</p></div>
+            </div>
+          </li>
         </ol>
-        <p class="inside__note reveal">Not in the mood for that? Say so, and you’ll do something else.</p>
+        <div class="ride__bar" hidden>
+          <button class="ride__play" type="button" aria-label="Play the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+          <span class="ride__clock" aria-hidden="true">0:00</span>
+          <div class="ride__steps"></div>
+        </div>
       </div>
-    </section>
-
-    <!-- Four moments and what Rusty does. To add one: copy an <li>. The lines are examples. -->
-    <section class="sect stuck" aria-labelledby="stuck-title">
-      <h2 id="stuck-title" class="reveal">What happens if you get stuck?</h2>
-      <p class="why reveal" style="--i:1">Rusty helps, and the conversation goes on.</p>
-      <ul class="stuck__list">
-        <li class="reveal">
-          <div>
-            <h3>You didn’t hear it properly</h3>
-            <p>Ask again. You hear the same words, slowly and clearly.</p>
-          </div>
-          <div class="talk">
-            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Noch einmal, bitte?</p><small>Once more, please?</small></div>
-            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Was machst du… am… Wochenende?</p><small>What are you doing at the weekend?</small></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <div>
-            <h3>You don’t understand</h3>
-            <p>Rusty says it in English, and gives you a way to answer.</p>
-          </div>
-          <div class="talk">
-            <div class="say say--you"><span class="visually-hidden">You: </span><p>Sorry, I don’t understand.</p></div>
-            <div class="say"><span class="visually-hidden">Rusty: </span><p>What do you do after work? You could say: <span lang="de">Ich gehe nach Hause und koche.</span></p><small>I go home and cook.</small></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <div>
-            <h3>You make a mistake</h3>
-            <p>You hear it said right, once, and the conversation goes on. How much gets corrected is your choice: light, normal or strict.</p>
-          </div>
-          <div class="talk">
-            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ich <span class="slip">habe</span> gestern ins Kino gegangen.</p><small>I went to the cinema yesterday.</small></div>
-            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Ah, du <span class="fix">bist</span> ins Kino gegangen! Was hast du gesehen?</p><small>Oh, you went to the cinema! What did you see?</small></div>
-          </div>
-        </li>
-        <li class="reveal">
-          <div>
-            <h3>The call is too difficult</h3>
-            <p>Rusty notices and makes it easier on the spot: short sentences, common words, questions you can answer in one.</p>
-          </div>
-          <div class="talk">
-            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Bist du heute zu Hause oder bei der Arbeit?</p><small>Are you at home today, or at work?</small></div>
-            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Zu Hause!</p><small>At home!</small></div>
-          </div>
-        </li>
-      </ul>
+      <div class="ride__foot">
+        <p>It’s in English here so you can follow. Your own call is in the language you’re learning. Not in the mood for today’s activity? Say so, and you’ll do something else.</p>
+        <button class="btn" type="button" data-open="stuck">What if I get stuck?</button>
+      </div>
     </section>
 
     <!-- From here on: what Rusty does with a call. Everything said is the app's own rules (its brain/rusty_brain/rules):
          skills.py, vocabulary.py, placing.py, stages.py and plan.py. Change a rule there, and it has to change here.
          The charts are how.js and how-data.json: an example learner, run through those same rules. -->
-    <!-- Your level: how likely each level is, after each answer (rules/placing.py) -->
-    <section class="sect find" id="level" aria-labelledby="find-title">
-      <div>
-        <h2 id="find-title" class="reveal">How Rusty finds your level</h2>
-        <p class="why reveal" style="--i:1">Not sure of it yourself? That’s fine.</p>
-        <p class="find__lede reveal" style="--i:1">It takes your first two calls. You talk, listen to a few short bits, and say the words you know. “I don’t know” is a good answer too. You start where it feels comfortable, and Rusty keeps adjusting as you go.</p>
-      </div>
-      <figure class="find__chart reveal" style="--i:1">
-        <div class="find__plot" role="img" aria-label="A curve over the levels from zero to C1. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
-        <figcaption aria-live="polite"></figcaption>
-        <fieldset class="pick pick--four">
-          <legend class="visually-hidden">How much Rusty has heard</legend>
-          <label><input type="radio" name="heard" value="0" checked><span>Nothing yet</span></label>
-          <label><input type="radio" name="heard" value="1"><span>3 answers</span></label>
-          <label><input type="radio" name="heard" value="2"><span>1st call</span></label>
-          <label><input type="radio" name="heard" value="3"><span>2nd call</span></label>
-        </fieldset>
-      </figure>
-    </section>
-
-    <!-- After a call: what Rusty marks (rules/grade.py) -->
-    <section class="people people--card proof" id="after" aria-labelledby="proof-title">
-      <div class="proof__in">
+    <!-- Between two calls: two cards side by side, to swipe or to switch. The first is rules/grade.py, the second
+         rules/plan.py targets() and rules/shape.py. -->
+    <section class="between" id="after" aria-labelledby="between-title">
+      <div class="sect between__head">
         <div>
-          <h2 id="proof-title" class="reveal">What Rusty does after each call</h2>
-          <p class="why reveal" style="--i:1">What counts is what you say. No quizzes.</p>
-          <p class="proof__lede reveal" style="--i:1">Rusty goes through the whole conversation: what came out right, where you needed help, and which words were new.</p>
-          <figure class="marked" data-reveal>
-            <blockquote>“Yesterday I <mark class="m-1">went</mark> to the <mark class="m-3">cinema</mark>, <mark class="m-2">because</mark> I was tired.”</blockquote>
-            <figcaption>
-              <p class="m-1"><strong>Talking about the past</strong> Right, without help.</p>
-              <p class="m-2"><strong>Saying why</strong> Right, with a little help.</p>
-              <p class="m-3"><strong>A new word</strong> You said it for the first time.</p>
-            </figcaption>
-          </figure>
+          <h2 id="between-title" class="reveal">What happens between calls</h2>
+          <p class="why reveal" style="--i:1">The homework is Rusty’s, not yours.</p>
         </div>
-        <div class="shot reveal reveal--scale"><div class="shot__screen"><img class="is-on" src="screens/level.jpg?v=3" alt="Rusty’s Activity screen: level A2, 30 skills, the words you know, and the stamps so far, from Stranger to Explorer." width="644" height="1400" loading="lazy"></div></div>
+        <fieldset class="pick pick--two reveal" style="--i:1">
+          <legend class="visually-hidden">Which part</legend>
+          <label><input type="radio" name="between" value="0" checked><span>After a call</span></label>
+          <label><input type="radio" name="between" value="1"><span>Before the next</span></label>
+        </fieldset>
       </div>
-    </section>
-
-    <!-- The next call: rules/plan.py targets() and rules/shape.py -->
-    <section class="sect duo next" id="next" aria-labelledby="next-title">
-      <div class="duo__media reveal reveal--scale"><img src="photos/outdoor-earbud-profile.jpg" alt="A woman on a path in the sun, an earbud in her ear." style="object-position: 62% 40%" loading="lazy"></div>
-      <div>
-        <h2 id="next-title" class="reveal">How Rusty plans your next call</h2>
-        <p class="why reveal" style="--i:1">You don’t have to plan a thing.</p>
-        <p class="next__lede reveal" style="--i:1">Every call builds on the last, with a few things at a time. Your Thursday call might have:</p>
-        <ul class="next__list" data-stagger>
-          <li><h3>A topic from your life</h3><p>Your sister’s wedding is on Saturday. That’s where the call starts.</p></li>
-          <li><h3>A mistake to practise again</h3><p>The past tense slipped on Tuesday, so it comes back first.</p></li>
-          <li><h3>A skill to check again</h3><p>You compared two things just right a few days ago. Is it still there?</p></li>
-          <li><h3>A new skill</h3><p>Making plans, because you’re ready for it.</p></li>
-        </ul>
-        <p class="next__note reveal">Was the last call too hard? Then this one is a step easier.</p>
+      <div class="between__track" tabindex="0" role="group" aria-label="After a call, and before the next">
+        <article class="between__card">
+          <div>
+            <h3>What Rusty does after each call</h3>
+            <p class="why">What counts is what you say. No quizzes.</p>
+            <p>Rusty goes through the whole conversation: what came out right, where you needed help, and which words were new.</p>
+            <figure class="marked" data-reveal>
+              <blockquote>“Yesterday I <mark class="m-1">went</mark> to the <mark class="m-3">cinema</mark>, <mark class="m-2">because</mark> I was tired.”</blockquote>
+              <figcaption>
+                <p class="m-1"><strong>Talking about the past</strong> Right, without help.</p>
+                <p class="m-2"><strong>Saying why</strong> Right, with a little help.</p>
+                <p class="m-3"><strong>A new word</strong> You said it for the first time.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="shot"><div class="shot__screen"><img class="is-on" src="screens/level.jpg?v=3" alt="Rusty’s Activity screen: level A2, 30 skills, the words you know, and the stamps so far, from Stranger to Explorer." width="644" height="1400" loading="lazy"></div></div>
+        </article>
+        <article class="between__card" id="next">
+          <div>
+            <h3>How Rusty plans your next call</h3>
+            <p class="why">You don’t have to plan a thing.</p>
+            <p>Every call builds on the last, with a few things at a time. Your Thursday call might have:</p>
+            <ul class="between__list">
+              <li><h4>A topic from your life</h4><p>Your sister’s wedding is on Saturday. That’s where the call starts.</p></li>
+              <li><h4>A mistake to practise again</h4><p>The past tense slipped on Tuesday, so it comes back first.</p></li>
+              <li><h4>A skill to check again</h4><p>You compared two things just right a few days ago. Is it still there?</p></li>
+              <li><h4>A new skill</h4><p>Making plans, because you’re ready for it.</p></li>
+            </ul>
+            <p class="between__note">Was the last call too hard? Then this one is a step easier.</p>
+          </div>
+          <div class="shot"><div class="shot__screen"><img class="is-on" src="screens/ringing.jpg" alt="A phone ringing: Rusty is calling." width="644" height="1400" loading="lazy"></div></div>
+        </article>
       </div>
     </section>
 
     <!-- A skill: the same rule as rules/skills.py, to try out -->
     <section class="sect hops" id="skills" aria-labelledby="hops-title">
       <div class="hops__head">
-        <h2 id="hops-title" class="reveal">How Rusty tracks your speaking skills</h2>
-        <div class="reveal" style="--i:1"><p class="why">It’s about what you can say.</p><p>Rusty follows around 80 skills in each language. A skill is something you can do when you speak, like these:</p></div>
+        <h2 id="hops-title" class="reveal">Rusty works with skills</h2>
+        <div class="reveal" style="--i:1"><p class="why">A skill is one thing you can do when you speak.</p><p>Talking about yesterday is one. Saying why is another. Rusty doesn’t go by chapters or lessons. It listens for skills like these:</p></div>
       </div>
       <!-- Six of the skills, as something you'd say; the underlined part is where the skill shows -->
       <ul class="hops__can" data-stagger>
@@ -300,6 +289,20 @@
         <li><p>“On Saturday I<span class="fix">’ll visit</span> my sister.”</p><small>Making plans</small></li>
         <li><p>“<span class="fix">If I had</span> time, <span class="fix">I’d learn</span> to sail.”</p><small>Imagining</small></li>
       </ul>
+      <!-- The skills of each language, as the app's own map (how-maps.json). A tap opens it big (how-charts.js). -->
+      <div class="maps">
+        <div class="hops__head">
+          <h3 class="reveal">Every skill in each language</h3>
+          <div class="reveal" style="--i:1"><p>Each dot is a skill, and a line means one builds on the other. No two languages look the same.</p></div>
+        </div>
+        <ul class="maps__list" data-stagger>
+          <li><button type="button" data-map="de"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-german.svg" alt="" width="22" height="22">German</span><span class="maps__n"><strong>78</strong> skills</span></button></li>
+          <li><button type="button" data-map="ru"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-russian.svg" alt="" width="22" height="22">Russian</span><span class="maps__n"><strong>79</strong> skills</span></button></li>
+          <li><button type="button" data-map="zh"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-mandarin.svg" alt="" width="22" height="22">Mandarin</span><span class="maps__n"><strong>82</strong> skills</span></button></li>
+        </ul>
+        <ul class="key"><li style="--k: var(--lv-1)">A1, first chats</li><li style="--k: var(--lv-2)">A2, everyday life</li><li style="--k: var(--lv-3)">B1, real conversations</li><li style="--k: var(--lv-4)">B2, at ease</li></ul>
+        <p class="maps__more"><button class="btn btn--quiet" type="button" data-map="de">Explore every skill</button></p>
+      </div>
       <div class="hops__head hops__head--two">
         <h2 class="reveal">How Rusty helps you remember what you’ve learnt</h2>
         <div class="reveal" style="--i:1"><p class="why">You practise it until it sticks.</p><p>Get a skill right on two different days, without help, and it counts as yours. Rusty still brings it back now and then, so you don’t lose it.</p></div>
@@ -330,36 +333,75 @@
       </div>
     </section>
 
-    <!-- Six months of an example learner (how-data.json). The pictures are the app's own: the cloud, the ball, the disc. -->
-    <section class="people people--card months" id="months" aria-labelledby="months-title">
-      <div class="months__in">
-        <div class="months__head">
-          <h2 id="months-title" class="reveal">What six months of practice could look like</h2>
-          <div class="reveal" style="--i:1"><p class="why">Every call adds a little.</p><p>Imagine you already speak some German and talk with Rusty every weekday for six months. Rusty doesn’t guess what you know, so it starts empty. It fills with what you could already say and what you learn on the way. An example, not a promise.</p></div>
-        </div>
-        <div class="months__pics">
-          <figure class="months__cloud"><canvas role="img" aria-label="A cloud of 78 connected dots, one for each skill in German. More of them turn green as the weeks go by."></canvas><figcaption><strong data-n="known">0</strong> skills you’ve shown</figcaption></figure>
-          <figure class="months__ball"><canvas role="img" aria-label="A glass ball that fills with green, with a line where each level ends."></canvas><figcaption><strong data-n="share">0%</strong> of all skills up to B2</figcaption></figure>
-          <figure class="months__disc"><canvas role="img" aria-label="A disc of the 2,000 most common words, the most common in the middle. Words light up as they are understood and said."></canvas><figcaption><strong data-n="said">0</strong> words you’ve used yourself</figcaption></figure>
-        </div>
-        <div class="months__time">
-          <button class="months__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-          <div class="months__track"><div class="months__stamps" aria-hidden="true"></div><input type="range" min="0" max="26" step="1" value="0" aria-label="Week"></div>
-          <output>Day 1</output>
-        </div>
-        <ul class="months__key"><li class="k-2">You can use it</li><li class="k-1">You’re getting there</li><li class="k-0">Hasn’t come up yet</li></ul>
+    <!-- Your level: how likely each level is, after each answer (rules/placing.py) -->
+    <section class="sect find" id="level" aria-labelledby="find-title">
+      <div>
+        <h2 id="find-title" class="reveal">How Rusty finds your level</h2>
+        <p class="why reveal" style="--i:1">Not sure of it yourself? That’s fine.</p>
+        <p class="find__lede reveal" style="--i:1">It takes your first two calls. You talk, listen to a few short bits, and say the words you know. “I don’t know” is a good answer too. You start where it feels comfortable, and Rusty keeps adjusting as you go.</p>
       </div>
+      <figure class="find__chart reveal" style="--i:1">
+        <div class="find__plot" role="img" aria-label="A curve over the levels from zero to C1. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
+        <figcaption aria-live="polite"></figcaption>
+        <fieldset class="pick pick--four">
+          <legend class="visually-hidden">How much Rusty has heard</legend>
+          <label><input type="radio" name="heard" value="0" checked><span>Nothing yet</span></label>
+          <label><input type="radio" name="heard" value="1"><span>3 answers</span></label>
+          <label><input type="radio" name="heard" value="2"><span>1st call</span></label>
+          <label><input type="radio" name="heard" value="3"><span>2nd call</span></label>
+        </fieldset>
+      </figure>
+    </section>
+
+    <!-- The four things Rusty goes by, in the app's own pictures: an example learner over six months (how-data.json, made by
+         _tools/how_learner.py with the app's rules). how-charts.js draws them; a tap opens one big. -->
+    <section class="four" id="months" aria-labelledby="months-title">
+      <div class="sect four__head">
+        <h2 id="months-title" class="reveal">How Rusty sees your progress</h2>
+        <div class="reveal" style="--i:1"><p class="why">Four things, because one number can’t say it all.</p><p>Your skills, your level, your words and your conversations. Together they show how well you really speak. Here’s what that could look like for someone who already speaks some German and has a call every weekday for six months. It starts empty, because only what you’ve shown counts.</p></div>
+      </div>
+      <div class="four__grid">
+        <figure class="pic" data-pic="cloud">
+          <figcaption><h3>Your skills</h3><p><strong data-n="known">0</strong><span>of 78 shown in a call</span></p></figcaption>
+          <canvas role="img" aria-label="A cloud of 78 connected dots, one for each skill in German. More of them turn green as the weeks go by."></canvas>
+          <button type="button">Look closer</button>
+        </figure>
+        <figure class="pic" data-pic="ball">
+          <figcaption><h3>Your level</h3><p><strong data-n="share">0%</strong><span>of the way from A1 to B2</span></p></figcaption>
+          <canvas role="img" aria-label="A glass ball that fills with green, with a line where each level ends."></canvas>
+          <button type="button">Look closer</button>
+        </figure>
+        <figure class="pic" data-pic="disc">
+          <figcaption><h3>Your words</h3><p><strong data-n="said">0</strong><span>you’ve used yourself</span></p></figcaption>
+          <canvas role="img" aria-label="A disc of the 2,000 most common words, the most common in the middle. Words light up as they are understood and said."></canvas>
+          <button type="button">Look closer</button>
+        </figure>
+        <figure class="pic" data-pic="tower">
+          <figcaption><h3>Your conversations</h3><p><strong data-n="talk">0</strong><span>words in a typical answer</span></p></figcaption>
+          <canvas role="img" aria-label="A tower with a disc for every few calls. The discs get wider as the answers get longer."></canvas>
+          <button type="button">Look closer</button>
+        </figure>
+      </div>
+      <div class="timebar">
+        <button class="timebar__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+        <input type="range" min="0" max="26" step="1" value="0" aria-label="Week">
+        <output>Day 1</output>
+      </div>
+      <ul class="key"><li style="--k: var(--dot-2)">You can use it</li><li style="--k: var(--dot-1)">You’re getting there</li><li style="--k: var(--dot-0)">Hasn’t come up yet</li></ul>
+      <p class="four__note">An example, not a promise.</p>
     </section>
 
     <!-- The stamps: rules/stages.py, word for word -->
-    <section class="sect stamps" id="stamps" aria-labelledby="stamps-title">
+    <section class="stamps" id="stamps" aria-labelledby="stamps-title">
+      <div class="stamps__media"><img src="photos/waterfront-friends-walking.jpg" alt="" loading="lazy"></div>
       <div class="stamps__copy">
         <h2 id="stamps-title" class="reveal">Language levels and milestones</h2>
         <p class="why reveal" style="--i:1">Sixteen stamps on the way.</p>
-        <p class="reveal" style="--i:1">Four levels are big steps, so Rusty cuts them into small ones. Your first two calls show where you begin. After that, each stamp is earned by talking, and it’s never taken back. They’re yours to enjoy, not an official certificate.</p>
-        <div class="stamps__one reveal" style="--i:2" aria-live="polite"><h3>The Explorer<small>A2.2</small></h3><p>You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things.</p></div>
+        <p class="reveal" style="--i:1">A level says how far you’ve come: from your first words (A1) to feeling at ease with anyone (B2). Those are four big steps, so Rusty cuts them into sixteen small ones, each with a stamp.</p>
+        <p class="reveal" style="--i:1">Your first two calls show where you begin. After that, you get a stamp when its skills are yours and a call goes well. It’s never taken back.</p>
       </div>
-      <div class="stamps__all" data-stagger>
+      <div class="stamps__pick">
+      <div class="stamps__all">
         <div>
           <h3>First chats<small>A1</small></h3>
           <ul>
@@ -397,14 +439,48 @@
           </ul>
         </div>
       </div>
+      <div class="stamps__one" aria-live="polite"><img src="stamps/explorer.svg" alt="" width="512" height="512"><div><h3>The Explorer<small>A2.2</small></h3><p>You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things.</p></div></div>
+      </div>
     </section>
 
-    <section class="phero phero--card keeps" aria-labelledby="keeps-title">
-      <div class="phero__media"><img src="photos/checking-app-by-window.jpg" alt="A woman by a window, her phone in her hand." style="object-position: 50% 30%" loading="lazy"></div>
-      <div class="panel__card reveal">
-        <h2 id="keeps-title">What Rusty knows about you</h2>
-        <p class="why">You decide what stays and what goes.</p>
-        <ul class="panel__list">
+    <!-- What Rusty knows: the twelve parts of a life are the app's own (rules/life.py, AREAS), and so is never asking about
+         health. The facts are the ones on the app's screens (screens/knows.jpg); the sentences are examples, one for each
+         level from A1 to B2. how.js draws the web from this list. -->
+    <section class="sect life" id="life" aria-labelledby="keeps-title">
+      <div class="life__head">
+        <h2 id="keeps-title" class="reveal">What Rusty knows about you</h2>
+        <div class="reveal" style="--i:1"><p class="why">The topics are yours. Your level sets how far you get with them.</p><p>Rusty keeps what you tell it in twelve parts of your life, and that’s what your calls are about. You could talk about your family in your first week and still be talking about it two years later, only with much more to say.</p></div>
+      </div>
+      <div class="life__both">
+        <div class="life__web"></div>
+        <div class="life__side">
+          <div class="life__card" aria-live="polite"><div></div></div>
+          <p class="life__ask" id="life-ask">Talk about it at your level</p>
+          <fieldset class="pick pick--four" aria-labelledby="life-ask">
+            <label><input type="radio" name="life" value="0"><span>A1</span></label>
+            <label><input type="radio" name="life" value="1" checked><span>A2</span></label>
+            <label><input type="radio" name="life" value="2"><span>B1</span></label>
+            <label><input type="radio" name="life" value="3"><span>B2</span></label>
+          </fieldset>
+        </div>
+        <ul class="life__all">
+          <li data-topic="Home"><h3>Home</h3><p>You’re moving to Lisbon in March.</p><ol><li>My flat is small, but I like it.</li><li>We’re moving to Lisbon in March.</li><li>I’ve found a flat that has a little balcony.</li><li>It’s not that I’m unhappy here. I just need a change.</li></ol></li>
+          <li data-topic="Your days"><h3>Your days</h3><p>You’re up at six and walk the dog first.</p><ol><li>I get up at six.</li><li>First I walk the dog, then I have breakfast.</li><li>If I don’t get up early, my whole day goes wrong.</li><li>I never thought I’d say this, but I’d miss my mornings.</li></ol></li>
+          <li data-topic="Family"><h3>Family</h3><p>Your sister Anna is getting married.</p><ol><li>My sister’s name is Anna.</li><li>My sister is getting married in June.</li><li>I have to give a speech, which makes me nervous.</li><li>Had I known about the speech, I’d have thought twice.</li></ol></li>
+          <li data-topic="Friends"><h3>Friends</h3><p>You’ve known Maria since school.</p><ol><li>Maria is my best friend.</li><li>I met Maria at school.</li><li>She’s the one I call when something goes wrong.</li><li>We can go months without talking and pick up where we left off.</li></ol></li>
+          <li data-topic="Work"><h3>Work</h3><p>You work in finance. Jonas is your colleague.</p><ol><li>I work in a bank.</li><li>Yesterday I had three meetings.</li><li>My boss asked me if I could take on more.</li><li>It was meant to be a quick call, and it took all morning.</li></ol></li>
+          <li data-topic="Free time"><h3>Free time</h3><p>You play padel on Sundays.</p><ol><li>I play padel on Sundays.</li><li>I play better than last year.</li><li>If it rained on Sunday, we’d play inside.</li><li>I’d rather lose a good game than win a dull one.</li></ol></li>
+          <li data-topic="Food"><h3>Food</h3><p>You cook when you need to switch off.</p><ol><li>I like soup.</li><li>I cooked for friends at the weekend.</li><li>It’s a dish that my grandmother used to make.</li><li>The trick is to leave it alone, however good it smells.</li></ol></li>
+          <li data-topic="Travel"><h3>Travel</h3><p>Japan is next on your list.</p><ol><li>I want to go to Japan.</li><li>Last summer we went to Italy.</li><li>I’ve heard that Japan is beautiful in spring.</li><li>What struck me most was how quiet the trains were.</li></ol></li>
+          <li data-topic="Your past"><h3>Your past</h3><p>You grew up by the sea.</p><ol><li>I’m from a small town.</li><li>When I was little, we lived by the sea.</li><li>That’s the house I grew up in.</li><li>Looking back, I had no idea how lucky we were.</li></ol></li>
+          <li data-topic="Plans"><h3>Plans</h3><p>You’d like to learn to sail.</p><ol><li>I want to learn to sail.</li><li>Next year I’m going to learn to sail.</li><li>If I had time, I’d learn to sail.</li><li>By next summer I’ll have learnt to sail, or sold the boat.</li></ol></li>
+          <li data-topic="Health"><h3>Health</h3><p>Rusty never asks about this. It’s only there if you bring it up.</p><ol><li>I’m tired today.</li><li>My back hurts, so I’m staying at home.</li><li>The doctor told me to take it easy.</li><li>It’s nothing serious, it’s just taking its time.</li></ol></li>
+          <li data-topic="You"><h3>You</h3><p>You like to take your time before you answer.</p><ol><li>I’m a bit shy.</li><li>I’m calmer than my sister.</li><li>I’m someone who needs time to think.</li><li>People take me for shy, but I’m just slow to warm up.</li></ol></li>
+        </ul>
+      </div>
+      <div class="life__yours reveal">
+        <h3>You decide what stays and what goes</h3>
+        <ul>
           <li><strong>See everything</strong><span>What Rusty knows about you has its own page in the app.</span></li>
           <li><strong>Add or delete</strong><span>Tell Rusty something new, or take something out.</span></li>
           <li><strong>Topics to avoid</strong><span>Name one, and Rusty won’t bring it up.</span></li>
@@ -458,6 +534,66 @@
       </div>
     </section>
 
+    <!-- Opens from "What if I get stuck?" in the call. Four moments and what Rusty does. To add one: copy an <li>. The lines are examples. -->
+    <dialog class="wl stuck" id="stuck" aria-labelledby="stuck-title">
+      <div class="wl__in">
+        <button class="wl__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="wl__head"><h2 id="stuck-title" tabindex="-1">What happens if you get stuck?</h2><p class="why">Rusty helps, and the conversation goes on.</p></div>
+        <ul class="stuck__list">
+        <li>
+          <div>
+            <h3>You didn’t hear it properly</h3>
+            <p>Ask again. You hear the same words, slowly and clearly.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Noch einmal, bitte?</p><small>Once more, please?</small></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Was machst du… am… Wochenende?</p><small>What are you doing at the weekend?</small></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>You don’t understand</h3>
+            <p>Rusty says it in English, and gives you a way to answer.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p>Sorry, I don’t understand.</p></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p>What do you do after work? You could say: <span lang="de">Ich gehe nach Hause und koche.</span></p><small>I go home and cook.</small></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>You make a mistake</h3>
+            <p>You hear it said right, once, and the conversation goes on. How much gets corrected is your choice: light, normal or strict.</p>
+          </div>
+          <div class="talk">
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ich <span class="slip">habe</span> gestern ins Kino gegangen.</p><small>I went to the cinema yesterday.</small></div>
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Ah, du <span class="fix">bist</span> ins Kino gegangen! Was hast du gesehen?</p><small>Oh, you went to the cinema! What did you see?</small></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>The call is too difficult</h3>
+            <p>Rusty notices and makes it easier on the spot: short sentences, common words, questions you can answer in one.</p>
+          </div>
+          <div class="talk">
+            <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Bist du heute zu Hause oder bei der Arbeit?</p><small>Are you at home today, or at work?</small></div>
+            <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Zu Hause!</p><small>At home!</small></div>
+          </div>
+        </li>
+      </ul>
+      </div>
+    </dialog>
+
+    <!-- A picture up close: how-charts.js fills it -->
+    <dialog class="wl closer" id="closer" aria-labelledby="closer-title">
+      <div class="closer__in">
+        <div class="closer__top"><div class="closer__pick"></div><button class="wl__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <div class="closer__stage"><div class="closer__zoom"><button type="button" aria-label="Closer">+</button><button type="button" aria-label="Further away">−</button></div></div>
+        <div class="closer__side"></div>
+        <div class="closer__time"></div>
+      </div>
+    </dialog>
+
   </main>
 
   <footer class="site-foot">
@@ -510,7 +646,8 @@
   </footer>
 
   <script src="script.js?v=20270125"></script>
-  <script src="call.js?v=20270124"></script>
-  <script src="how.js?v=20270121"></script>
+  <script src="call.js?v=20270125"></script>
+  <script src="how.js?v=20270126"></script>
+  <script src="how-charts.js?v=20270126"></script>
 </body>
 </html>
