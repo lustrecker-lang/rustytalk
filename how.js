@@ -44,15 +44,15 @@
       var was = good >= 2, text;
       if (how === 'wrong') {
         good = was ? 1 : 0; rest = Math.max(0.5, rest * 0.4);
-        text = was ? 'A slip costs one good day. It comes back in the next call.' : 'No harm done. It comes back in the next call.';
+        text = was ? 'A slip happens. It comes back in the next call.' : 'No harm done. It comes back in the next call.';
       } else if (how === 'help') text = was ? 'Still yours, but Rusty checks again soon.' : 'Nearly. Help doesn’t count yet, so it comes back soon.';
       else {
         good += 1; rest = rest < 1 ? 1 : Math.min(90, rest * 2.5);
-        text = good === 1 ? 'Right once. One more day to go.' : good === 2 ? 'Right on two different days. It’s yours.' : 'Still there. Next time, Rusty waits longer.';
+        text = good === 1 ? 'Right once. One more day to go.' : good === 2 ? 'Right on two different days, without help.' : 'Still there. Rusty waits longer before the next check.';
       }
       calls.push({ how: how, days: how === 'right' ? rest : 1 });
       if (calls.length > MOST) calls.shift();
-      word.textContent = good >= 2 ? 'Known' : 'Learning';
+      word.textContent = good >= 2 ? 'It’s yours' : 'Getting there';
       fig.classList.toggle('is-known', good >= 2);
       line.textContent = text;
       want = Math.max(12, calls.reduce(function (n, c) { return n + c.days; }, 0) * 1.06);
@@ -90,7 +90,7 @@
       svg.replaceChildren(out);
     };
     clear();
-    word.textContent = 'Not yet'; line.textContent = 'It hasn’t come up in a call.';
+    word.textContent = 'New'; line.textContent = 'It hasn’t come up in a call yet.';
     draw();
     fig.addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]');
@@ -132,15 +132,15 @@
   function level(curve) {
     var box = $('.find__plot'), cap = $('.find figcaption'), pick = $('.find .pick');
     if (!box) return;
-    var SAYS = ['Before your first call, it could be anything.', 'Three answers in: probably A2 or B1.',
-      'After the first call: most likely A2.', 'After the second: between A2 and B1. So you start at A2.'];
-    var NAMES = ['Zero', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    var SAYS = ['Before your first call, it could be anything.', 'A few answers in, Rusty has a first idea.',
+      'After the first call: most likely A2.', 'After the second: between A2 and B1. So you start at A2, the easier one.'];
+    var NAMES = ['Zero', 'A1', 'A2', 'B1', 'B2', 'C1'], PLAIN = ['', 'First chats', 'Everyday life', 'Conversations', 'At ease', ''];
     var svg = el('svg', {}); box.appendChild(svg);
     var now = curve[0].w.slice(), at = 0, raf = 0, last = 0, top = 30, band = 0, timer = 0, picked = false;
     var peak = function (w) { return Math.max.apply(null, w); };
     top = peak(now) * 1.9;
     var draw = function () {
-      var W = box.clientWidth, H = box.clientHeight, base = H - 34, n = now.length;
+      var W = box.clientWidth, H = box.clientHeight, plain = W >= 520, base = H - (plain ? 54 : 34), n = now.length;
       if (!W) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       var X = function (i) { return (i / (n - 1)) * W; }, Y = function (v) { return base - (v / top) * (base - 16); };
@@ -156,7 +156,8 @@
       out.appendChild(el('line', { x1: 0, x2: W, y1: base, y2: base, 'class': 'base' }));
       NAMES.forEach(function (name, i) {
         if (i) out.appendChild(el('line', { x1: w * i, x2: w * i, y1: base - 5, y2: base + 5, 'class': 'base' }));
-        out.appendChild(el('text', { x: w * (i + 0.5), y: H - 9, 'class': 'name' + (i === 2 && band > 0.5 ? ' is-on' : '') }, name));
+        out.appendChild(el('text', { x: w * (i + 0.5), y: base + 25, 'class': 'name' + (i === 2 && band > 0.5 ? ' is-on' : '') }, name));
+        if (plain && PLAIN[i]) out.appendChild(el('text', { x: w * (i + 0.5), y: base + 45, 'class': 'plain' }, PLAIN[i]));
       });
       svg.replaceChildren(out);
     };
@@ -345,7 +346,7 @@
     var go = function (w) {
       week = w; range.value = w; range.style.setProperty('--x', w / END);
       out.textContent = w ? 'Week ' + w : 'Day 1';
-      range.setAttribute('aria-valuetext', out.textContent + ': ' + data.weeks[w][0] + ' skills known, ' + data.weeks[w][2] + ' words said');
+      range.setAttribute('aria-valuetext', out.textContent + ': ' + data.weeks[w][0] + ' skills shown, ' + data.weeks[w][2] + ' words used');
       rail.querySelectorAll('img').forEach(function (i) { i.classList.toggle('is-on', w >= Number(i.getAttribute('data-week'))); });
       if (still) frame(performance.now());
     };

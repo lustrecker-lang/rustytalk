@@ -650,7 +650,7 @@ html.menu-open { overflow: hidden; }
 .talk__note { margin-top: 1.1rem; font-size: 0.85rem; color: var(--muted); }
 .call .talk__note { text-align: right; }
 
-/* The player: only there once there is a recording (how.html, data-audio) */
+/* The player: only there once there is a recording (how.html, call.js) */
 .player { display: flex; align-items: center; gap: 16px; max-width: 360px; margin-top: 2rem; }
 .player[hidden] { display: none; }
 .player__btn {
@@ -758,6 +758,20 @@ html:not(.js) .pick { display: none; }
 .payoff .btn { margin-top: 2rem; }
 
 /* How Rusty works (how.html) */
+/* One call leads to the next: four steps on a line that comes back to the start, and a dot that goes round it */
+.round + .call { padding-top: 0; }
+.round__loop { --in: clamp(26px, 3vw, 38px); --r: clamp(30px, 4vw, 48px); position: relative; margin-top: clamp(34px, 4.4vw, 56px); padding: 0 var(--in) var(--in); border: 2px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: var(--r); }
+.round__loop ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px); }
+.round__loop li { position: relative; padding-top: clamp(30px, 3.4vw, 42px); }
+.round__loop li::before { content: ""; position: absolute; left: 0; top: -10px; width: 18px; height: 18px; border: 2px solid color-mix(in srgb, var(--ink) 50%, var(--bg)); border-radius: 50%; background: var(--bg); }
+.round__loop h3 { font-size: clamp(1.2rem, 1.8vw, 1.42rem); line-height: 1.2; }
+.round__loop li p { max-width: 26ch; margin-top: 0.5rem; color: var(--muted); }
+.round__again { margin-top: clamp(22px, 2.6vw, 34px); text-align: center; font-weight: 600; text-wrap: balance; }
+.round__loop::after { content: none; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--green); offset-path: inset(-1px round var(--r)); offset-rotate: 0deg; }
+@supports (offset-path: inset(0 round 1px)) {
+  @media (prefers-reduced-motion: no-preference) { .round__loop::after { content: ""; animation: round 18s linear infinite; } }
+}
+@keyframes round { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 .inside { padding-top: 0; }
 .inside__note { margin-top: 0.6rem; padding: 20px 0 0 2.4rem; border-top: 1px solid var(--hair); color: var(--muted); }
 /* A moment on the left, what's said on the right */
@@ -787,16 +801,16 @@ html:not(.js) .pick { display: none; }
 .marked figcaption strong { margin-right: 0.35em; color: var(--cream-ink); font-weight: 600; }
 /* Finding the level: a curve that gets narrower */
 .find { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6.5vw, 96px); align-items: center; }
-.sect.find { padding-top: var(--section); }
 .find__lede, .hops__head p, .stamps__copy > p, .next__lede { max-width: 42ch; margin-top: 1.1rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); color: var(--muted); }
 .find__chart, .hops__fig { margin: 0; }
-.find__plot { height: clamp(220px, 27vw, 320px); }
+.find__plot { height: clamp(220px, 28vw, 336px); }
 .find__plot svg, .hops__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .find__plot .under { fill: var(--green); opacity: 0.16; }
 .find__plot .over { fill: none; stroke: var(--green); stroke-width: 3; stroke-linejoin: round; }
 .find__plot .base, .hops__plot .base { stroke: var(--ink); stroke-opacity: 0.22; }
 .find__plot .start { fill: color-mix(in srgb, var(--ink) 6%, transparent); }
 .find__plot text, .hops__plot text { fill: var(--muted); font-family: var(--font); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.find__plot .plain { font-size: 12.5px; font-weight: 500; }
 .find__plot .here { fill: var(--ink); font-size: 14px; }
 .find__plot .is-on { fill: var(--ink); }
 .find figcaption { min-height: 3em; margin-top: 18px; font-family: var(--serif); font-size: clamp(1.12rem, 1.7vw, 1.34rem); line-height: 1.35; text-align: center; text-wrap: balance; }
@@ -806,7 +820,13 @@ html:not(.js) .pick { display: none; }
 /* A skill: each hop is how long Rusty waits before it comes back */
 .hops__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(10px, 5vw, 80px); align-items: end; }
 .hops__head p { margin-top: 0; }
-.hops__fig { margin-top: clamp(26px, 4vw, 48px); }
+/* What a skill is: six of them, as something you'd say */
+.hops__can { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 38px) clamp(20px, 4vw, 56px); margin-top: clamp(28px, 4vw, 50px); }
+.hops__can p { font-family: var(--serif); font-size: clamp(1.16rem, 1.8vw, 1.42rem); line-height: 1.32; letter-spacing: -0.01em; text-wrap: balance; }
+.hops__can small { display: block; margin-top: 6px; font-size: 0.96rem; color: var(--muted); }
+.hops__head--two { margin-top: clamp(44px, 6vw, 76px); padding-top: clamp(30px, 4vw, 48px); border-top: 1px solid var(--hair); }
+.hops__head h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.15; }
+.hops__fig { margin-top: clamp(22px, 3vw, 36px); }
 .hops__now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; min-height: 3.2rem; }
 .hops__now strong { font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; transition: color 0.4s ease; }
 .hops__fig.is-known strong { color: var(--green); }
@@ -829,7 +849,11 @@ html:not(.js) .pick { display: none; }
 .hops__ask button:active { transform: scale(0.97); }
 html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pics, .months__time, .months__key), .no-charts :is(.find__chart, .months) { display: none; }
 /* A word: three steps, in the colours the app's disc of words has */
-.word h2 { max-width: 16ch; }
+.word h2 { max-width: 18ch; }
+.word__lede { margin-top: 1.1rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); color: var(--muted); }
+.word__steps blockquote { margin: 0.8rem 0 0; }
+.word__steps blockquote p { max-width: none; margin: 0; font-family: var(--serif); font-size: clamp(1.16rem, 1.8vw, 1.36rem); line-height: 1.3; color: var(--ink); }
+.word__steps blockquote small { display: block; margin-top: 2px; font-size: 0.9rem; color: var(--muted); }
 .word__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(28px, 4vw, 52px); }
 .word__steps li { position: relative; padding-top: 44px; }
 .word__steps li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 20%, var(--bg)); }
@@ -837,7 +861,7 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
 .word__steps .is-said::before { background: var(--green); }
 .word__steps li:not(:last-child)::after { content: ""; position: absolute; left: 34px; right: calc(-1 * clamp(20px, 4vw, 56px) + 12px); top: 10px; height: 2px; background: var(--hair); }
 .word__steps h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
-.word__steps p { max-width: 30ch; margin-top: 0.5rem; color: var(--muted); }
+.word__steps li > p { max-width: 30ch; margin-top: 0.8rem; color: var(--muted); }
 .word__back { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px clamp(20px, 4vw, 56px); align-items: baseline; margin-top: clamp(30px, 4vw, 52px); padding-top: clamp(22px, 2.6vw, 32px); border-top: 1px solid var(--hair); }
 .word__back ol { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
 .word__back li { position: relative; padding-top: 20px; white-space: nowrap; }
@@ -888,9 +912,12 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
 .stamps__one h3 { font-size: clamp(1.5rem, 2.5vw, 2.1rem); }
 .stamps__one small { margin-left: 0.55em; font-family: var(--font); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--green); }
 .stamps__one p { max-width: 44ch; margin-top: 0.7rem; color: var(--muted); }
-.stamps__all { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px) 6px; }
+.stamps__all { display: grid; gap: clamp(22px, 2.6vw, 34px); }
+.stamps__all h3 { padding-top: 14px; border-top: 1px solid var(--hair); font-size: 1.16rem; }
+.stamps__all h3 small { margin-left: 0.5em; font-family: var(--font); font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.stamps__all ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 4px; margin-top: 12px; }
 .stamps__all button { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 4px 0 8px; border: 0; border-radius: 18px; background: none; color: var(--muted); font: 500 clamp(0.8rem, 1.25vw, 0.95rem)/1.25 var(--font); cursor: pointer; }
-.stamps__all img { width: min(100%, 92px); height: auto; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.stamps__all img { width: min(100%, 80px); height: auto; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .stamps__all [aria-pressed="true"] { color: var(--ink); font-weight: 700; }
 .stamps__all [aria-pressed="true"] span { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .stamps__all [aria-pressed="true"] img { transform: scale(1.1); }
@@ -933,7 +960,16 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
   .months__track { padding-top: 48px; }
   .stamps__copy { display: contents; }
   .stamps { gap: 0; }
-  .stamps__all { gap: 16px 4px; margin-top: 30px; }
+  .stamps__all { margin-top: 30px; }
+  .stamps__all ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hops__can { grid-template-columns: 1fr; gap: 20px; }
+  .round__loop { padding: var(--in) var(--in) var(--in) 0; }
+  .round__loop ol { grid-template-columns: 1fr; gap: 24px; }
+  .round__loop li { padding: 0 0 0 28px; }
+  .round__loop li::before { left: -10px; top: 4px; }
+  .round__loop li p { max-width: 34ch; }
+  .round__again { padding-left: 28px; text-align: left; }
+  .round__loop::after { animation-direction: reverse; }
   .stamps__all img { width: 62px; }
   .stamps__one { order: 1; min-height: 15.5rem; margin-top: 22px; padding-top: 22px; }
 }
@@ -949,27 +985,7 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
 .voices__list small { display: block; margin-top: 0.3em; font-family: var(--font); font-size: 0.9rem; color: var(--muted); }
 .voices h2, .voices__say { font-family: var(--serif); font-weight: 600; font-size: clamp(2.3rem, 5.4vw, 4.2rem); line-height: 1.05; letter-spacing: -0.028em; text-wrap: balance; }
 .voices__end { margin-top: 1.2rem; }
-.voices__end { position: relative; }
-.voices__words p:last-child { max-width: 46ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
-.voices__words { transition: opacity 0.4s ease 0.2s; }
-.voices__end.is-heard .voices__words { opacity: 0; transition: opacity 0.2s ease; }
-/* The line being said while the example call plays, in the place of the words (call.js) */
-.voices__now { position: absolute; inset: 0 0 auto; min-height: calc(100% - 70px); display: grid; align-content: center; justify-items: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-.voices__now.is-on { opacity: 1; transition: opacity 0.35s ease; }
-.voices__now p { max-width: 24ch; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; }
-.voices__now .is-you { color: var(--green); }
-:root[data-theme="dark"] .voices__now .is-you { color: #3fb08c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .voices__now .is-you { color: #3fb08c; } }
-.voices__now small { margin-top: 0.6rem; font-size: clamp(0.98rem, 1.4vw, 1.12rem); color: var(--muted); }
-.hear { display: inline-flex; align-items: center; gap: 8px; height: 48px; margin-top: 1.25rem; padding: 0 20px 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font: 600 1rem/1 var(--font); cursor: pointer; transition: background-color 0.25s ease, transform 0.25s var(--ease); }
-.hear[hidden] { display: none; }
-.hear:hover { background: color-mix(in srgb, var(--ink) 11%, transparent); }
-.hear:active { transform: scale(0.97); }
-.hear svg { width: 24px; height: 24px; color: var(--green); }
-.hear .q, .hear.is-playing .p { display: none; }
-.hear.is-playing .q { display: block; }
-.hear__name { min-width: 5.1em; text-align: left; }
-.hear__time { color: var(--muted); font-weight: 500; font-feature-settings: "tnum" 1; }
+.voices__end p:last-child { max-width: 46ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
 .voices canvas { display: none; }
 .voices.is-live { height: 665vh; padding: 0; }
 .voices.is-live .voices__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
@@ -1059,6 +1075,42 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
 .langs__next a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 @media (hover: hover) { .lang:hover .lang__roll { transform: translateY(-50%); } }
 .lang:focus-visible .lang__roll { transform: translateY(-50%); }
+
+/* Try Rusty (try.js): the mouth, what it says, and one button. The flags under it choose the language. */
+.try[hidden] { display: none; }
+.try { display: flex; flex-direction: column; align-items: center; margin-top: clamp(20px, 2.6vw, 30px); }
+.try__mouth { display: block; width: clamp(190px, 20vw, 246px); aspect-ratio: 1060 / 871; transform: rotate(-7deg); }
+.try__say { display: grid; align-content: center; justify-items: center; min-height: 7.4rem; margin-top: 0.2rem; transition: opacity 0.2s ease; }
+.try__say.is-going { opacity: 0; }
+.try__say p { max-width: 21ch; font-family: var(--serif), "Songti SC", "Noto Serif SC", serif; font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.try__say small { max-width: 38ch; margin-top: 0.55rem; font-size: clamp(0.98rem, 1.4vw, 1.12rem); line-height: 1.45; color: var(--muted); text-wrap: balance; }
+.try__say small:empty { display: none; }
+.try__say a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.try__check:empty { display: none; }
+.try__check:not(.is-asking) { position: absolute; }
+.try__check.is-asking { margin-bottom: 1rem; }
+.try__do { display: grid; justify-items: center; align-content: start; min-height: 116px; margin-top: 0.3rem; }
+.try__call { position: relative; display: grid; place-items: center; width: 72px; height: 72px; margin: 6px 0 0; padding: 0; border: 0; border-radius: 50%; color: #fff; background: var(--green); cursor: pointer; transition: transform 0.3s var(--ease), background-color 0.35s ease; }
+.try__call:hover { transform: scale(1.05); }
+.try__call:active { transform: scale(0.96); }
+.try__call[hidden], .try__join[hidden] { display: none; }
+.try__phone { width: 38px; height: 38px; transition: transform 0.45s var(--ease); }
+.try.is-on .try__call { background: #b4472f; }
+.try.is-on .try__phone { transform: rotate(135deg); }
+/* The seconds left, as a line around the button that gets shorter */
+.try__ring { position: absolute; inset: -8px; width: 88px; height: 88px; transform: rotate(-90deg); opacity: 0; transition: opacity 0.4s ease; }
+.try__ring circle { fill: none; stroke: color-mix(in srgb, var(--ink) 46%, transparent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--left, 1)); }
+.try.is-talking .try__ring { opacity: 1; }
+.try__clock { margin-top: 13px; font-size: 0.9rem; line-height: 1.3; color: var(--muted); font-feature-settings: "tnum" 1; }
+.try__join { margin-top: 8px; }
+/* Open: the flags are smaller, and say which one it is */
+.langs.is-try .langs__grid { gap: 8px clamp(14px, 4vw, 48px); margin-top: clamp(10px, 1.6vw, 18px); transition: opacity 0.4s ease; }
+.langs.is-try .lang__flag { width: clamp(76px, 10vw, 112px); }
+.langs.is-try .lang__name { font-size: clamp(1.02rem, 1.4vw, 1.18rem); }
+.langs.is-try .lang { opacity: 0.5; transition: opacity 0.3s ease; }
+.langs.is-try .lang:hover, .langs.is-try .lang[aria-pressed="true"] { opacity: 1; }
+.langs.is-busy .langs__grid, .langs.is-busy .langs__next { opacity: 0.25; pointer-events: none; }
+.langs__next { transition: opacity 0.4s ease; }
 
 /* Pricing: Free and Pro in one table on glass */
 .plans {

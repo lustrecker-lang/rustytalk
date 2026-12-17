@@ -511,10 +511,7 @@
 
   /* One token per send: they work once. Nearly everyone is checked without seeing anything; when Cloudflare isn't
      sure it shows a box to tick, and then we wait for them. */
-  function checker(form) {
-    var box = document.createElement('div');
-    box.className = 'form__check';
-    form.querySelector('.form__foot').before(box);
+  function checker(box, action) {
     var id = null;
     var waiting = null;
     var tell = function () {};
@@ -534,7 +531,7 @@
           if (id === null) {
             id = t.render(box, {
               sitekey: SITE_KEY,
-              action: form.getAttribute('data-lead'),
+              action: action,
               execution: 'execute',
               appearance: 'interaction-only',
               'response-field': false,
@@ -554,9 +551,14 @@
     };
   }
 
+  window.RustyCheck = checker; /* for try.js */
+
   forms.forEach(function (form) {
     var error = form.querySelector('.form__error');
-    var getToken = checker(form);
+    var check = document.createElement('div');
+    check.className = 'form__check';
+    form.querySelector('.form__foot').before(check);
+    var getToken = checker(check, form.getAttribute('data-lead'));
     form.addEventListener('input', loadTurnstile, { once: true });
     var done = form.querySelector('.form__done');
     /* "Another language" opens a field to name it. */

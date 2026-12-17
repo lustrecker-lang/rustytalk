@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Rusty works · Rusty</title>
-  <meta name="description" content="What happens in a call, and what Rusty does with it afterwards: how it finds your level, when a skill or a word counts as yours, how you earn a stamp, and how the next call is planned.">
+  <meta name="description" content="You talk, and Rusty takes care of the rest: what a call is like, what happens when you get stuck, how Rusty finds your level, plans the next call and shows you what you can already say.">
   <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f6f2eb">
   <meta property="og:title" content="How Rusty works · Rusty">
-  <meta property="og:description" content="What happens in a call, and what Rusty does with it afterwards: how it finds your level, when a skill or a word counts as yours, how you earn a stamp, and how the next call is planned.">
+  <meta property="og:description" content="You talk, and Rusty takes care of the rest: what a call is like, what happens when you get stuck, how Rusty finds your level, plans the next call and shows you what you can already say.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://rusty.talk/how.html">
   <meta property="og:url" content="https://rusty.talk/how.html">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270120">
+  <link rel="stylesheet" href="styles.css?v=20270121">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -106,7 +106,21 @@
       <div class="phero__media"><img src="photos/voice-closeup-profile-02.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 34%" fetchpriority="high"></div>
       <div class="phero__copy">
         <h1>How Rusty<br>works.</h1>
-        <p>You talk. Rusty listens, remembers, and plans the next call around you.</p>
+        <p>You talk. Rusty takes care of the rest.</p>
+      </div>
+    </section>
+
+    <!-- The whole thing at a glance, before any detail: one call leads to the next -->
+    <section class="sect round" aria-labelledby="round-title">
+      <h2 id="round-title" class="reveal">One call leads to the next.</h2>
+      <div class="round__loop reveal" style="--i:1">
+        <ol>
+          <li><h3>You talk</h3><p>About your day, your work, whatever’s on your mind.</p></li>
+          <li><h3>Rusty listens</h3><p>What can you already say? Where do you get stuck?</p></li>
+          <li><h3>The next call is yours</h3><p>What slipped comes back. Something new comes when you’re ready.</p></li>
+          <li><h3>It gets easier</h3><p>Little by little, you say more and need less help.</p></li>
+        </ol>
+        <p class="round__again">Then you talk again, and Rusty knows where to start.</p>
       </div>
     </section>
 
@@ -207,11 +221,31 @@
     <!-- From here on: what Rusty does with a call. Everything said is the app's own rules (its brain/rusty_brain/rules):
          skills.py, vocabulary.py, placing.py, stages.py and plan.py. Change a rule there, and it has to change here.
          The charts are how.js and how-data.json: an example learner, run through those same rules. -->
+    <!-- Your level: how likely each level is, after each answer (rules/placing.py) -->
+    <section class="sect find" id="level" aria-labelledby="find-title">
+      <div>
+        <h2 id="find-title" class="reveal">Not sure of your level? That’s fine.</h2>
+        <p class="find__lede reveal" style="--i:1">Your first two calls find it. You talk, listen to a few short bits, and say the words you know. “I don’t know” is a good answer too. You start where it feels comfortable, and Rusty keeps adjusting as you go.</p>
+      </div>
+      <figure class="find__chart reveal" style="--i:1">
+        <div class="find__plot" role="img" aria-label="A curve over the levels from zero to C1. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
+        <figcaption aria-live="polite"></figcaption>
+        <fieldset class="pick pick--four">
+          <legend class="visually-hidden">How much Rusty has heard</legend>
+          <label><input type="radio" name="heard" value="0" checked><span>Nothing yet</span></label>
+          <label><input type="radio" name="heard" value="1"><span>A few answers</span></label>
+          <label><input type="radio" name="heard" value="2"><span>1st call</span></label>
+          <label><input type="radio" name="heard" value="3"><span>2nd call</span></label>
+        </fieldset>
+      </figure>
+    </section>
+
+    <!-- After a call: what Rusty marks (rules/grade.py) -->
     <section class="people people--card proof" id="after" aria-labelledby="proof-title">
       <div class="proof__in">
         <div>
-          <h2 id="proof-title" class="reveal">What counts is what you say.</h2>
-          <p class="proof__lede reveal" style="--i:1">No quizzes. After each call, Rusty goes through everything you said, line by line, and marks it.</p>
+          <h2 id="proof-title" class="reveal">You don’t have to plan a thing.</h2>
+          <p class="proof__lede reveal" style="--i:1">After each call, Rusty goes through what you said: what came out right, where you needed help, and which words were new. No quizzes.</p>
           <figure class="marked" data-reveal>
             <blockquote>“Yesterday I <mark class="m-1">went</mark> to the <mark class="m-3">cinema</mark>, <mark class="m-2">because</mark> I was tired.”</blockquote>
             <figcaption>
@@ -225,103 +259,6 @@
       </div>
     </section>
 
-    <!-- Your level: how likely each level is, after each answer (rules/placing.py) -->
-    <section class="sect find" id="level" aria-labelledby="find-title">
-      <div>
-        <h2 id="find-title" class="reveal">Two calls find your level.</h2>
-        <p class="find__lede reveal" style="--i:1">No single answer decides. Each one makes some levels likelier and rules others out. If you end up between two, you start at the lower one, and your next calls keep checking.</p>
-      </div>
-      <figure class="find__chart reveal" style="--i:1">
-        <div class="find__plot" role="img" aria-label="A curve over the levels from zero to C1. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
-        <figcaption aria-live="polite"></figcaption>
-        <fieldset class="pick pick--four">
-          <legend class="visually-hidden">How much Rusty has heard</legend>
-          <label><input type="radio" name="heard" value="0" checked><span>Nothing yet</span></label>
-          <label><input type="radio" name="heard" value="1"><span>3 answers</span></label>
-          <label><input type="radio" name="heard" value="2"><span>1st call</span></label>
-          <label><input type="radio" name="heard" value="3"><span>2nd call</span></label>
-        </fieldset>
-      </figure>
-    </section>
-
-    <!-- A skill: the same rule as rules/skills.py, to try out -->
-    <section class="sect hops" id="skills" aria-labelledby="hops-title">
-      <div class="hops__head">
-        <h2 id="hops-title" class="reveal">Right twice, and it’s yours.</h2>
-        <p class="reveal" style="--i:1">Each language has around 80 skills, like talking about the past. One counts when you get it right on two different days, without help. After that, Rusty waits longer and longer before checking again.</p>
-      </div>
-      <figure class="hops__fig reveal">
-        <div class="hops__now" aria-live="polite"><strong></strong><span></span></div>
-        <div class="hops__plot" aria-hidden="true"></div>
-        <div class="hops__ask">
-          <p>The next call comes. How does it go?</p>
-          <div><button type="button" data-go="right">Right</button><button type="button" data-go="help">With help</button><button type="button" data-go="wrong">Wrong</button></div>
-        </div>
-      </figure>
-    </section>
-
-    <!-- A word: rules/vocabulary.py -->
-    <section class="sect word" id="words" aria-labelledby="word-title">
-      <h2 id="word-title" class="reveal">A word is yours when you’ve said it.</h2>
-      <ol class="word__steps" data-stagger>
-        <li class="is-heard"><h3>Heard</h3><p>Rusty uses it in a conversation.</p></li>
-        <li class="is-followed"><h3>Understood</h3><p>It came up at least twice, and you followed.</p></li>
-        <li class="is-said"><h3>Said</h3><p>You used it yourself. Repeating it right after Rusty doesn’t count.</p></li>
-      </ol>
-      <div class="word__back reveal">
-        <p>Had to ask for one? It comes back, until it stays.</p>
-        <ol><li>Next day</li><li>3 days</li><li>1 week</li><li>3 weeks</li><li>2 months</li></ol>
-      </div>
-    </section>
-
-    <!-- Six months of an example learner (how-data.json). The pictures are the app's own: the cloud, the ball, the disc. -->
-    <section class="people people--card months" id="months" aria-labelledby="months-title">
-      <div class="months__in">
-        <div class="months__head">
-          <h2 id="months-title" class="reveal">Six months, filling in.</h2>
-          <p class="reveal" style="--i:1">An example, worked out with the app’s own rules: from A2, a call every weekday. It begins at zero, because only what Rusty has heard counts.</p>
-        </div>
-        <div class="months__pics">
-          <figure class="months__cloud"><canvas role="img" aria-label="A cloud of 78 connected dots, one for each skill in German. More of them turn green as the weeks go by."></canvas><figcaption><strong data-n="known">0</strong> skills known</figcaption></figure>
-          <figure class="months__ball"><canvas role="img" aria-label="A glass ball that fills with green, with a line where each level ends."></canvas><figcaption><strong data-n="share">0%</strong> of all skills</figcaption></figure>
-          <figure class="months__disc"><canvas role="img" aria-label="A disc of the 2,000 most common words, the most common in the middle. Words light up as they are understood and said."></canvas><figcaption><strong data-n="said">0</strong> words said</figcaption></figure>
-        </div>
-        <div class="months__time">
-          <button class="months__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-          <div class="months__track"><div class="months__stamps" aria-hidden="true"></div><input type="range" min="0" max="26" step="1" value="0" aria-label="Week"></div>
-          <output>Day 1</output>
-        </div>
-        <ul class="months__key"><li class="k-2">Known, or said</li><li class="k-1">Learning, or understood</li><li class="k-0">Not yet</li></ul>
-      </div>
-    </section>
-
-    <!-- The stamps: rules/stages.py, word for word -->
-    <section class="sect stamps" id="stamps" aria-labelledby="stamps-title">
-      <div class="stamps__copy">
-        <h2 id="stamps-title" class="reveal">Sixteen stamps on the way.</h2>
-        <p class="reveal" style="--i:1">Every level is made of small stages. Once all the skills of the next one are yours, its stamp lands at the end of a call that went well. It’s never taken back.</p>
-        <div class="stamps__one reveal" style="--i:2" aria-live="polite"><h3>The Explorer<small>A2.2</small></h3><p>You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things.</p></div>
-      </div>
-      <ul class="stamps__all" data-stagger>
-            <li><button type="button" data-code="A0" data-can="You’re at the very start: a few words, maybe a greeting. Everything from here is new ground." aria-pressed="false"><img src="stamps/stranger.svg" alt="" width="512" height="512" loading="lazy"><span>Stranger</span></button></li>
-            <li><button type="button" data-code="A1.1" data-can="You can greet people, say who you are and where you’re from, and answer simple questions about yourself. You understand short, slow questions, especially when they’re repeated." aria-pressed="false"><img src="stamps/tourist.svg" alt="" width="512" height="512" loading="lazy"><span>Tourist</span></button></li>
-            <li><button type="button" data-code="A1.2" data-can="You can have a short, simple chat about yourself: your family, your things, what you like and don’t like. You answer in short sentences and ask a few questions back. People need to speak slowly and clearly." aria-pressed="false"><img src="stamps/guest.svg" alt="" width="512" height="512" loading="lazy"><span>Guest</span></button></li>
-            <li><button type="button" data-code="A1.3" data-can="You can talk about everyday life: what you do, eat, read and watch, at home and at work. You put simple sentences together on your own, and you follow slow, clear speech." aria-pressed="false"><img src="stamps/newcomer.svg" alt="" width="512" height="512" loading="lazy"><span>Newcomer</span></button></li>
-            <li><button type="button" data-code="A1.4" data-can="You can talk about your life now and what already happened: your routine, your home, your weekend, where things are. You link a few sentences together, and you get by in simple moments with patient people." aria-pressed="false"><img src="stamps/neighbour.svg" alt="" width="512" height="512" loading="lazy"><span>Neighbour</span></button></li>
-            <li><button type="button" data-code="A2.1" data-can="You can talk about the people in your life: family, friends, colleagues, what they do. You say who you did things with and for. Short chats with people you know feel comfortable." aria-pressed="false"><img src="stamps/friend.svg" alt="" width="512" height="512" loading="lazy"><span>Friend</span></button></li>
-            <li><button type="button" data-code="A2.2" data-can="You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things." aria-pressed="true"><img src="stamps/explorer.svg" alt="" width="512" height="512" loading="lazy"><span>Explorer</span></button></li>
-            <li><button type="button" data-code="A2.3" data-can="You handle most everyday situations: shops, cafés, prices, amounts, ages, years. You compare things and say what’s missing. When you don’t know a word, you find another way and keep going." aria-pressed="false"><img src="stamps/regular.svg" alt="" width="512" height="512" loading="lazy"><span>Regular</span></button></li>
-            <li><button type="button" data-code="A2.4" data-can="You can make plans and tell a short story: what happened, what you were doing, what you’ll do next. You answer in full sentences, and everyday conversations rarely lose you." aria-pressed="false"><img src="stamps/resident.svg" alt="" width="512" height="512" loading="lazy"><span>Resident</span></button></li>
-            <li><button type="button" data-code="B1.1" data-can="You can describe people, places and things in detail, and explain exactly which one you mean. Your sentences are longer and hold together, on most topics you know." aria-pressed="false"><img src="stamps/observer.svg" alt="" width="512" height="512" loading="lazy"><span>Observer</span></button></li>
-            <li><button type="button" data-code="B1.2" data-can="You can hold a real conversation on topics you care about. You say what you think and why, agree and disagree, and follow when people talk naturally. Mistakes rarely stop the conversation." aria-pressed="false"><img src="stamps/debater.svg" alt="" width="512" height="512" loading="lazy"><span>Debater</span></button></li>
-            <li><button type="button" data-code="B1.3" data-can="You can talk about what isn’t real yet: wishes, plans that depend on something, what you’d do if. You give advice and react to other people’s ideas." aria-pressed="false"><img src="stamps/dreamer.svg" alt="" width="512" height="512" loading="lazy"><span>Dreamer</span></button></li>
-            <li><button type="button" data-code="B1.4" data-can="You can tell a full story and pass on what other people said. You handle dates, journeys and how things were done, and you keep up with natural, fast speech." aria-pressed="false"><img src="stamps/storyteller.svg" alt="" width="512" height="512" loading="lazy"><span>Storyteller</span></button></li>
-            <li><button type="button" data-code="B2.1" data-can="You talk easily and naturally, even with people you’ve just met. You use the small words that make speech sound real, and you move between casual and formal without thinking." aria-pressed="false"><img src="stamps/local.svg" alt="" width="512" height="512" loading="lazy"><span>Local</span></button></li>
-            <li><button type="button" data-code="B2.2" data-can="You follow films, news and fast talk between native speakers. Long, dense sentences don’t lose you, and you can build them yourself when you want to." aria-pressed="false"><img src="stamps/insider.svg" alt="" width="512" height="512" loading="lazy"><span>Insider</span></button></li>
-            <li><button type="button" data-code="B2.3" data-can="You say exactly what you mean. You pick between two ways of saying something for the shade of meaning, play with word order for emphasis, and it sounds right." aria-pressed="false"><img src="stamps/wordsmith.svg" alt="" width="512" height="512" loading="lazy"><span>Wordsmith</span></button></li>
-      </ul>
-    </section>
-
     <!-- The next call: rules/plan.py targets() and rules/shape.py -->
     <section class="sect duo next" id="next" aria-labelledby="next-title">
       <div class="duo__media reveal reveal--scale"><img src="photos/outdoor-earbud-profile.jpg" alt="A woman on a path in the sun, an earbud in her ear." style="object-position: 62% 40%" loading="lazy"></div>
@@ -332,9 +269,121 @@
           <li><h3>Something from your life</h3><p>Your sister’s wedding is on Saturday. That’s where the call starts.</p></li>
           <li><h3>Something that went wrong</h3><p>The past tense slipped on Tuesday, so it comes back first.</p></li>
           <li><h3>Something that’s due</h3><p>You compared two things just right a few days ago. Is it still there?</p></li>
-          <li><h3>Something new</h3><p>Making plans. You need it for your next stamp.</p></li>
+          <li><h3>Something new</h3><p>Making plans, because you’re ready for it.</p></li>
         </ul>
         <p class="next__note reveal">Was the last call too hard? Then this one is a step easier.</p>
+      </div>
+    </section>
+
+    <!-- A skill: the same rule as rules/skills.py, to try out -->
+    <section class="sect hops" id="skills" aria-labelledby="hops-title">
+      <div class="hops__head">
+        <h2 id="hops-title" class="reveal">It’s about what you can say.</h2>
+        <p class="reveal" style="--i:1">Rusty follows around 80 skills in each language. A skill is something you can do when you speak, like these:</p>
+      </div>
+      <!-- Six of the skills, as something you'd say; the underlined part is where the skill shows -->
+      <ul class="hops__can" data-stagger>
+        <li><p>“Yesterday I <span class="fix">cooked</span> for friends.”</p><small>Talking about the past</small></li>
+        <li><p>“I like it <span class="fix">because</span> it’s quiet.”</p><small>Saying why</small></li>
+        <li><p>“This one is <span class="fix">better than</span> that one.”</p><small>Comparing</small></li>
+        <li><p>“I’m going <span class="fix">to the station</span>.”</p><small>Saying where you’re going</small></li>
+        <li><p>“On Saturday I<span class="fix">’ll visit</span> my sister.”</p><small>Making plans</small></li>
+        <li><p>“<span class="fix">If I had</span> time, <span class="fix">I’d learn</span> to sail.”</p><small>Imagining</small></li>
+      </ul>
+      <div class="hops__head hops__head--two">
+        <h3 class="reveal">Practised until it sticks.</h3>
+        <p class="reveal" style="--i:1">Get one right on two different days, without help, and it counts as yours. Rusty still brings it back now and then, so you don’t lose it.</p>
+      </div>
+      <figure class="hops__fig reveal">
+        <div class="hops__now" aria-live="polite"><strong></strong><span></span></div>
+        <div class="hops__plot" aria-hidden="true"></div>
+        <div class="hops__ask">
+          <p>You talk about yesterday in your next call. How does it go?</p>
+          <div><button type="button" data-go="right">Right</button><button type="button" data-go="help">With help</button><button type="button" data-go="wrong">Wrong</button></div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- A word: rules/vocabulary.py -->
+    <section class="sect word" id="words" aria-labelledby="word-title">
+      <h2 id="word-title" class="reveal">Knowing a word isn’t the same as using it.</h2>
+      <p class="word__lede reveal" style="--i:1">Remember the mushrooms?</p>
+      <ol class="word__steps" data-stagger>
+        <li class="is-heard"><h3>You hear it</h3><blockquote><p lang="de">Pilze!</p><small>Mushrooms!</small></blockquote><p>Rusty says it in a conversation.</p></li>
+        <li class="is-followed"><h3>You understand it</h3><blockquote><p lang="de">Magst du Pilze?</p><small>Do you like mushrooms?</small></blockquote><p>It comes up again, and you can answer.</p></li>
+        <li class="is-said"><h3>You use it</h3><blockquote><p lang="de">Ich habe heute Pilze gekauft.</p><small>I bought mushrooms today.</small></blockquote><p>You say it yourself. Now it’s yours. Repeating it right after Rusty doesn’t count.</p></li>
+      </ol>
+      <div class="word__back reveal">
+        <p>You had to ask for this one, so it comes back until it stays.</p>
+        <ol><li>Next day</li><li>3 days</li><li>1 week</li><li>3 weeks</li><li>2 months</li></ol>
+      </div>
+    </section>
+
+    <!-- Six months of an example learner (how-data.json). The pictures are the app's own: the cloud, the ball, the disc. -->
+    <section class="people people--card months" id="months" aria-labelledby="months-title">
+      <div class="months__in">
+        <div class="months__head">
+          <h2 id="months-title" class="reveal">Watch it add up.</h2>
+          <p class="reveal" style="--i:1">Imagine you already speak some German and talk with Rusty every weekday for six months. Rusty doesn’t guess what you know, so it starts empty. It fills with what you could already say and what you learn on the way. An example, not a promise.</p>
+        </div>
+        <div class="months__pics">
+          <figure class="months__cloud"><canvas role="img" aria-label="A cloud of 78 connected dots, one for each skill in German. More of them turn green as the weeks go by."></canvas><figcaption><strong data-n="known">0</strong> skills you’ve shown</figcaption></figure>
+          <figure class="months__ball"><canvas role="img" aria-label="A glass ball that fills with green, with a line where each level ends."></canvas><figcaption><strong data-n="share">0%</strong> of all skills up to B2</figcaption></figure>
+          <figure class="months__disc"><canvas role="img" aria-label="A disc of the 2,000 most common words, the most common in the middle. Words light up as they are understood and said."></canvas><figcaption><strong data-n="said">0</strong> words you’ve used yourself</figcaption></figure>
+        </div>
+        <div class="months__time">
+          <button class="months__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+          <div class="months__track"><div class="months__stamps" aria-hidden="true"></div><input type="range" min="0" max="26" step="1" value="0" aria-label="Week"></div>
+          <output>Day 1</output>
+        </div>
+        <ul class="months__key"><li class="k-2">You can use it</li><li class="k-1">You’re getting there</li><li class="k-0">Hasn’t come up yet</li></ul>
+      </div>
+    </section>
+
+    <!-- The stamps: rules/stages.py, word for word -->
+    <section class="sect stamps" id="stamps" aria-labelledby="stamps-title">
+      <div class="stamps__copy">
+        <h2 id="stamps-title" class="reveal">Sixteen stamps on the way.</h2>
+        <p class="reveal" style="--i:1">Four levels are big steps, so Rusty cuts them into small ones. Your first two calls show where you begin. After that, each stamp is earned by talking, and it’s never taken back. They’re yours to enjoy, not an official certificate.</p>
+        <div class="stamps__one reveal" style="--i:2" aria-live="polite"><h3>The Explorer<small>A2.2</small></h3><p>You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things.</p></div>
+      </div>
+      <div class="stamps__all" data-stagger>
+        <div>
+          <h3>First chats<small>A1</small></h3>
+          <ul>
+            <li><button type="button" data-code="Day one" data-can="You’re at the very start: a few words, maybe a greeting. Everything from here is new ground." aria-pressed="false"><img src="stamps/stranger.svg" alt="" width="512" height="512" loading="lazy"><span>Stranger</span></button></li>
+            <li><button type="button" data-code="A1.1" data-can="You can greet people, say who you are and where you’re from, and answer simple questions about yourself. You understand short, slow questions, especially when they’re repeated." aria-pressed="false"><img src="stamps/tourist.svg" alt="" width="512" height="512" loading="lazy"><span>Tourist</span></button></li>
+            <li><button type="button" data-code="A1.2" data-can="You can have a short, simple chat about yourself: your family, your things, what you like and don’t like. You answer in short sentences and ask a few questions back. People need to speak slowly and clearly." aria-pressed="false"><img src="stamps/guest.svg" alt="" width="512" height="512" loading="lazy"><span>Guest</span></button></li>
+            <li><button type="button" data-code="A1.3" data-can="You can talk about everyday life: what you do, eat, read and watch, at home and at work. You put simple sentences together on your own, and you follow slow, clear speech." aria-pressed="false"><img src="stamps/newcomer.svg" alt="" width="512" height="512" loading="lazy"><span>Newcomer</span></button></li>
+            <li><button type="button" data-code="A1.4" data-can="You can talk about your life now and what already happened: your routine, your home, your weekend, where things are. You link a few sentences together, and you get by in simple moments with patient people." aria-pressed="false"><img src="stamps/neighbour.svg" alt="" width="512" height="512" loading="lazy"><span>Neighbour</span></button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Everyday life<small>A2</small></h3>
+          <ul>
+            <li><button type="button" data-code="A2.1" data-can="You can talk about the people in your life: family, friends, colleagues, what they do. You say who you did things with and for. Short chats with people you know feel comfortable." aria-pressed="false"><img src="stamps/friend.svg" alt="" width="512" height="512" loading="lazy"><span>Friend</span></button></li>
+            <li><button type="button" data-code="A2.2" data-can="You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things." aria-pressed="true"><img src="stamps/explorer.svg" alt="" width="512" height="512" loading="lazy"><span>Explorer</span></button></li>
+            <li><button type="button" data-code="A2.3" data-can="You handle most everyday situations: shops, cafés, prices, amounts, ages, years. You compare things and say what’s missing. When you don’t know a word, you find another way and keep going." aria-pressed="false"><img src="stamps/regular.svg" alt="" width="512" height="512" loading="lazy"><span>Regular</span></button></li>
+            <li><button type="button" data-code="A2.4" data-can="You can make plans and tell a short story: what happened, what you were doing, what you’ll do next. You answer in full sentences, and everyday conversations rarely lose you." aria-pressed="false"><img src="stamps/resident.svg" alt="" width="512" height="512" loading="lazy"><span>Resident</span></button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Real conversations<small>B1</small></h3>
+          <ul>
+            <li><button type="button" data-code="B1.1" data-can="You can describe people, places and things in detail, and explain exactly which one you mean. Your sentences are longer and hold together, on most topics you know." aria-pressed="false"><img src="stamps/observer.svg" alt="" width="512" height="512" loading="lazy"><span>Observer</span></button></li>
+            <li><button type="button" data-code="B1.2" data-can="You can hold a real conversation on topics you care about. You say what you think and why, agree and disagree, and follow when people talk naturally. Mistakes rarely stop the conversation." aria-pressed="false"><img src="stamps/debater.svg" alt="" width="512" height="512" loading="lazy"><span>Debater</span></button></li>
+            <li><button type="button" data-code="B1.3" data-can="You can talk about what isn’t real yet: wishes, plans that depend on something, what you’d do if. You give advice and react to other people’s ideas." aria-pressed="false"><img src="stamps/dreamer.svg" alt="" width="512" height="512" loading="lazy"><span>Dreamer</span></button></li>
+            <li><button type="button" data-code="B1.4" data-can="You can tell a full story and pass on what other people said. You handle dates, journeys and how things were done, and you keep up with natural, fast speech." aria-pressed="false"><img src="stamps/storyteller.svg" alt="" width="512" height="512" loading="lazy"><span>Storyteller</span></button></li>
+          </ul>
+        </div>
+        <div>
+          <h3>At ease<small>B2</small></h3>
+          <ul>
+            <li><button type="button" data-code="B2.1" data-can="You talk easily and naturally, even with people you’ve just met. You use the small words that make speech sound real, and you move between casual and formal without thinking." aria-pressed="false"><img src="stamps/local.svg" alt="" width="512" height="512" loading="lazy"><span>Local</span></button></li>
+            <li><button type="button" data-code="B2.2" data-can="You follow films, news and fast talk between native speakers. Long, dense sentences don’t lose you, and you can build them yourself when you want to." aria-pressed="false"><img src="stamps/insider.svg" alt="" width="512" height="512" loading="lazy"><span>Insider</span></button></li>
+            <li><button type="button" data-code="B2.3" data-can="You say exactly what you mean. You pick between two ways of saying something for the shade of meaning, play with word order for emphasis, and it sounds right." aria-pressed="false"><img src="stamps/wordsmith.svg" alt="" width="512" height="512" loading="lazy"><span>Wordsmith</span></button></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -348,6 +397,42 @@
           <li><strong>Leave things out</strong><span>Name a topic to avoid, and Rusty won’t bring it up.</span></li>
           <li><strong>Your calls aren’t recorded</strong><span>Unless you switch it on. What was said is kept as text. <a href="privacy.html">How we handle your voice</a></span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- What's left to ask. What's said here is what the app does (prompts/defaults.json turn_policy_*, spoken_requests;
+         rules/plan.py for the corrections). More questions are on index.html and about.html. -->
+    <section class="sect faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="reveal">Still wondering?</h2>
+      <div class="faq__list reveal" style="--i:1">
+          <details open>
+            <summary>What if I get nervous and nothing comes out?</summary>
+            <p>Rusty waits. A pause doesn’t end your turn, and nobody finishes your sentence for you. If it stays quiet, Rusty asks again or helps you along. Need longer? Say “wait”.</p>
+          </details>
+          <details>
+            <summary>Can I speak English when I’m stuck?</summary>
+            <p>Yes. Ask for a word in English, or ask what something means. You get it, and the conversation goes on.</p>
+          </details>
+          <details>
+            <summary>Will every mistake be corrected?</summary>
+            <p>Only if you want that. On light, Rusty corrects what you’re practising and what changes the meaning. On strict, it’s every mistake, one at a time, and you say it again. Normal is in between.</p>
+          </details>
+          <details>
+            <summary>Do I have to prepare, or bring a topic?</summary>
+            <p>No. Pick up and talk: Rusty always has something to start with. If you’d rather talk about something else, say so.</p>
+          </details>
+          <details>
+            <summary>What if I miss a few days?</summary>
+            <p>Nothing is lost, and there’s no streak to protect. What you were practising is waiting in your next call.</p>
+          </details>
+          <details>
+            <summary>Is Rusty a real person?</summary>
+            <p>No. Rusty is software: there’s nobody on the other end, so there’s nobody to be embarrassed in front of.</p>
+          </details>
+          <details>
+            <summary>Will Rusty make me fluent?</summary>
+            <p>Nobody can promise you that. What you get is time to speak, the part most people get too little of. It goes well with a teacher, a course or an app.</p>
+          </details>
       </div>
     </section>
 
@@ -410,8 +495,8 @@
     <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
   </footer>
 
-  <script src="script.js?v=20270120"></script>
-  <script src="call.js?v=20270120"></script>
-  <script src="how.js?v=20270120"></script>
+  <script src="script.js?v=20270121"></script>
+  <script src="call.js?v=20270121"></script>
+  <script src="how.js?v=20270121"></script>
 </body>
 </html>
