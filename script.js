@@ -501,21 +501,14 @@
   box.addEventListener('pointerdown', function (e) { outside = e.target === box; });
   box.addEventListener('click', function (e) { if (outside && e.target === box) close(); });
 
-  /* rusty.talk/#waitlist opens it too, and #invite-only opens that answer. */
-  function fromAddress(e) {
-    if (location.hash === '#waitlist') {
-      history.replaceState(null, '', location.pathname + location.search);
-      open();
-    } else if (location.hash === '#invite-only') {
-      var d = document.getElementById('invite-only');
-      if (d) { d.open = true; d.scrollIntoView({ block: 'center', behavior: e && e.type === 'load' ? 'instant' : 'auto' }); }
-    }
+  /* rusty.talk/#waitlist opens it too. */
+  function fromAddress() {
+    if (location.hash !== '#waitlist') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    open();
   }
   window.addEventListener('hashchange', fromAddress);
   if (document.readyState === 'complete') fromAddress(); else window.addEventListener('load', fromAddress);
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a[href="#invite-only"]') && location.hash === '#invite-only') fromAddress();
-  });
 })();
 
 /* Forms that send us something (the waiting list, an affiliate application, a message): posted to the
@@ -711,4 +704,17 @@
       }
     });
   });
+})();
+
+/* The example on the home page, in the language they pick. */
+(function () {
+  var pick = document.querySelector('.pick');
+  if (!pick) return;
+  function show() {
+    var on = pick.querySelector('input:checked');
+    pick.style.setProperty('--at', Array.prototype.indexOf.call(pick.querySelectorAll('input'), on));
+    document.querySelectorAll('.says .say').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-lang') === on.value); });
+  }
+  pick.addEventListener('change', show);
+  show(); /* a browser going back keeps what was picked */
 })();

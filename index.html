@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20261225">
+  <link rel="stylesheet" href="styles.css?v=20261226">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -248,8 +248,8 @@
         </div>
         <div class="shot feats__shot">
           <div class="shot__screen">
-            <img class="is-on" src="screens/call.jpg?v=3" alt="Rusty during a call, with the word “утром”, in the morning." width="644" height="1400" data-i="0" loading="lazy">
-            <img src="screens/missed.jpg?v=3" alt="Rusty’s home screen after a missed call: a phone showing a missed call, and “Call your teacher back”." width="644" height="1400" data-i="1" loading="lazy">
+            <img class="is-on" src="screens/call.jpg?v=4" alt="Rusty during a call, with the word “утром”, in the morning." width="644" height="1400" data-i="0" loading="lazy">
+            <img src="screens/ringing.jpg?v=1" alt="An iPhone ringing: an incoming call from Rusty, with Decline and Accept." width="644" height="1400" data-i="1" loading="lazy">
             <img src="screens/chat.jpg?v=3" alt="Rusty’s chat: voice notes back and forth, and a gentle correction to say again." width="644" height="1400" data-i="2" loading="lazy">
             <img src="screens/activity.jpg?v=3" alt="Rusty’s Activity screen: the days with a call in green, and the last calls with what each one added, like “+5 words”." width="644" height="1400" data-i="3" loading="lazy">
             <img src="screens/afterclass.jpg?v=3" alt="Rusty’s After Class page for a 55-minute class, “Telling a story in the past”: a summary, the homework, and the new words, grammar and fixes." width="644" height="1400" data-i="4" loading="lazy">
@@ -258,22 +258,35 @@
       </div>
     </section>
 
-    <!-- What Rusty knows about you: one thing said in one call, asked about in the next (an example, until there's a real one), then three more. Each is something the app does. -->
+    <!-- What Rusty knows about you: one thing said in one call, asked about in the next (an example, in the language they pick), then three more. Each is something the app does. -->
     <section class="how" id="knows" aria-labelledby="knows-title">
       <div class="how__copy">
         <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
         <p class="reveal" style="--i:1">Your life, your words, and where you get stuck. Every call starts from there.</p>
+        <fieldset class="pick reveal" style="--i:2">
+          <legend class="visually-hidden">Show the example in</legend>
+          <label><input type="radio" name="example" value="de" checked><img src="art/flag-german.svg" alt="" width="256" height="256">German</label>
+          <label><input type="radio" name="example" value="ru"><img src="art/flag-russian.svg" alt="" width="256" height="256">Russian</label>
+          <label><input type="radio" name="example" value="zh"><img src="art/flag-mandarin.svg" alt="" width="256" height="256">Mandarin</label>
+        </fieldset>
         <ol class="recall" data-stagger>
           <li>
             <h3>On Tuesday, you mention it.</h3>
-            <div class="say say--you"><p lang="ru">Моя сестра выходит замуж в июне.</p><small>My sister is getting married in June.</small></div>
+            <div class="says">
+              <div class="say say--you is-on" data-lang="de"><p lang="de">Meine Schwester heiratet im Juni.</p><small>My sister is getting married in June.</small></div>
+              <div class="say say--you" data-lang="ru"><p lang="ru">Моя сестра выходит замуж в июне.</p><small>My sister is getting married in June.</small></div>
+              <div class="say say--you" data-lang="zh"><p lang="zh">我姐姐六月结婚。</p><small>My sister is getting married in June.</small></div>
+            </div>
           </li>
           <li>
             <h3>On Friday, Rusty asks.</h3>
-            <div class="say"><p lang="ru">Ну как там сестра? Подарок уже есть?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+            <div class="says">
+              <div class="say is-on" data-lang="de"><p lang="de">Und deine Schwester? Schon ein Geschenk?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+              <div class="say" data-lang="ru"><p lang="ru">Ну как там сестра? Подарок уже есть?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+              <div class="say" data-lang="zh"><p lang="zh">你姐姐怎么样？礼物买好了吗？</p><small>So how’s your sister? Have you got a present yet?</small></div>
+            </div>
           </li>
         </ol>
-        <p class="talk__note">An example, in Russian.</p>
       </div>
       <!-- The app's home screen -->
       <div class="shot how__shot reveal reveal--scale" style="--i:1">
@@ -466,7 +479,7 @@
             <summary>Is my voice recorded?</summary>
             <p>Calls aren’t recorded unless you switch it on. What was said is kept as text, so Rusty can remember it. If you answer a voice note out loud, that recording stays in your account. <a href="privacy.html">How we handle your voice</a></p>
           </details>
-          <details id="invite-only">
+          <details>
             <summary>Why is it invite-only?</summary>
             <p>Every call costs us real money, so we open places slowly. With a code from a member you’re in straight away. Without one, <a href="#waitlist">join the waiting list</a>.</p>
           </details>
@@ -517,7 +530,6 @@
             <li><a href="experts.html">Language experts</a></li>
             <li><a href="affiliates.html">Affiliates</a></li>
             <li><a href="about.html#contact">Contact us</a></li>
-            <li><a href="#invite-only">Invite-only: how it works</a></li>
           </ul>
         </div>
         <div>
@@ -548,6 +560,6 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20261225"></script>
+  <script src="script.js?v=20261226"></script>
 </body>
 </html>

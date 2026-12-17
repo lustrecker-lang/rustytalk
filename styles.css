@@ -33,6 +33,7 @@
   --frost-hair: rgba(255, 255, 255, 0.2);
   --frost-blur: blur(26px) saturate(135%) brightness(0.8);
   --bubble: #fff;        /* what Rusty says */
+  --thumb: #fff;         /* the part of a switch that slides */
   --shadow: rgba(60, 40, 20, 0.22);
   --blur: saturate(180%) blur(22px);
 
@@ -65,6 +66,7 @@
   --frost-hair: rgba(255, 255, 255, 0.16);
   --frost-blur: blur(22px) saturate(160%);
   --bubble: #221d17;
+  --thumb: #463e35;
   --shadow: rgba(0, 0, 0, 0.6);
   --wash-a: rgba(11, 138, 102, 0.2);
   --wash-b: rgba(222, 196, 160, 0.08);
@@ -86,6 +88,7 @@
     --frost-hair: rgba(255, 255, 255, 0.16);
     --frost-blur: blur(22px) saturate(160%);
     --bubble: #221d17;
+    --thumb: #463e35;
     --shadow: rgba(0, 0, 0, 0.6);
     --wash-a: rgba(11, 138, 102, 0.2);
     --wash-b: rgba(222, 196, 160, 0.08);
@@ -605,7 +608,7 @@ html.menu-open { overflow: hidden; }
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 18px 34px -12px color-mix(in srgb, var(--green) 70%, transparent);
+    0 18px 34px -12px color-mix(in srgb, var(--ink) 78%, transparent);
 }
 .btn:active { transform: translateY(0) scale(0.97); }
 /* A light that sweeps across on hover */
@@ -618,7 +621,7 @@ html.menu-open { overflow: hidden; }
   transform: translateX(-130%);
   pointer-events: none;
 }
-.btn--light::after, .site-head.is-clear .site-head__store::after { background: linear-gradient(105deg, transparent 32%, rgba(11, 138, 102, 0.22) 50%, transparent 68%); }
+.btn--light::after, .site-head.is-clear .site-head__store::after { background: linear-gradient(105deg, transparent 32%, rgba(27, 24, 20, 0.1) 50%, transparent 68%); }
 @media (hover: hover) {
   .btn:hover::after { transform: translateX(130%); transition: transform 0.9s var(--ease); }
 }
@@ -694,6 +697,45 @@ html.menu-open { overflow: hidden; }
 .recall { display: grid; gap: 24px; max-width: 30rem; margin-top: clamp(26px, 3.4vw, 38px); }
 .recall h3 { margin-bottom: 11px; font-size: 1.16rem; }
 .recall .say { max-width: 100%; }
+/* The same line in each language, in one place: the one leaving goes first, then the new one comes */
+.says { display: grid; }
+.says .say { grid-area: 1 / 1; align-self: start; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.14s ease, transform 0s linear 0.14s, visibility 0s linear 0.14s; }
+.says .say.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.32s ease 0.14s, transform 0.45s var(--ease) 0.14s, visibility 0s linear 0.14s; }
+.recall > li:nth-child(2) .say.is-on { transition-delay: 0.22s; }
+
+/* Which language the example is in: one track, and a thumb that slides to the one picked */
+.pick {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 24rem;
+  min-width: 0;
+  margin: clamp(24px, 3vw, 34px) 0 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.pick::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: 999px;
+  background: var(--thumb);
+  box-shadow: 0 3px 10px -4px var(--shadow);
+  transform: translateX(calc(var(--at, 0) * 100%));
+  transition: transform 0.45s var(--ease);
+}
+.pick label { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 4px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; line-height: 1.2; color: var(--muted); cursor: pointer; transition: color 0.25s ease; }
+.pick label:has(:checked), .pick label:hover { color: var(--ink); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: 1px; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick img { flex: none; width: 24px; height: 24px; }
+html:not(.js) .pick { display: none; }
 
 /* Three more things it knows, in a row under the example and the phone */
 .knows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 44px); padding-top: clamp(24px, 3vw, 34px); border-top: 1px solid var(--hair); }
@@ -2121,6 +2163,9 @@ html.menu-open { overflow: hidden; }
   .how { gap: 36px; }
   .knows { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
   .how .shot { justify-self: center; }
+  .pick { max-width: none; }
+  .pick label { gap: 5px; font-size: 0.88rem; letter-spacing: -0.01em; }
+  .pick img { width: 21px; height: 21px; }
 
   .card { flex-basis: 86%; }
   .stories__nav { display: none; } /* swipe instead */
@@ -2174,6 +2219,6 @@ html.menu-open { overflow: hidden; }
   .wl, .wl::backdrop, .site-head, .menu, .menu-scrim, .menu__col li, .menu__card img { transition: none !important; }
   .js .zoom { height: auto; --q: 1; --c: 1; }
   .js .zoom__stage { position: relative; }
-  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img { transition: none; }
+  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .pick::before, .says .say, .says .say.is-on { transition: none; }
   .btn:hover, .app:hover .app__icon, .card:hover .photo img { transform: none; }
 }
