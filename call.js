@@ -40,7 +40,7 @@
       label.textContent = on ? 'Listening' : audio.currentTime > 0 && !audio.ended ? 'Carry on' : 'Tap to listen';
       button.setAttribute('aria-label', on ? 'Pause the call' : 'Listen to the call');
     };
-    audio.addEventListener('loadedmetadata', function () { player.hidden = false; tell(); });
+    audio.addEventListener('loadedmetadata', function () { player.hidden = false; document.getElementById('call-title').textContent = 'Listen to a sample conversation'; tell(); });
     audio.addEventListener('timeupdate', tell);
     audio.addEventListener('play', function () { call.classList.add('is-started'); tell(); playing(true); });
     audio.addEventListener('pause', function () { playing(false); });
