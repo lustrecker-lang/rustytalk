@@ -1,10 +1,8 @@
 /* How Rusty works (how.html): the big pictures. Every language's skills as a map, and the four pictures of one example
    learner over six months: skills (a cloud), level (a ball that fills), words (a disc) and conversations (a tower).
-   They're the app's own pictures (the app's project: admin/orb.js, and DataCharts.swift on the phone).
 
    On the page they turn by themselves and can be turned; a tap opens one big (#closer), where you can go closer and
-   touch every skill, word and call. Everything is drawn on plain canvases, only while it can be seen.
-   how-maps.json: _tools/how_maps.py. how-data.json: _tools/how_learner.py and how_data.py. */
+   touch what has a name. Everything is drawn on plain canvases, only while it can be seen. */
 (function () {
   var page = document.querySelector('.four'), maps = document.querySelector('.maps');
   if (!page || !maps || !window.howData) return;
@@ -19,17 +17,18 @@
   var make = function (tag, c, text) { var e = document.createElement(tag); if (c) e.className = c; if (text !== undefined) e.textContent = text; return e; };
   var EYE = 3, REST = { cloud: 0.14, disc: 0.92, tower: 0.46, ball: 0 };
 
-  Promise.all([window.howData, fetch('how-maps.json?v=1').then(function (r) { if (!r.ok) throw 0; return r.json(); })])
+  Promise.all([window.howData, fetch('how-maps.json?v=2').then(function (r) { if (!r.ok) throw 0; return r.json(); })])
     .then(function (d) { start(d[0], d[1]); })
     .catch(function () { document.documentElement.classList.add('no-charts'); });
 
   function start(data, lands) {
     var END = data.weeks.length - 1, week = calm ? END : 0, views = [];
-    var names = data.names.split('|'), count = names.length;
-    var words = names.map(function (name, i) {
+    var count = data.words.length / 2, words = [], named = Object.keys(data.names).map(Number);
+    for (var n = 0; n < count; n++) words.push(spot(n));
+    function spot(i) {
       var f = data.words[i * 2], s = data.words[i * 2 + 1], r = 0.98 * Math.sqrt((i + 0.5) / count);
-      return { name: name, x: Math.cos(i * GOLD) * r, z: Math.sin(i * GOLD) * r, f: f === '-' ? 99 : parseInt(f, 36), s: s === '-' ? 99 : parseInt(s, 36) };
-    });
+      return { name: data.names[i], x: Math.cos(i * GOLD) * r, z: Math.sin(i * GOLD) * r, f: f === '-' ? 99 : parseInt(f, 36), s: s === '-' ? 99 : parseInt(s, 36) };
+    }
     var wordAt = function (i) { return week >= words[i].s ? 2 : week >= words[i].f ? 1 : 0; };
     var skillAt = function (i) { return Number(data.skills[i][week]); };
     var LEVELS = ['A1', 'A2', 'B1', 'B2'];
@@ -37,8 +36,7 @@
       var m = lands[k];
       m.builds = m.skills.map(function () { return []; }); m.leads = m.skills.map(function () { return []; });
       m.links.forEach(function (l) { m.leads[l[0]].push(l[1]); m.builds[l[1]].push(l[0]); });
-      m.hubs = m.skills.map(function (_, i) { return i; }).filter(function (i) { return m.skills[i].h; });
-      m.order = m.hubs.concat(m.skills.map(function (_, i) { return i; }).filter(function (i) { return !m.skills[i].h; }));
+      m.order = m.skills.map(function (_, i) { return i; }).filter(function (i) { return m.skills[i].n; }).sort(function (a, b) { return (m.skills[b].h || 0) - (m.skills[a].h || 0); });
     });
 
     /* MARK: One picture on one canvas. big: in the window, where it can be gone into. */
@@ -131,15 +129,15 @@
           g.fillStyle = f; g.beginPath(); g.arc(d.x, d.y, d.r, 0, TAU); g.fill();
           if (i === v.pick) { g.strokeStyle = rgb(C.ink); g.lineWidth = 2; g.beginPath(); g.arc(d.x, d.y, d.r + 4.5, 0, TAU); g.stroke(); }
         });
-        /* Names: the one pointed at and what it's linked to, the few the most is built on, and close up everything in front.
-           Always laid out in the same order, or they'd flicker. */
+        /* The few that have a name: on the page the biggest, in the window all that are in front. Always laid out in the
+           same order, or they'd flicker. */
         if (v.byLevel && !v.big) return;
-        var close = v.big ? mid(0, (v.zoom - 1.5) / 0.4, 1) : 0, taken = [];
+        var taken = [];
         g.font = '600 13px ' + C.font; g.textAlign = 'center'; g.textBaseline = 'top';
-        (at === null ? [] : [at]).concat(near || [], m.order).forEach(function (i, k) {
-          var d = v.dots[i], s = m.skills[i], linked = near && near.indexOf(i) >= 0, front = mid(0, (d.z - 0.02) / 0.35, 1);
+        (at === null ? [] : [at]).concat(m.order).forEach(function (i, k) {
+          var d = v.dots[i], s = m.skills[i], front = mid(0, (d.z + (v.big ? 0.45 : -0.02)) / 0.35, 1);
           if (k && i === at) return;
-          var strong = i === at || linked ? 1 : near || (at !== null && !close) ? 0 : Math.max(close * front, s.h ? front : 0);
+          var strong = (i === at ? 1 : near ? 0 : v.big || s.h ? front : 0) * v.grown(d.far);
           if (strong < 0.04 || d.r < 2) return;
           var w = g.measureText(s.n).width / 2 + 5, x = mid(w, d.x, Math.max(w, W - w)), y = d.y + d.r + 5 > H - 18 ? d.y - d.r - 20 : d.y + d.r + 5;
           if (d.x < -20 || d.x > W + 20 || y < 0 || y > H) return;
@@ -164,19 +162,17 @@
         bright.forEach(function (i) { var d = v.dots[i]; g.beginPath(); g.arc(d.x, d.y, d.r, 0, TAU); g.fillStyle = rgb(d.s < 1 ? mix(C.state[0], C.state[1], d.s) : mix(C.state[1], C.state[2], d.s - 1)); g.fill(); });
         if (!v.big) return;
         if (at !== null && words[at].name) { var o = v.dots[at]; g.strokeStyle = rgb(C.ink); g.lineWidth = 1.8; g.beginPath(); g.arc(o.x, o.y, o.r + 4, 0, TAU); g.stroke(); }
-        var close = mid(0, (v.zoom - 1.9) / 0.5, 1), taken = [], done = 0;
-        if (close < 0.05) return;
+        var taken = [];
         g.font = '600 13px ' + C.font; g.textAlign = 'center'; g.textBaseline = 'top';
         var write = function (i, strong) {
-          var d = v.dots[i], name = words[i].name; if (!name || d.x < 0 || d.x > W || d.y < 0 || d.y > H - 14) return;
+          var d = v.dots[i], name = words[i].name; strong *= v.grown(d.far); if (strong < 0.04 || !name || d.x < 0 || d.x > W || d.y < 0 || d.y > H - 14) return;
           var w = g.measureText(name).width / 2 + 3, y = d.y + d.r + 3;
           if (taken.some(function (b) { return d.x - w < b[2] && d.x + w > b[0] && y - 1 < b[3] && y + 15 > b[1]; })) return;
-          taken.push([d.x - w, y - 1, d.x + w, y + 15]); done++;
+          taken.push([d.x - w, y - 1, d.x + w, y + 15]);
           g.globalAlpha = strong; g.lineWidth = 4; g.strokeStyle = rgb(C.bg); g.strokeText(name, d.x, y); g.fillStyle = rgb(C.ink); g.fillText(name, d.x, y); g.globalAlpha = 1;
         };
         if (at !== null) write(at, 1);
-        for (var i = 0; i < count && done < 260; i++) if (i !== at && v.dots[i].k2) write(i, close);
-        for (i = 0; i < count && done < 260; i++) if (i !== at && !v.dots[i].k2) write(i, close * 0.5);
+        named.forEach(function (i) { if (i !== at) write(i, v.dots[i].k2 ? 1 : 0.55); });
       },
 
       /* MARK: Conversations: a disc for every few calls, the first at the bottom. As wide as the answers were long, as
@@ -266,7 +262,7 @@
           return null;
         }
         v.dots.forEach(function (d, i) {
-          if (v.kind === 'disc' && !words[i].name) return;
+          if (v.kind === 'disc' ? !words[i].name : !v.map.skills[i].n) return;
           var far = Math.hypot(d.x - p[0], d.y - p[1]); if (far > d.r + reach) return;
           var k = Math.max(0, far - d.r) - d.z * 5; if (k < score) { score = k; best = i; }
         });
@@ -288,11 +284,11 @@
         this.zoomTo = mid(1, this.zoomTo * by, this.kind === 'disc' ? 7 : 4);
         if (this.zoomTo < 1.05 && this.pick !== null) this.choose(null);
       },
-      /* Seen whole there are too many words to hit one: a tap flies in to that part first */
+      /* A tap on a word that's written out picks it; anywhere else it flies in to that part */
       touch: function (p, mouse) {
         var v = this;
         if (v.kind === 'ball') { v.push += 1.1; return; }
-        if (v.kind === 'disc' && v.zoom < 2.2) {
+        if (v.kind === 'disc' && v.zoom < 2.2 && v.under(p, 6) === null) {
           var best = 0, near = 1e9; v.dots.forEach(function (d, i) { var f = Math.hypot(d.x - p[0], d.y - p[1]); if (f < near) { near = f; best = i; } });
           if (near > 60) return;
           v.lookTo = [words[best].x, 0, words[best].z]; v.zoomTo = 3.6; return;
@@ -313,7 +309,7 @@
           var to = here(e), from = v.fingers[e.pointerId];
           if (!from) {
             if (e.pointerType !== 'mouse') return;
-            var i = v.kind === 'disc' && v.zoom < 1.9 ? null : v.under(to, 8);
+            var i = v.under(to, 8);
             if (v.kind === 'cloud' && v.byLevel && !v.big) i = null;
             v.over = i; c.style.cursor = v.big ? (i === null ? '' : 'pointer') : ''; if (calm) v.draw(0); return;
           }
@@ -449,17 +445,15 @@
         var s = m.skills[i]; d = head(s.n);
         d.appendChild(make('p', 'closer__is ' + (view.byLevel ? 'l-' + LEVELS.indexOf(s.l) : 'k-' + skillAt(i)), s.l + (view.byLevel ? '' : ' · ' + SAYS[skillAt(i)])));
         if (s.e) { var q = make('blockquote'), t = make('p', '', s.e); t.lang = view.byLevel ? SETS.map[at][0] : 'de'; q.appendChild(t); q.appendChild(make('small', '', s.t)); d.appendChild(q); }
-        [['Builds on', m.builds[i]], ['Leads to', m.leads[i]]].forEach(function (g) {
-          if (!g[1].length) return; d.appendChild(make('h3', '', g[0])); var u = make('ul', 'closer__links');
-          g[1].forEach(function (j) { var l = make('li'), b = make('button', '', m.skills[j].n); b.type = 'button'; b.addEventListener('click', function () { view.choose(j); }); l.appendChild(b); u.appendChild(l); }); d.appendChild(u);
-        });
+        var from = m.builds[i].length, on = m.leads[i].length, many = function (n) { return n + (n === 1 ? ' skill' : ' skills'); };
+        if (from + on) d.appendChild(hint([from ? 'Builds on ' + many(from) + '.' : '', on ? many(on) + (on === 1 ? ' builds on it.' : ' build on it.') : ''].join(' ').trim()));
         var back = make('button', 'closer__back', 'Back to all skills'); back.type = 'button'; back.addEventListener('click', function () { view.choose(null); }); d.appendChild(back);
       } else if (k === 'cloud' && view.byLevel) {
         d = head(m.name, m.skills.length, 'skills'); d.appendChild(rows(m.levels.map(function (l, j) { return ['l-' + j, l[0], l[2]]; })));
-        d.appendChild(hint('Tap a dot to see the skill and an example. A bigger dot means more is built on it.'));
+        d.appendChild(hint('Ten of them are named here. Tap one to see an example. A bigger dot means more is built on it.'));
       } else if (k === 'cloud') {
         d = head('Your skills', w[0], 'of ' + m.skills.length + ' shown in a call'); d.appendChild(rows([['k-2', SAYS[2], w[0]], ['k-1', SAYS[1], w[1]], ['k-0', SAYS[0], m.skills.length - w[0] - w[1]]]));
-        d.appendChild(hint('A skill turns green once you’ve got it right on two different days, without help. Tap one to see it.'));
+        d.appendChild(hint('A skill turns green once you’ve got it right on two different days, without help. Tap one with a name to see it.'));
       } else if (k === 'ball') {
         d = head('Your level', Math.round(100 * w[0] / m.skills.length) + '%', 'of the way from A1 to B2');
         d.appendChild(rows(m.levels.map(function (l) { return ['', l[0], m.skills.filter(function (s, j) { return s.l === l[0] && skillAt(j) === 2; }).length + ' of ' + l[2] + ' skills']; })));
@@ -469,7 +463,7 @@
         d.appendChild(hint('Number ' + (i + 1).toLocaleString('en') + ' of the 2,000 most common words in German.'));
       } else if (k === 'disc') {
         d = head('Your words', w[2], 'you’ve used yourself'); d.appendChild(rows([['k-2', 'You’ve used it yourself', w[2]], ['k-1', 'You understand it', w[3]], ['k-0', 'Hasn’t come up yet', count - w[2] - w[3]]]));
-        d.appendChild(hint('The 2,000 most common words, with the most common in the middle. Tap anywhere to fly in and read them.'));
+        d.appendChild(hint('The 2,000 most common words, with the most common in the middle. A few are written out. Tap anywhere to fly in.'));
       } else if (i !== null && data.tower[i][6] <= week) {
         var c = data.tower[i]; d = head('Week ' + c[6]); d.appendChild(rows([['', 'Words in an answer', Math.round(c[4])], ['k-2', 'In German', c[5] + '%'], ['k-0', 'In English', 100 - c[5] + '%'], ['', 'Calls', c[7]], ['', 'Minutes', c[8]]]));
       } else {

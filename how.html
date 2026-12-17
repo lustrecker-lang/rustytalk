@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
   <link rel="stylesheet" href="styles.css?v=20270126">
-  <link rel="stylesheet" href="how.css?v=20270126">
+  <link rel="stylesheet" href="how.css?v=20270127">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -158,9 +158,6 @@
       </div>
     </section>
 
-    <!-- A call from start to end. What's said here is what the app does: docs/brain.md in the app's project, "The shape of a
-         normal call". how.js plays it: one part after the other, with a line to jump along. data-from and data-to are the
-         clock of an example call of ten minutes. -->
     <section class="ride" id="during" aria-labelledby="shape-title">
       <div class="sect ride__head">
         <h2 id="shape-title" class="reveal">What happens during a call</h2>
@@ -222,11 +219,6 @@
       </div>
     </section>
 
-    <!-- From here on: what Rusty does with a call. Everything said is the app's own rules (its brain/rusty_brain/rules):
-         skills.py, vocabulary.py, placing.py, stages.py and plan.py. Change a rule there, and it has to change here.
-         The charts are how.js and how-data.json: an example learner, run through those same rules. -->
-    <!-- Between two calls: two cards side by side, to swipe or to switch. The first is rules/grade.py, the second
-         rules/plan.py targets() and rules/shape.py. -->
     <section class="between" id="after" aria-labelledby="between-title">
       <div class="sect between__head">
         <div>
@@ -274,7 +266,6 @@
       </div>
     </section>
 
-    <!-- A skill: the same rule as rules/skills.py, to try out -->
     <section class="sect hops" id="skills" aria-labelledby="hops-title">
       <div class="hops__head">
         <h2 id="hops-title" class="reveal">Rusty works with skills</h2>
@@ -289,7 +280,6 @@
         <li><p>“On Saturday I<span class="fix">’ll visit</span> my sister.”</p><small>Making plans</small></li>
         <li><p>“<span class="fix">If I had</span> time, <span class="fix">I’d learn</span> to sail.”</p><small>Imagining</small></li>
       </ul>
-      <!-- The skills of each language, as the app's own map (how-maps.json). A tap opens it big (how-charts.js). -->
       <div class="maps">
         <div class="hops__head">
           <h3 class="reveal">Every skill in each language</h3>
@@ -301,7 +291,7 @@
           <li><button type="button" data-map="zh"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-mandarin.svg" alt="" width="22" height="22">Mandarin</span><span class="maps__n"><strong>82</strong> skills</span></button></li>
         </ul>
         <ul class="key"><li style="--k: var(--lv-1)">A1, first chats</li><li style="--k: var(--lv-2)">A2, everyday life</li><li style="--k: var(--lv-3)">B1, real conversations</li><li style="--k: var(--lv-4)">B2, at ease</li></ul>
-        <p class="maps__more"><button class="btn btn--quiet" type="button" data-map="de">Explore every skill</button></p>
+        <p class="maps__more"><button class="btn btn--quiet" type="button" data-map="de">Look closer</button></p>
       </div>
       <div class="hops__head hops__head--two">
         <h2 class="reveal">How Rusty helps you remember what you’ve learnt</h2>
@@ -317,7 +307,6 @@
       </figure>
     </section>
 
-    <!-- A word: rules/vocabulary.py -->
     <section class="sect word" id="words" aria-labelledby="word-title">
       <h2 id="word-title" class="reveal">How Rusty tracks your vocabulary</h2>
       <p class="why reveal" style="--i:1">Knowing a word isn’t the same as using it.</p>
@@ -333,7 +322,6 @@
       </div>
     </section>
 
-    <!-- Your level: how likely each level is, after each answer (rules/placing.py) -->
     <section class="sect find" id="level" aria-labelledby="find-title">
       <div>
         <h2 id="find-title" class="reveal">How Rusty finds your level</h2>
@@ -353,13 +341,13 @@
       </figure>
     </section>
 
-    <!-- The four things Rusty goes by, in the app's own pictures: an example learner over six months (how-data.json, made by
-         _tools/how_learner.py with the app's rules). how-charts.js draws them; a tap opens one big. -->
     <section class="four" id="months" aria-labelledby="months-title">
       <div class="sect four__head">
         <h2 id="months-title" class="reveal">How Rusty sees your progress</h2>
         <div class="reveal" style="--i:1"><p class="why">Four things, because one number can’t say it all.</p><p>Your skills, your level, your words and your conversations. Together they show how well you really speak. Here’s what that could look like for someone who already speaks some German and has a call every weekday for six months. It starts empty, because only what you’ve shown counts.</p></div>
       </div>
+      <!-- The slider stays in sight only while the cards are -->
+      <div class="four__play">
       <div class="four__grid">
         <figure class="pic" data-pic="cloud">
           <figcaption><h3>Your skills</h3><p><strong data-n="known">0</strong><span>of 78 shown in a call</span></p></figcaption>
@@ -387,11 +375,11 @@
         <input type="range" min="0" max="26" step="1" value="0" aria-label="Week">
         <output>Day 1</output>
       </div>
+      </div>
       <ul class="key"><li style="--k: var(--dot-2)">You can use it</li><li style="--k: var(--dot-1)">You’re getting there</li><li style="--k: var(--dot-0)">Hasn’t come up yet</li></ul>
       <p class="four__note">An example, not a promise.</p>
     </section>
 
-    <!-- The stamps: rules/stages.py, word for word -->
     <section class="stamps" id="stamps" aria-labelledby="stamps-title">
       <div class="stamps__media"><img src="photos/waterfront-friends-walking.jpg" alt="" loading="lazy"></div>
       <div class="stamps__copy">
@@ -443,9 +431,6 @@
       </div>
     </section>
 
-    <!-- What Rusty knows: the twelve parts of a life are the app's own (rules/life.py, AREAS), and so is never asking about
-         health. The facts are the ones on the app's screens (screens/knows.jpg); the sentences are examples, one for each
-         level from A1 to B2. how.js draws the web from this list. -->
     <section class="sect life" id="life" aria-labelledby="keeps-title">
       <div class="life__head">
         <h2 id="keeps-title" class="reveal">What Rusty knows about you</h2>
@@ -489,8 +474,6 @@
       </div>
     </section>
 
-    <!-- What's left to ask. What's said here is what the app does (prompts/defaults.json turn_policy_*, spoken_requests;
-         rules/plan.py for the corrections). More questions are on index.html and about.html. -->
     <section class="sect faq" id="questions" aria-labelledby="faq-title">
       <h2 id="faq-title" class="reveal">Frequently asked questions</h2>
       <div class="faq__list reveal" style="--i:1">
@@ -647,7 +630,7 @@
 
   <script src="script.js?v=20270125"></script>
   <script src="call.js?v=20270125"></script>
-  <script src="how.js?v=20270126"></script>
-  <script src="how-charts.js?v=20270126"></script>
+  <script src="how.js?v=20270127"></script>
+  <script src="how-charts.js?v=20270127"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
-/* How Rusty works (how.html): everything that moves but the big pictures, which are in how-charts.js. The rules and the
-   numbers are the app's own; how-data.json is an example learner run through them (German, starts at A2, a call every
-   weekday for six months). Things stand still for people who asked for less motion. */
+/* How Rusty works (how.html): everything that moves but the big pictures, which are in how-charts.js. how-data.json
+   is an example learner (German, a call every weekday for six months). Things stand still for people who asked for less motion. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg', TAU = Math.PI * 2;
@@ -23,34 +22,32 @@
   var marked = $('.marked');
   if (marked) once(marked, 0.5, function () { marked.classList.add('is-visible'); });
 
-  /* MARK: A skill, with the app's rule (rules/skills.py): right on two different days is known; a slip on a known
-     skill costs one good day; after each good day it rests about two and a half times longer, at most 90 days. */
+  /* MARK: A skill comes back, a little later each time. The days are examples. */
   (function () {
     var box = $('.hops__plot');
     if (!box) return;
     var fig = $('.hops__fig'), word = $('.hops__now strong'), line = $('.hops__now span');
     var svg = el('svg', {}); box.appendChild(svg);
-    var MOST = 9, calls, good, rest, span = 12, want = 12, grow = 1, raf = 0, last = 0, timer = 0;
+    var LATER = [1, 3, 7, 16, 35, 75], MOST = 9, calls, good, rest, span = 12, want = 12, grow = 1, raf = 0, last = 0, timer = 0;
     var clear = function () { calls = []; good = 0; rest = 0; };
 
     var say = function (days) {
       if (days <= 1) return 'next day';
-      if (days < 5) return (days % 1 ? Math.floor(days) + '½' : days) + ' days';
-      if (days < 14) return Math.round(days) + ' days';
+      if (days < 14) return days + ' days';
       if (days < 60) { var w = Math.round(days / 7); return w + ' weeks'; }
       return Math.round(days / 30) + ' months';
     };
     var answer = function (how) {
       var was = good >= 2, text;
       if (how === 'wrong') {
-        good = was ? 1 : 0; rest = Math.max(0.5, rest * 0.4);
+        good = was ? 1 : 0; rest = Math.max(0, rest - 1);
         text = was ? 'A slip happens. It comes back in the next call.' : 'No harm done. It comes back in the next call.';
       } else if (how === 'help') text = was ? 'Still yours, but Rusty checks again soon.' : 'Nearly. Help doesn’t count yet, so it comes back soon.';
       else {
-        good += 1; rest = rest < 1 ? 1 : Math.min(90, rest * 2.5);
+        good += 1; rest = Math.min(LATER.length, rest + 1);
         text = good === 1 ? 'Right once. One more day to go.' : good === 2 ? 'Right on two different days, without help.' : 'Still there. Rusty waits longer before the next check.';
       }
-      calls.push({ how: how, days: how === 'right' ? rest : 1 });
+      calls.push({ how: how, days: how === 'right' ? LATER[rest - 1] : 1 });
       if (calls.length > MOST) calls.shift();
       word.textContent = good >= 2 ? 'It’s yours' : 'Getting there';
       fig.classList.toggle('is-known', good >= 2);
@@ -307,11 +304,20 @@
   })();
 
   if (!window.fetch) return;
-  window.howData = fetch('how-data.json?v=2').then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  window.howData = fetch('how-data.json?v=3').then(function (r) { if (!r.ok) throw 0; return r.json(); });
   window.howData.then(function (data) { level(data.curve); }).catch(function () { document.documentElement.classList.add('no-charts'); });
 
   /* MARK: The level: how likely each place on the scale is, from 1 below A1 to the end of C1 */
-  function level(curve) {
+  function level(rough) {
+    /* From a few points to a smooth line */
+    var curve = rough.map(function (p) {
+      var w = [], g = function (i) { return p[mid(0, i, p.length - 1)]; };
+      for (var i = 0; i < p.length - 1; i++) for (var k = 0; k < 5; k++) {
+        var t = k / 5, a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2);
+        w.push(((1 - t) * (1 - t) * (1 - t) * a + (3 * t * t * t - 6 * t * t + 4) * b + (3 * t * (1 + t - t * t) + 1) * c + t * t * t * d) / 6);
+      }
+      return { w: w.concat(g(p.length - 1)) };
+    });
     var box = $('.find__plot'), cap = $('.find figcaption'), pick = $('.find .pick');
     if (!box) return;
     var SAYS = ['Before your first call, it could be anything.', 'A few answers in, Rusty has a first idea.',
