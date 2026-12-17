@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
   <link rel="stylesheet" href="styles.css?v=20270127">
-  <link rel="stylesheet" href="how.css?v=20270128">
+  <link rel="stylesheet" href="how.css?v=20270129">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -253,23 +253,6 @@
       </figure>
     </section>
 
-    <section class="sect word" id="words" aria-labelledby="word-title">
-      <h2 id="word-title" class="reveal">How Rusty tracks your vocabulary</h2>
-      <!-- One word, three times: heard, understood, used. The picture (art/mushroom.svg) gets its colour as it goes. -->
-      <ol class="word__steps" data-stagger>
-        <li><img src="art/mushroom.svg" alt="Heard." width="200" height="200" loading="lazy"><div class="talk">
-          <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze!</p><small>Mushrooms!</small></div>
-        </div></li>
-        <li><img src="art/mushroom.svg" alt="Understood." width="200" height="200" loading="lazy"><div class="talk">
-          <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Magst du Pilze?</p><small>Do you like mushrooms?</small></div>
-          <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ja, sehr!</p><small>Yes, a lot!</small></div>
-        </div></li>
-        <li><img src="art/mushroom.svg" alt="Used." width="200" height="200" loading="lazy"><div class="talk">
-          <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ich habe heute Pilze gekauft.</p><small>I bought mushrooms today.</small></div>
-        </div></li>
-      </ol>
-    </section>
-
     <section class="sect find" id="level" aria-labelledby="find-title">
       <div>
         <h2 id="find-title" class="reveal">How Rusty finds your level</h2>
@@ -362,17 +345,18 @@
     <section class="sect life" id="life" aria-labelledby="keeps-title">
       <h2 id="keeps-title" class="reveal">A vocabulary that fits your life</h2>
       <p class="lede reveal" style="--i:1">Your calls are about your life, so the words you learn are the ones you need.</p>
-      <!-- An example of someone's topics, and what they talk about in each; data-and: it belongs to that topic too.
+      <!-- An example of someone's topics, and what they talk about in each; data-and: it belongs to that topic too;
+           data-wide: left out on a phone.
            how.js draws them as a network. -->
       <ul class="life__all">
           <li><strong>Home</strong><ul><li>balcony</li><li>neighbours</li><li>boxes</li><li data-and="Food">kitchen</li></ul></li>
-          <li><strong>Days</strong><ul><li>early mornings</li><li data-and="Home">the dog</li><li data-and="Work">the bus</li><li data-and="Food">coffee</li></ul></li>
-          <li><strong>Family</strong><ul><li>sister</li><li data-and="Friends">wedding</li><li>speech</li><li data-and="Food">grandma</li></ul></li>
+          <li><strong>Days</strong><ul><li data-wide>early mornings</li><li data-and="Home">the dog</li><li data-and="Work">the bus</li><li data-and="Food">coffee</li></ul></li>
+          <li><strong>Family</strong><ul><li>sister</li><li data-and="Friends">wedding</li><li data-wide>speech</li><li data-and="Food">grandma</li></ul></li>
           <li><strong>Work</strong><ul><li>bank</li><li>meetings</li><li>boss</li><li data-and="Friends">colleagues</li></ul></li>
           <li><strong>Free time</strong><ul><li data-and="Friends">padel</li><li data-and="Travel">sailing</li><li>films</li><li>guitar</li></ul></li>
-          <li><strong>Food</strong><ul><li>soup</li><li>mushrooms</li><li>baking</li><li>market</li></ul></li>
+          <li><strong>Food</strong><ul><li>soup</li><li data-wide>mushrooms</li><li>baking</li><li data-wide>market</li></ul></li>
           <li><strong>Travel</strong><ul><li>Japan</li><li>Lisbon</li><li>trains</li><li>the sea</li></ul></li>
-          <li><strong>Friends</strong><ul><li>birthdays</li><li>school</li></ul></li>
+          <li><strong>Friends</strong><ul><li data-wide>birthdays</li><li>school</li></ul></li>
       </ul>
       <div class="life__net"></div>
     </section>
@@ -549,7 +533,7 @@
   </footer>
 
   <script src="script.js?v=20270127"></script>
-  <script src="how.js?v=20270128"></script>
+  <script src="how.js?v=20270129"></script>
   <script src="how-charts.js?v=20270128"></script>
 </body>
 </html>

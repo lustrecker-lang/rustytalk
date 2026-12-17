@@ -217,30 +217,28 @@
   })();
 
   /* MARK: The topics of a life as a network: each with what someone talks about in it, some of it shared by two.
+     The words are the network: the lines run from word to word.
      The places are worked out once for the size of the screen; after that it only drifts a little. */
   (function () {
     var box = $('.life__net'), list = $('.life__all');
     if (!box || !list) return;
     /* Where each topic starts, on a wide screen and on a phone, from 0 to 1 */
     var WIDE = { 'Home': [0.1, 0.3], 'Days': [0.3, 0.72], 'Work': [0.51, 0.8], 'Food': [0.44, 0.3], 'Family': [0.66, 0.2], 'Friends': [0.72, 0.64], 'Free time': [0.9, 0.74], 'Travel': [0.9, 0.22] };
-    var TALL = { 'Home': [0.2, 0.12], 'Travel': [0.74, 0.1], 'Food': [0.46, 0.33], 'Free time': [0.84, 0.4], 'Days': [0.16, 0.52], 'Family': [0.56, 0.6], 'Work': [0.24, 0.86], 'Friends': [0.76, 0.84] };
+    var TALL = { 'Home': [0.2, 0.12], 'Travel': [0.74, 0.1], 'Food': [0.5, 0.33], 'Free time': [0.84, 0.43], 'Days': [0.14, 0.5], 'Family': [0.52, 0.62], 'Work': [0.14, 0.82], 'Friends': [0.82, 0.86] };
     var dots = [], links = [], hubs = {};
     [].forEach.call(list.children, function (li) { var t = $('strong', li).textContent; hubs[t] = dots.length; dots.push({ name: t, hub: true, of: [dots.length] }); });
     [].forEach.call(list.children, function (li) {
       var h = hubs[$('strong', li).textContent];
       li.querySelectorAll('li').forEach(function (p) {
         var i = dots.length, and = p.getAttribute('data-and'), of = [h]; if (and) of.push(hubs[and]);
-        dots.push({ name: p.textContent, hub: false, of: of });
+        dots.push({ name: p.textContent, hub: false, of: of, wide: p.hasAttribute('data-wide') });
         of.forEach(function (k) { links.push([k, i]); });
       });
     });
     var svg = el('svg', { role: 'img', 'aria-label': 'A network of topics: ' + Object.keys(hubs).join(', ') + '. Each is linked to what someone talks about in it.' });
-    var defs = el('defs', {});
-    ['hub', 'bit'].forEach(function (n) { var g = el('radialGradient', { id: 'net-' + n, cx: 0.36, cy: 0.32, r: 0.7, 'class': 'g-' + n }); [0, 0.62, 1].forEach(function (o) { g.appendChild(el('stop', { offset: o })); }); defs.appendChild(g); });
-    svg.appendChild(defs);
     var lines = links.map(function () { var l = el('line', {}); svg.appendChild(l); return l; });
     dots.forEach(function (d, i) {
-      d.g = el('g', { 'class': d.hub ? 'hub' : 'bit' }); d.c = el('circle', { fill: 'url(#net-' + (d.hub ? 'hub' : 'bit') + ')' }); d.t = el('text', {}, d.name);
+      d.g = el('g', { 'class': d.hub ? 'hub' : 'bit' }); d.c = el('rect', { 'class': 'hit' }); d.t = el('text', {}, d.name);
       d.g.appendChild(d.c); d.g.appendChild(d.t); svg.appendChild(d.g);
       d.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') light(i); });
       d.g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') light(-1); });
@@ -256,37 +254,69 @@
     };
 
     var W = 0, H = 0, ctx = document.createElement('canvas').getContext('2d'), age = still ? 9 : 0, seen = false, raf = 0, last = 0, t = 0;
+    /* A line stops just before the word */
+    var reach = function (d, x, y) { return Math.min((d.hw + 5) / Math.max(0.001, Math.abs(x)), (d.hh + 3) / Math.max(0.001, Math.abs(y))); };
     var lay = function () {
       W = box.clientWidth; H = box.clientHeight; if (!W) return;
-      var tall = W < 640, at = tall ? TALL : WIDE, font = getComputedStyle(box).fontFamily, size = tall ? 12.5 : 14.5, big = tall ? 17 : 21;
+      var tall = W < 640, at = tall ? TALL : WIDE, css = getComputedStyle(box), size = tall ? 13 : 16, big = tall ? 23 : 34;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); box.classList.toggle('is-tall', tall);
       var nth = {};
       dots.forEach(function (d, i) {
-        d.r = d.hub ? (tall ? 13 : 19) : (tall ? 5.5 : 7.5);
-        ctx.font = '600 ' + (d.hub ? big : size) + 'px ' + font;
-        d.w = Math.max(d.r * 2, ctx.measureText(d.name).width) / 2 + (tall ? 5 : 9); d.up = d.r + 4; d.down = d.r + (d.hub ? big : size) + (tall ? 8 : 12);
+        d.off = tall && d.wide; d.g.style.display = d.off ? 'none' : '';
+        d.size = d.hub ? big : size;
+        ctx.font = d.hub ? '500 ' + big + 'px ' + css.getPropertyValue('--serif') : '500 ' + size + 'px ' + css.fontFamily;
+        /* Half the word, then the room around it that the others keep free */
+        d.hw = ctx.measureText(d.name).width / 2; d.hh = d.size * 0.5; d.w = d.hw + (tall ? 6 : 12); d.up = d.down = d.hh + (tall ? 6 : 11);
         if (d.hub) { d.home = at[d.name]; d.x = d.home[0] * W; d.y = d.home[1] * H; return; }
         var a = dots[d.of[0]], b = dots[d.of[1]], k = nth[d.of[0]] = (nth[d.of[0]] || 0) + 1, way = k * 2.4 + d.of[0];
         d.x = b ? (a.x + b.x) / 2 : a.x + Math.cos(way) * 80; d.y = b ? (a.y + b.y) / 2 + k : a.y + Math.sin(way) * 70;
       });
-      var LONG = tall ? 52 : 92;
-      for (var n = 0; n < 420; n++) {
+      var LONG = tall ? 26 : 50, ROUNDS = 700; /* how much of a line shows between two words */
+      for (var n = 0; n < ROUNDS; n++) {
+        var late = 1 - n / ROUNDS;
         links.forEach(function (l) {
-          var a = dots[l[0]], b = dots[l[1]], x = b.x - a.x, y = b.y - a.y, f = Math.hypot(x, y) || 1, pull = (f - LONG) / f * (b.of.length > 1 ? 0.02 : 0.07);
-          b.x -= x * pull; b.y -= y * pull; a.x += x * pull * 0.12; a.y += y * pull * 0.12;
+          if (dots[l[1]].off) return;
+          var a = dots[l[0]], b = dots[l[1]], x = b.x - a.x, y = b.y - a.y, f = Math.hypot(x, y) || 1, want = LONG + reach(a, x / f, y / f) + reach(b, x / f, y / f), both = b.of.length > 1;
+          if (both) want = Math.min(want * 1.1, f); /* between two topics it may be longer, never shorter */
+          var pull = (f - want) / f * (both ? 0.1 : 0.12);
+          if (both && f > want) pull = 0;
+          b.x -= x * pull; b.y -= y * pull; a.x += x * pull * 0.1; a.y += y * pull * 0.1;
+        });
+        dots.forEach(function (d) {
+          if (d.of.length < 2) return; /* one that two topics share stands between them */
+          var a = dots[d.of[0]], b = dots[d.of[1]]; d.x += ((a.x + b.x) / 2 - d.x) * 0.05; d.y += ((a.y + b.y) / 2 - d.y) * 0.05;
+        });
+        /* What hangs on one topic spreads out round it */
+        for (var u = 0; u < dots.length; u++) for (var z = u + 1; z < dots.length; z++) {
+          var e = dots[u], h = dots[z]; if (e.hub || h.hub || e.off || h.off) continue;
+          var ex = h.x - e.x, ey = h.y - e.y, ef = Math.hypot(ex, ey) || 1, SAFE = tall ? 70 : 130; if (ef > SAFE) continue;
+          var go = (SAFE - ef) / ef * 0.03 * late; e.x -= ex * go; e.y -= ey * go; h.x += ex * go; h.y += ey * go;
+        }
+        /* No line runs through a word it doesn't belong to */
+        links.forEach(function (l) {
+          if (dots[l[1]].off) return;
+          var a = dots[l[0]], b = dots[l[1]], x = b.x - a.x, y = b.y - a.y, f2 = x * x + y * y || 1;
+          dots.forEach(function (d, k) {
+            if (k === l[0] || k === l[1] || d.off) return;
+            var at = mid(0, ((d.x - a.x) * x + (d.y - a.y) * y) / f2, 1), ox = d.x - a.x - x * at, oy = d.y - a.y - y * at, f = Math.sqrt(f2);
+            var nx = -y / f, ny = x / f, side = ox * nx + oy * ny < 0 ? -1 : 1, room = (d.hw + 4) * Math.abs(nx) + (d.hh + 4) * Math.abs(ny), off = Math.abs(ox * nx + oy * ny);
+            if (at <= 0 || at >= 1 || off >= room) return;
+            var by = (room - off) * side * (d.hub ? 0.03 : 0.22); d.x += nx * by; d.y += ny * by;
+            if (!b.hub) { b.x -= nx * by * 0.5; b.y -= ny * by * 0.5; }
+          });
         });
         dots.forEach(function (d) { if (d.hub) { d.x += (d.home[0] * W - d.x) * 0.06; d.y += (d.home[1] * H - d.y) * 0.06; } });
         /* No two of them, names included, on top of each other */
         for (var i = 0; i < dots.length; i++) for (var j = i + 1; j < dots.length; j++) {
           var p = dots[i], q = dots[j], ox = p.w + q.w - Math.abs(p.x - q.x), top = Math.min(p.y + p.down, q.y + q.down) - Math.max(p.y - p.up, q.y - q.up);
-          if (ox <= 0 || top <= 0) continue;
+          if (ox <= 0 || top <= 0 || p.off || q.off) continue;
           var mp = p.hub ? 0.25 : 1, mq = q.hub ? 0.25 : 1, sum = mp + mq;
           if (ox < top) { var sx = (p.x < q.x ? -1 : 1) * ox * 0.6 / sum; p.x += sx * mp; q.x -= sx * mq; }
           else { var sy = (p.y < q.y ? -1 : 1) * top * 0.6 / sum; p.y += sy * mp; q.y -= sy * mq; }
         }
         dots.forEach(function (d) { d.x = mid(d.w, d.x, W - d.w); d.y = mid(d.up + 2, d.y, H - d.down); });
       }
-      dots.forEach(function (d) { d.c.setAttribute('r', d.r); d.t.setAttribute('y', d.r + (d.hub ? big : size) + (tall ? 1 : 3)); d.t.setAttribute('font-size', d.hub ? big : size); });
+      dots.forEach(function (d) { d.c.setAttribute('x', -d.w); d.c.setAttribute('y', -d.up); d.c.setAttribute('width', d.w * 2); d.c.setAttribute('height', d.up * 2); d.t.setAttribute('y', d.size * 0.33); d.t.setAttribute('font-size', d.size); });
       draw();
     };
     var ease = function (k) { return 1 - Math.pow(1 - mid(0, k, 1), 3); };
@@ -297,10 +327,15 @@
         d.X = d.x + Math.sin(t * 0.5 + i * 1.9) * sway; d.Y = d.y + Math.cos(t * 0.42 + i * 2.7) * sway;
         if (!d.hub) { d.X = a.X + (d.X - a.X) * k; d.Y = a.Y + (d.Y - a.Y) * k; } /* it comes out of its topic */
         d.k = k;
-        d.g.setAttribute('transform', 'translate(' + d.X.toFixed(2) + ' ' + d.Y.toFixed(2) + ')'); d.c.setAttribute('transform', 'scale(' + k.toFixed(3) + ')');
+        d.g.setAttribute('transform', 'translate(' + d.X.toFixed(2) + ' ' + d.Y.toFixed(2) + ')');
         d.t.setAttribute('opacity', mid(0, k * 2 - 1, 1).toFixed(2));
       });
-      links.forEach(function (l, i) { var a = dots[l[0]], b = dots[l[1]], n = lines[i]; n.setAttribute('x1', a.X.toFixed(2)); n.setAttribute('y1', a.Y.toFixed(2)); n.setAttribute('x2', b.X.toFixed(2)); n.setAttribute('y2', b.Y.toFixed(2)); n.style.opacity = b.k < 0.02 ? 0 : ''; });
+      links.forEach(function (l, i) {
+        var a = dots[l[0]], b = dots[l[1]], n = lines[i], x = b.X - a.X, y = b.Y - a.Y, f = Math.hypot(x, y) || 1, from, to;
+        x /= f; y /= f; from = reach(a, x, y); to = f - reach(b, x, y);
+        n.setAttribute('x1', (a.X + x * from).toFixed(2)); n.setAttribute('y1', (a.Y + y * from).toFixed(2)); n.setAttribute('x2', (a.X + x * to).toFixed(2)); n.setAttribute('y2', (a.Y + y * to).toFixed(2));
+        n.style.display = b.off || to - from < 2 ? 'none' : '';
+      });
     };
     var tick = function (now) {
       var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; age += dt; draw();

@@ -146,11 +146,6 @@ html:not(.js) :is(.hops__plot, .hops__ask, .find__chart, .four, .maps, .life__ne
 :root[data-theme="dark"] { --card: #1d1813; --dot-0: #4b443c; --dot-1: #f5cc5e; --dot-2: #169e75; --lv-1: #1f5b48; --lv-2: #169e75; --lv-3: #6cc6a6; --lv-4: #d3f0e4; --dot-ink: #f3ede4; --dot-bg: #1d1813; --dot-dark: 1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --card: #1d1813; --dot-0: #4b443c; --dot-1: #f5cc5e; --dot-2: #169e75; --lv-1: #1f5b48; --lv-2: #169e75; --lv-3: #6cc6a6; --lv-4: #d3f0e4; --dot-ink: #f3ede4; --dot-bg: #1d1813; --dot-dark: 1; } }
 
-/* A word: the same mushroom three times, with more of its colour each time */
-.word__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(24px, 3.4vw, 44px); }
-.word__steps img { display: block; width: clamp(120px, 15vw, 176px); height: auto; margin: 0 auto clamp(16px, 2vw, 26px); }
-.word__steps li:nth-child(1) img { filter: grayscale(1); opacity: 0.42; }
-.word__steps li:nth-child(2) img { filter: grayscale(0.62); opacity: 0.74; }
 /* Finding the level: a curve that gets narrower */
 .find { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 6.5vw, 96px); align-items: center; }
 .find__chart { margin: 0; }
@@ -251,19 +246,14 @@ html:not(.js) :is(.hops__plot, .hops__ask, .find__chart, .four, .maps, .life__ne
 .js .life__all { display: none; }
 .life__all { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; margin-top: 28px; }
 .life__all strong { font: 500 1.3rem/1.2 var(--serif); }
-.life__net line { stroke: var(--ink); stroke-opacity: 0.24; stroke-width: 1.3; transition: opacity 0.3s ease, stroke-opacity 0.3s ease; }
+.life__net line { stroke: var(--ink); stroke-opacity: 0.34; stroke-width: 1.3; transition: opacity 0.3s ease, stroke-opacity 0.3s ease; }
 .life__net line.is-lit { stroke-opacity: 0.62; }
 .life__net line.is-off { opacity: 0.25; }
 .life__net g { cursor: default; transition: opacity 0.3s ease; }
 .life__net g.is-off { opacity: 0.22; }
-.life__net text { fill: var(--ink); font-weight: 500; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
-.life__net .bit text { fill: color-mix(in srgb, var(--ink) 74%, var(--bg)); }
-.life__net .hub text { font-weight: 700; letter-spacing: -0.01em; }
-.g-hub stop { stop-color: var(--dot-2); } .g-hub stop:first-child { stop-color: color-mix(in srgb, var(--dot-2) 58%, #fffcf6); } .g-hub stop:last-child { stop-color: color-mix(in srgb, var(--dot-2) 88%, #1b1814); }
-.g-bit stop { stop-color: var(--net-2); } .g-bit stop:first-child { stop-color: color-mix(in srgb, var(--net-2) 55%, #fffcf6); } .g-bit stop:last-child { stop-color: color-mix(in srgb, var(--net-2) 88%, #1b1814); }
-.life__net { --net-2: #8cc7b2; }
-:root[data-theme="dark"] .life__net { --net-2: #3c8f74; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .life__net { --net-2: #3c8f74; } }
+.life__net .hit { fill: transparent; }
+.life__net text { fill: color-mix(in srgb, var(--ink) 74%, var(--bg)); font-weight: 500; text-anchor: middle; }
+.life__net .hub text { fill: var(--ink); font-family: var(--serif); letter-spacing: -0.02em; }
 
 @media (prefers-reduced-motion: no-preference) {
   .js .marked mark { background-size: 0 4px; transition: background-size 0.7s var(--ease), color 0.25s ease 0s; }
@@ -308,9 +298,6 @@ html:not(.js) :is(.hops__plot, .hops__ask, .find__chart, .four, .maps, .life__ne
   .maps__list canvas { grid-column: 1; grid-row: 1 / 5; height: 178px; }
   .maps__name { grid-row: 2; grid-column: 2; }
   .maps__n { grid-row: 3; grid-column: 2; }
-  .word__steps { grid-template-columns: 1fr; gap: 30px; }
-  .word__steps li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; }
-  .word__steps img { width: 88px; margin: 0; }
   /* The ring lies between the first two steps and the last two */
   .loop { grid-template-columns: 1fr 1fr; gap: 14px 18px; align-items: start; }
   .loop__ring { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: min(250px, 72vw); }
