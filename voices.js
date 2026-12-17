@@ -415,6 +415,7 @@
   /* Everyone in the place they'd be in after scrolling here: for a page that opens halfway, or a new window size */
   function settle() { var u = Math.max(0, shown) * SPAN; cells.forEach(function (c) { c.on = u >= c.at ? 1 : 0; }); }
 
+  var heard = 0; /* how far the mouth is open while the example call plays (call.js) */
   var shown = -1, spoke = 0, drawn = 0, busy = false;
   var spot = {};
   function draw(time, way) {
@@ -466,7 +467,9 @@
     if (type < 11) {
       ctx.fillStyle = inkText;
       var thick = Math.max(1.1, type * 0.17), width = Math.min(W * 0.84, 620, room / 0.96), k = width / 1060, ey = H - below - room / 2;
-      var talk = m === 1 ? jaw((time - spoke) / 1000) : 0, tilt = -7 * Math.PI / 180, ca = Math.cos(tilt) * k, sa = Math.sin(tilt) * k;
+      var said = window.RustyCall ? window.RustyCall.mouth() : null;
+      if (said !== null) { heard += (said - heard) * 0.45; spoke = time + 1200; } else heard *= 0.7;
+      var talk = m === 1 ? (said === null && heard < 0.02 ? jaw(Math.max(0, time - spoke) / 1000) : heard * 78) : 0, tilt = -7 * Math.PI / 180, ca = Math.cos(tilt) * k, sa = Math.sin(tilt) * k;
       var dotG = W < 760 ? 2 : 2.5, dotM = mouth.gap * k * 0.92, spin = turn + (time - since) * 0.00004;
       for (var j = 0; j < dots.length; j++) {
         var d = dots[j], fx = mx + d.x * s, fy = my + d.y * s;
@@ -509,6 +512,8 @@
     var a1 = ramp(p, 0.64, 0.69) * (1 - ramp(p, 0.76, 0.79)), a2 = ramp(p, 0.84, 0.9);
     line.style.opacity = a1.toFixed(3); line.style.transform = 'translateY(' + ((1 - ramp(p, 0.64, 0.69)) * 14).toFixed(1) + 'px)';
     end.style.opacity = a2.toFixed(3); end.style.transform = 'translateY(' + ((1 - a2) * 14).toFixed(1) + 'px)';
+    end.inert = a2 < 0.5;
+    if (a2 < 0.5 && window.RustyCall) window.RustyCall.pause();
   }
 
   var here = false, running = false;
@@ -519,7 +524,7 @@
   function tick(time) {
     /* The section slides in empty; the first words come once it's nearly in place. */
     if (!began && section.getBoundingClientRect().top < H * 0.16) began = time;
-    if (!here) { running = false; return; }
+    if (!here) { running = false; if (window.RustyCall) window.RustyCall.pause(); return; }
     var to = where(), was = shown;
     var first = shown < 0;
     shown = first ? to : Math.abs(to - shown) < 0.0004 ? to : shown + (to - shown) * 0.16;

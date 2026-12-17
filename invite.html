@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Got an invite? · Rusty</title>
+  <meta name="description" content="A friend gave you a code for Rusty? Here’s how to get in, and what happens in your first calls.">
+  <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta property="og:title" content="Got an invite? · Rusty">
+  <meta property="og:description" content="A friend gave you a code for Rusty? Here’s how to get in, and what happens in your first calls.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rusty.talk/invite.html">
+  <meta property="og:url" content="https://rusty.talk/invite.html">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
+  <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=20270120">
+  <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      if (/[?&]font=system/.test(location.search)) document.documentElement.classList.add('font-system');
+    })();
+  </script>
+</head>
+<body>
+
+
+  <header class="site-head" id="site-head">
+    <div class="site-head__bar">
+      <a class="brand" href="index.html#top" aria-label="Rusty, home">
+        <img src="rusty_appicon.png?v=2" alt="" width="34" height="34">
+        <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
+      </a>
+      <nav class="site-head__links" aria-label="Main">
+        <a href="how.html">How it works</a>
+        <a href="moments.html">Where you’ll use it</a>
+        <a href="index.html#languages">Languages</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+      <div class="site-head__end">
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The menu: drops down from the bar, over a blurred page -->
+    <div class="menu" id="menu" inert>
+      <div class="menu__main">
+        <div class="menu__cols">
+          <div class="menu__col">
+            <p class="menu__label">Rusty</p>
+            <ul>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="moments.html">Where you’ll use it</a></li>
+              <li><a href="index.html#languages">Languages</a></li>
+              <li><a href="index.html#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <p class="menu__label">Company</p>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
+              <li><a href="affiliates.html">Affiliates</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__foot">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@rusty.talk">support@rusty.talk</a>
+          <span>Invite-only for now</span>
+        </div>
+      </div>
+      <a class="menu__card" href="#waitlist">
+        <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
+        <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="page">
+
+    <section class="phero">
+      <div class="phero__media"><img src="photos/lakeside-picnic-table.jpg" alt="Three friends talk at a picnic table by a lake, among birch and pine trees." style="object-position: 74% 40%" fetchpriority="high"></div>
+      <div class="phero__copy">
+        <h1>A friend<br>invited you.</h1>
+        <p>Keep their code close. It’s your way in.</p>
+        <!-- WHEN RUSTY IS IN THE APP STORE: delete this paragraph and the link under it, take the comment marks off the
+             line below them, and put the App Store address in it. Nothing else on this page changes. -->
+        <p>Rusty isn’t in the App Store yet. Leave your email, and we’ll tell you when it is.</p>
+        <div class="phero__actions"><a class="btn btn--light btn--lg" href="#waitlist" data-phone="iPhone">Tell me when it’s there</a></div>
+        <!-- <div class="phero__actions"><a class="btn btn--light btn--lg" href="APP STORE ADDRESS">Download on the App Store</a></div> -->
+      </div>
+    </section>
+
+    <section class="sect duo" aria-labelledby="steps-title">
+      <div class="duo__stage reveal reveal--scale">
+        <div class="duo__media"><img src="photos/wood-wall-checking-phone-01.jpg" alt="A woman looks down at her phone as it rings." style="object-position: 60% 30%" loading="lazy"></div>
+        <div class="shot duo__shot"><div class="shot__screen"><img class="is-on" src="screens/ringing.jpg?v=1" alt="An iPhone ringing: an incoming call from Rusty, with Decline and Accept." width="644" height="1400" loading="lazy"></div></div>
+      </div>
+      <div>
+        <h2 id="steps-title" class="reveal">From code to first call</h2>
+        <ol class="points" data-stagger>
+          <li><h3>Get the app</h3><p>It’s for iPhone, and talking ten minutes a day is free.</p></li>
+          <li><h3>Enter the code</h3><p>Tap “I have an invite” and type the six characters your friend sent you. If every place is taken, the code puts you first in line.</p></li>
+          <li><h3>Pick your teacher</h3><p>Choose your language, and who you’d like to talk to.</p></li>
+          <li><h3>Say hello</h3><p>Two calls find your level. They don’t come out of your ten minutes.</p></li>
+        </ol>
+        <p class="inside__note reveal">On Android? <a href="#waitlist" data-phone="Android">Tell us</a>, so we know you’re waiting.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a class="foot-card" href="#waitlist">
+        <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+
+      <div class="site-foot__cols" data-stagger>
+        <div>
+          <p class="site-foot__label">Rusty</p>
+          <ul>
+            <li><a href="how.html">How it works</a></li>
+            <li><a href="moments.html">Where you’ll use it</a></li>
+            <li><a href="index.html#languages">Languages</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Company</p>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
+            <li><a href="affiliates.html">Affiliates</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Legal</p>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-foot__bar">
+        <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js?v=20270120"></script>
+</body>
+</html>

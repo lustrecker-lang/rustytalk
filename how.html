@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Rusty works · Rusty</title>
   <meta name="description" content="What happens in a call, and what Rusty does with it afterwards: how it finds your level, when a skill or a word counts as yours, how you earn a stamp, and how the next call is planned.">
-  <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f6f2eb">
   <meta property="og:title" content="How Rusty works · Rusty">
   <meta property="og:description" content="What happens in a call, and what Rusty does with it afterwards: how it finds your level, when a skill or a word counts as yours, how you earn a stamp, and how the next call is planned.">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270118">
+  <link rel="stylesheet" href="styles.css?v=20270120">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -110,12 +110,8 @@
       </div>
     </section>
 
-    <!-- A call, to read and to hear.
-         The words are an example until there is a recording. To add one:
-         1. save it as audio/call.mp3 and write that in data-audio below: the play button appears by itself;
-         2. put what is really said in the lines, and the second each one starts in data-at (they light up in turn);
-         3. change the last line from "An example call" to "A real call". -->
-    <section class="call" id="call" data-audio="" aria-labelledby="call-title">
+    <!-- A call, to read and to hear. The recording, and when each line starts, are in call.js: it says how to change them. -->
+    <section class="call" id="call" aria-labelledby="call-title">
       <div class="call__copy">
         <h2 id="call-title" class="reveal">It’s just a conversation.</h2>
         <p class="reveal" style="--i:1">Stuck on a word? Say it in English, and you get a nudge, not a lecture. Then you carry on.</p>
@@ -133,10 +129,10 @@
       </div>
       <div class="call__talk">
         <ol class="talk" data-stagger>
-          <li class="say" data-at="0"><span class="visually-hidden">Rusty: </span><p lang="de">Und, was hast du am Wochenende gemacht?</p><small>So, what did you do at the weekend?</small></li>
-          <li class="say say--you" data-at="4"><span class="visually-hidden">You: </span><p><span lang="de">Ich habe gekocht. Mit…</span> how do you say ‘mushrooms’?</p></li>
-          <li class="say" data-at="10"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze! Und was hast du mit den Pilzen gekocht?</p><small>Mushrooms! And what did you cook with them?</small></li>
-          <li class="say say--you" data-at="15"><span class="visually-hidden">You: </span><p lang="de">Eine Suppe mit Pilzen!</p><small>A soup with mushrooms!</small></li>
+          <li class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Und, was hast du am Wochenende gemacht?</p><small>So, what did you do at the weekend?</small></li>
+          <li class="say say--you"><span class="visually-hidden">You: </span><p><span lang="de">Ich habe gekocht. Mit…</span> how do you say ‘mushrooms’?</p></li>
+          <li class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze! Und was hast du mit den Pilzen gekocht?</p><small>Mushrooms! And what did you cook with them?</small></li>
+          <li class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Eine Suppe mit Pilzen!</p><small>A soup with mushrooms!</small></li>
         </ol>
         <p class="talk__note">An example call, in German.</p>
       </div>
@@ -414,7 +410,8 @@
     <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
   </footer>
 
-  <script src="script.js?v=20270118"></script>
-  <script src="how.js?v=20270118"></script>
+  <script src="script.js?v=20270120"></script>
+  <script src="call.js?v=20270120"></script>
+  <script src="how.js?v=20270120"></script>
 </body>
 </html>

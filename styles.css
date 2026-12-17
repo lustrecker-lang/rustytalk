@@ -1,5 +1,7 @@
 /* Allo (Josh Puckett, SIL Open Font License 1.1: fonts/Allo-OFL.txt), one variable file for every weight. */
-@font-face { font-family: "Allo"; src: url("fonts/AlloVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Allo"; src: url("fonts/allo-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+/* Fetched only where there are Russian letters. Both are cut from the whole font by _tools/font.sh. */
+@font-face { font-family: "Allo"; src: url("fonts/allo-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0400-052F; }
 /* ?font=system in the address shows the page in the old body font, to compare. */
 :root.font-system { --font: var(--font-system); }
 
@@ -947,7 +949,27 @@ html:not(.js) :is(.hops__now, .hops__plot, .hops__ask, .find__chart, .months__pi
 .voices__list small { display: block; margin-top: 0.3em; font-family: var(--font); font-size: 0.9rem; color: var(--muted); }
 .voices h2, .voices__say { font-family: var(--serif); font-weight: 600; font-size: clamp(2.3rem, 5.4vw, 4.2rem); line-height: 1.05; letter-spacing: -0.028em; text-wrap: balance; }
 .voices__end { margin-top: 1.2rem; }
-.voices__end p:last-child { max-width: 34ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
+.voices__end { position: relative; }
+.voices__words p:last-child { max-width: 46ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
+.voices__words { transition: opacity 0.4s ease 0.2s; }
+.voices__end.is-heard .voices__words { opacity: 0; transition: opacity 0.2s ease; }
+/* The line being said while the example call plays, in the place of the words (call.js) */
+.voices__now { position: absolute; inset: 0 0 auto; min-height: calc(100% - 70px); display: grid; align-content: center; justify-items: center; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.voices__now.is-on { opacity: 1; transition: opacity 0.35s ease; }
+.voices__now p { max-width: 24ch; font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.5rem); line-height: 1.16; letter-spacing: -0.02em; text-wrap: balance; }
+.voices__now .is-you { color: var(--green); }
+:root[data-theme="dark"] .voices__now .is-you { color: #3fb08c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .voices__now .is-you { color: #3fb08c; } }
+.voices__now small { margin-top: 0.6rem; font-size: clamp(0.98rem, 1.4vw, 1.12rem); color: var(--muted); }
+.hear { display: inline-flex; align-items: center; gap: 8px; height: 48px; margin-top: 1.25rem; padding: 0 20px 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); font: 600 1rem/1 var(--font); cursor: pointer; transition: background-color 0.25s ease, transform 0.25s var(--ease); }
+.hear[hidden] { display: none; }
+.hear:hover { background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.hear:active { transform: scale(0.97); }
+.hear svg { width: 24px; height: 24px; color: var(--green); }
+.hear .q, .hear.is-playing .p { display: none; }
+.hear.is-playing .q { display: block; }
+.hear__name { min-width: 5.1em; text-align: left; }
+.hear__time { color: var(--muted); font-weight: 500; font-feature-settings: "tnum" 1; }
 .voices canvas { display: none; }
 .voices.is-live { height: 665vh; padding: 0; }
 .voices.is-live .voices__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }

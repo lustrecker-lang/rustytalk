@@ -359,39 +359,6 @@
     else img.addEventListener('error', missing);
   });
 
-  /* The example call: a play button, once there is a recording (data-audio in how.html). While it plays,
-     each line lights up at the second it starts (data-at). */
-  var call = document.getElementById('call');
-  var player = call && call.querySelector('.player');
-  if (player && call.getAttribute('data-audio')) {
-    var audio = new Audio();
-    var playBtn = player.querySelector('.player__btn');
-    var playLabel = player.querySelector('.player__label');
-    var playTime = player.querySelector('.player__time');
-    var bar = player.querySelector('.player__bar');
-    var lines = call.querySelectorAll('.say');
-    var clock = function (s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
-    var showCall = function () {
-      var t = audio.currentTime;
-      var left = audio.duration - t;
-      if (isFinite(left)) { playTime.textContent = clock(left); bar.style.setProperty('--played', (t / audio.duration).toFixed(4)); }
-      lines.forEach(function (li) { li.classList.toggle('is-said', t >= Number(li.getAttribute('data-at'))); });
-    };
-    var playing = function (on) {
-      call.classList.toggle('is-playing', on);
-      playLabel.textContent = on ? 'Listening' : audio.currentTime > 0 && !audio.ended ? 'Carry on' : 'Tap to listen';
-      playBtn.setAttribute('aria-label', on ? 'Pause the call' : 'Listen to the call');
-    };
-    audio.preload = 'metadata';
-    audio.addEventListener('loadedmetadata', function () { player.hidden = false; showCall(); });
-    audio.addEventListener('timeupdate', showCall);
-    audio.addEventListener('play', function () { call.classList.add('is-started'); showCall(); playing(true); });
-    audio.addEventListener('pause', function () { playing(false); });
-    audio.addEventListener('ended', function () { call.classList.remove('is-started'); audio.currentTime = 0; playLabel.textContent = 'Listen again'; });
-    playBtn.addEventListener('click', function () { if (audio.paused) audio.play().catch(function () {}); else audio.pause(); });
-    audio.src = call.getAttribute('data-audio');
-  }
-
   /* The i in the pricing table: a tap opens it, a tap anywhere else or Escape closes it. */
   var tips = document.querySelectorAll('.tip');
   if (tips.length) {

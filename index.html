@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rusty · A teacher who calls you, so you finally speak</title>
   <meta name="description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
-  <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f6f2eb">
   <meta property="og:title" content="Rusty · A teacher who calls you, so you finally speak">
   <meta property="og:description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270118">
+  <link rel="stylesheet" href="styles.css?v=20270120">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -228,8 +228,13 @@
         </ul>
         <h2 class="voices__line" id="voices-title">It’s not just you.</h2>
         <div class="voices__end">
-          <p class="voices__say">So talk to Rusty first.</p>
-          <p>A teacher who calls you, and waits while you find the word.</p>
+          <div class="voices__words">
+            <p class="voices__say">So talk to Rusty first.</p>
+            <p>Rusty is software with a voice. Be slow, get it wrong, start again, as often as you like.</p>
+          </div>
+          <!-- The example call (call.js): the line being said takes the place of the words above while it plays -->
+          <div class="voices__now" aria-hidden="true"></div>
+          <button class="hear" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span class="hear__name">Hear a call</span><span class="hear__time" aria-hidden="true"></span></button>
         </div>
       </div>
     </section>
@@ -272,7 +277,7 @@
               <span>Private by default</span>
               <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <div class="fi__body" id="fi-4"><div><p>Calls aren’t recorded unless you switch it on. Voice notes you answer out loud are kept in your account, so you can listen back. No ads, no selling your data. <a href="privacy.html">How we handle your voice</a></p></div></div>
+            <div class="fi__body" id="fi-4"><div><p>Calls aren’t recorded unless you switch it on. What was said is kept as text, so Rusty can remember it. Voice notes you answer out loud stay in your account. No ads, no selling your data. <a href="privacy.html">How we handle your voice</a></p></div></div>
           </li>
         </ul>
       </div>
@@ -574,7 +579,7 @@
       <div class="faq__list reveal" style="--i:1">
           <details open>
             <summary>Is Rusty a real person?</summary>
-            <p>No. Rusty is software with a voice. So you can be slow, get it wrong and start again, as often as you like.</p>
+            <p>No. Rusty is software. It calls you, talks with you out loud and remembers what you told it, but there’s nobody on the other end.</p>
           </details>
           <details>
             <summary>What if I miss a day?</summary>
@@ -586,7 +591,7 @@
           </details>
           <details>
             <summary>Why is it invite-only?</summary>
-            <p>Every call costs us real money, so we open places slowly. With a code from a member you’re in straight away. Without one, <a href="#waitlist">join the waiting list</a>.</p>
+            <p>Every call costs us real money, so we open places slowly. <a href="invite.html">With a code from a member</a> you skip the line. Without one, <a href="#waitlist">join the waiting list</a>.</p>
           </details>
           <details>
             <summary>Is there an Android app?</summary>
@@ -603,7 +608,7 @@
       <div class="closing__inner">
         <h2 class="reveal">Stop studying.<br>Start speaking.</h2>
         <a class="btn btn--light btn--lg reveal" id="closing-cta" style="--i:1" href="#waitlist">Join the waiting list</a>
-        <p class="small reveal" style="--i:2">For iPhone. Got a code from a friend? You’re already in.</p>
+        <p class="small reveal" style="--i:2">For iPhone. Got a code from a friend? <a href="invite.html">Here’s how to use it</a>.</p>
       </div>
     </section>
     </div>
@@ -665,7 +670,8 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270118"></script>
-  <script src="voices.js?v=20270118" defer></script>
+  <script src="script.js?v=20270120"></script>
+  <script src="call.js?v=20270120"></script>
+  <script src="voices.js?v=20270120" defer></script>
 </body>
 </html>
