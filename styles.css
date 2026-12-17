@@ -612,6 +612,9 @@ html.menu-open { overflow: hidden; }
 @media (hover: hover) {
   .btn:hover::after { transform: translateX(130%); transition: transform 0.9s var(--ease); }
 }
+/* The second choice on a page: there, but never louder than the waiting list */
+.btn--quiet { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; }
+.btn--quiet:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: none; }
 .btn--small { padding: 0.62em 1.15em; font-size: 0.9rem; }
 .btn--lg { padding: 1em 1.8em; font-size: 1.05rem; }
 
@@ -726,6 +729,7 @@ html:not(.js) .pick { display: none; }
 
 /* Three more things it knows, in a row under the example and the phone */
 .knows { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 44px); padding-top: clamp(24px, 3vw, 34px); border-top: 1px solid var(--hair); }
+.how__more { grid-column: 1 / -1; }
 .knows h3 { font-size: 1.16rem; }
 .knows p { margin-top: 0.35rem; color: var(--muted); }
 
@@ -790,7 +794,7 @@ html:not(.js) .pick { display: none; }
 .voices__end { margin-top: 1.2rem; }
 .voices__end p:last-child { max-width: 34ch; margin: 0.8rem auto 0; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
 .voices canvas { display: none; }
-.voices.is-live { height: 560vh; padding: 0; }
+.voices.is-live { height: 665vh; padding: 0; }
 .voices.is-live .voices__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
 .voices.is-live canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .voices.is-live .voices__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -970,7 +974,6 @@ html:not(.js) .pick { display: none; }
 .plans .yes { width: 22px; height: 22px; color: var(--green); vertical-align: middle; }
 .plans .no { color: var(--muted); opacity: 0.6; }
 .plans td small { display: block; margin-top: 1px; font-size: 0.82rem; font-weight: 400; line-height: 1.35; color: var(--muted); }
-.pricing .small { max-width: 60ch; margin: 1.4rem auto 0; }
 /* The one explanation in the table: by pointing at the i, or tapping it */
 .plans tbody th { position: relative; }
 .tip__btn { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -8px -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); vertical-align: middle; cursor: pointer; }
@@ -1063,7 +1066,6 @@ html:not(.js) .pick { display: none; }
 .with__talk .say--you { border-radius: 20px 20px 7px 20px; }
 :root[data-theme="dark"] .with__talk .say:not(.say--you) { background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: none; }
 .with__talk .say p { font-size: 1.08rem; }
-.pair > .small { max-width: 60ch; margin: 1.3rem auto 0; text-wrap: balance; }
 @media (prefers-reduced-motion: no-preference) {
   .with.is-on .with__two img:first-child { animation: meet-l 0.7s var(--ease) 0.16s backwards; }
   .with.is-on .with__two img:last-child { animation: meet-r 0.7s var(--ease) 0.16s backwards; }
@@ -1271,7 +1273,6 @@ html:not(.js) .pick { display: none; }
 .hero .wordmark { filter: brightness(0) invert(1); }
 .hero .sub { max-width: 40ch; margin: 1.2rem 0 0; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: rgba(255, 255, 255, 0.9); }
 .hero .btn { margin-top: 1.9rem; }
-.hero .small { color: rgba(255, 255, 255, 0.75); }
 
 /* A hand-drawn line under "Out loud." that draws itself as the words arrive */
 .scribble { position: relative; display: inline-block; white-space: nowrap; }
@@ -1382,8 +1383,6 @@ html:not(.js) .pick { display: none; }
   gap: clamp(32px, 6vw, 88px);
 }
 .feats h2 { max-width: 14ch; }
-.feats__more { margin-top: 1.5rem; font-weight: 600; }
-.feats__more a { text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .fi-list { margin-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--hair); }
 .fi { border-bottom: 1px solid var(--hair); }
 .fi__head {
@@ -1546,7 +1545,6 @@ html:not(.js) .pick { display: none; }
   .site-head__bar { animation: fade-down 0.8s var(--ease) backwards; }
   .hero__copy > .sub { animation: rise 1s var(--ease) 0.28s backwards; }
   .hero__copy > .btn { animation: rise 1s var(--ease) 0.4s backwards; }
-  .hero__copy > .small { animation: rise 1s var(--ease) 0.5s backwards; }
   .hero__media img { animation: settle 1.8s var(--ease) backwards; }
   .hero__scroll { animation: fade-in 1s ease 1.4s backwards; }
   @keyframes settle { from { opacity: 0; transform: scale(1.12); } }

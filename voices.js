@@ -248,6 +248,15 @@
     });
   }
 
+  /* How far you've scrolled through the section, counted in screens. First the quotes arrive one by one: the second
+     after SCREENS[1] of a screen, the third after SCREENS[2]… and from there as many as there's room for. All the
+     while it zooms out, slowly at first, until ZOOM. Then the globe and the mouth. SPAN is all of it (styles.css has
+     the same number: the section is SPAN + 1 screens tall). */
+  var SPAN = 5.65, ZOOM = 3.6, SCREENS = [0, 0.45, 0.72, 0.94, 1.1, 1.22, 1.32], PACE = 1.25;
+  function scaleAt(u) { return Math.pow(smallest, Math.pow(clamp(u / ZOOM), PACE)); }
+  function whenScale(s) { return s >= 1 ? 0 : ZOOM * Math.pow(Math.log(s) / Math.log(smallest), 1 / PACE); }
+  function later(p) { return clamp((p * SPAN - ZOOM + 2.53) / 4.6); } /* the globe's and the mouth's own clock */
+
   /* The opening quote: its words come in one after another, it stays a while, steps aside, and the next one comes.
      Once you scroll it stays what it is, and becomes one of the many. */
   var now = 0, began = 0, leaving = 0;
@@ -259,7 +268,28 @@
       d.w = p ? p.w : 0; d.y = p ? p.y : 0; d.quiet = d.n === parts.length;
     });
   }
-  function opener(time, p, x, y, s) {
+  /* A quote arriving: its words rise in one after another, then the country. `on` goes from 0 to 1. */
+  function arrive(t, on, x, y, s, a) {
+    var all = 0, n = 0;
+    t.lines.forEach(function (l) { all += l.words.length; });
+    ctx.setTransform(dpr * s, 0, 0, dpr * s, x * dpr, y * dpr);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.font = '400 ' + F + 'px ' + family;
+    t.lines.forEach(function (l) {
+      l.words.forEach(function (word) {
+        var k = clamp((on - n++ / all * 0.5) / 0.4);
+        k = 1 - Math.pow(1 - k, 3);
+        if (k <= 0) return;
+        ctx.globalAlpha = k * a;
+        ctx.fillText(word.text, word.x, l.y + (1 - k) * F * 0.42);
+      });
+    });
+    ctx.textAlign = 'center';
+    ctx.globalAlpha = ramp(on, 0.65, 1) * 0.6 * a;
+    ctx.font = '400 ' + F * SMALL + 'px ' + sans;
+    ctx.fillText(t.place.text, 0, t.place.y);
+  }
+  function opener(time, u, x, y, s) {
     if (!began) return;
     var t = openers[now], count = 0, since = time - began, gone = leaving ? clamp((time - leaving) / 420) : 0;
     ctx.setTransform(dpr * s, 0, 0, dpr * s, x * dpr, (y - gone * gone * 10) * dpr);
@@ -281,7 +311,7 @@
     ctx.fillText(t.place.text, 0, t.place.y);
     if (gone === 1) {
       now = (now + 1) % openers.length; began = time + 120; leaving = 0; middle();
-    } else if (!leaving && p < 0.004 && since > count * 85 + 3400) leaving = time;
+    } else if (!leaving && u < 0.04 && since > count * 85 + 3400) leaving = time;
   }
 
   var mouth = null, globe = null, reach = 0, room = 400, below = 40; /* the space left for the mouth under its sentence */
@@ -331,6 +361,31 @@
     }
     middle();
     smallest = 0.56 / reach;
+    var toss = dice(5);
+    /* The first few come one at a time, once there's room for the whole quote, each across from the one before. */
+    var fits = function (c) {
+      var half = 0;
+      c.t.lines.forEach(function (l) { half = Math.max(half, l.w / 2); });
+      var side = (W / 2 - 14) / (Math.abs(c.x) + half), up = (H / 2 - (c.y > 0 && W < 760 ? below : 20)) / (Math.abs(c.y) + ch * 0.36);
+      return whenScale(Math.min(1, side, up));
+    };
+    var near = cells.slice(1, 25), before = cells[0], at = 0;
+    near.forEach(function (c) { c.fits = fits(c); });
+    cells[0].at = 0;
+    for (var k = 1; k < SCREENS.length; k++) {
+      near.sort(function (a, b) { return a.fits - b.fits; });
+      var next = near[0], when = Math.max(SCREENS[k], next.fits, at + 0.1);
+      near.forEach(function (c) {
+        if (c.fits <= when && k > 1 && c.far < next.far * 1.6 && Math.hypot(c.x - before.x, c.y - before.y) > Math.hypot(next.x - before.x, next.y - before.y) + 1) next = c;
+      });
+      next.at = at = when; before = next;
+      near.splice(near.indexOf(next), 1);
+    }
+    var rest = 0;
+    cells.forEach(function (c) {
+      if (c.at === undefined) c.at = Math.max(at + Math.min(++rest, 40) * 0.018, whenScale(0.47 / c.far) + toss() * 0.14);
+    });
+    settle();
 
     /* Where each line sits when the field curls up into a ball, before it finds its continent */
     dots.forEach(function (d) {
@@ -357,11 +412,16 @@
     return Math.sin(Math.PI * t / length) * (72 * Math.abs(Math.sin(t * 10)) + 24 * Math.sin(t * 16));
   }
 
-  var shown = -1, spoke = 0;
+  /* Everyone in the place they'd be in after scrolling here: for a page that opens halfway, or a new window size */
+  function settle() { var u = Math.max(0, shown) * SPAN; cells.forEach(function (c) { c.on = u >= c.at ? 1 : 0; }); }
+
+  var shown = -1, spoke = 0, drawn = 0, busy = false;
   var spot = {};
-  function draw(time, p) {
-    var zoom = clamp(p / 0.55), g = clamp((p - 0.53) / 0.16), m = clamp((p - 0.76) / 0.14);
-    var s = Math.pow(smallest, Math.pow(zoom, 1.15)) * (1 - 0.3 * g);
+  function draw(time, way) {
+    var u = way * SPAN, p = later(way), step = Math.min(60, Math.max(0, time - drawn));
+    drawn = time; busy = false;
+    var g = clamp((p - 0.53) / 0.16), m = clamp((p - 0.76) / 0.14);
+    var s = scaleAt(u) * (1 - 0.3 * g);
     var type = F * s;
     if (!g) since = time;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -374,17 +434,23 @@
     var hold = W < 760 ? 0.72 : 1; /* a phone's screen is sharp enough for smaller words, and it shows fewer of them */
     if (g === 0 && type > 3.5) {
       ctx.fillStyle = inkText;
-      var others = ramp(p, 0.004, 0.04);
       for (var i = 0; i < cells.length; i++) {
         var c = cells[i], edge = c.far * s * 2;
-        if (edge > 1.5) { c.seen = 0; continue; }
+        if (edge > 1.5) { c.seen = 0; c.on = u >= c.at ? 1 : 0; continue; }
+        /* Scrolling lets them in, time moves them: they arrive softly however fast you scroll, and leave again on the way up */
+        if (u >= c.at ? c.on < 1 : c.on > 0) {
+          c.on = clamp(c.on + (u >= c.at ? step / (type > PIC ? 1150 : 620) : -step / 300));
+          busy = true;
+        }
         var a = ramp(type, (6 + 2.6 * edge) * hold, (7.6 + 3 * edge) * hold);
         c.seen = a;
         var x = mx + c.x * s, y = my + c.y * s;
-        if (!i && type > PIC) { opener(time, p, x, y, s); continue; }
-        a *= i ? others : 1;
-        if (a < 0.01 || Math.abs(x - mx) > W / 2 + cw * s / 2 || Math.abs(y - my) > H / 2 + ch * s / 2) continue;
-        ctx.globalAlpha = a;
+        if (!i && type > PIC) { opener(time, u, x, y, s); continue; }
+        if (a < 0.01 || !c.on || Math.abs(x - mx) > W / 2 + cw * s / 2 || Math.abs(y - my) > H / 2 + ch * s / 2) continue;
+        if (type > PIC && c.on < 1) { arrive(c.t, c.on, x, y, s, a); continue; }
+        var e = 1 - Math.pow(1 - c.on, 3);
+        y += (1 - e) * type * 0.5;
+        ctx.globalAlpha = a * e;
         if (type > PIC) {
           ctx.setTransform(dpr * s, 0, 0, dpr * s, x * dpr, y * dpr);
           write(ctx, c.t);
@@ -422,8 +488,8 @@
         alpha = (d.w ? d.quiet ? 0.34 : 0.62 : 0) * (1 - tb) + (0.2 + 0.6 * d.bz) * tb;
         alpha += (front - alpha) * tg;
         if (tm) {
-          var u = d.mouth, follows = talk ? ramp(u.y, 300, 470) : 0;
-          var ux = u.x + (530 - u.x) * 0.00035 * Math.max(0, talk) * follows - 530, uy = u.y + talk * follows - 405;
+          var q = d.mouth, follows = talk ? ramp(q.y, 300, 470) : 0;
+          var ux = q.x + (530 - q.x) * 0.00035 * Math.max(0, talk) * follows - 530, uy = q.y + talk * follows - 405;
           px += (mx + ux * ca - uy * sa - px) * tm;
           py += (ey + ux * sa + uy * ca - py) * tm;
           alpha += (1 - alpha) * tm;
@@ -451,13 +517,16 @@
     return way > 0 ? clamp(-r.top / way) : 0;
   }
   function tick(time) {
-    if (!began && section.getBoundingClientRect().top < H * 0.45) began = time;
+    /* The section slides in empty; the first words come once it's nearly in place. */
+    if (!began && section.getBoundingClientRect().top < H * 0.16) began = time;
     if (!here) { running = false; return; }
     var to = where(), was = shown;
-    shown = shown < 0 ? to : Math.abs(to - shown) < 0.0004 ? to : shown + (to - shown) * 0.16;
-    if (shown < 0.9 || was < 0.9) spoke = time + 500;
+    var first = shown < 0;
+    shown = first ? to : Math.abs(to - shown) < 0.0004 ? to : shown + (to - shown) * 0.16;
+    if (first) settle();
+    if (later(shown) < 0.9 || later(was) < 0.9) spoke = time + 500;
     /* Only the opening quote and the globe move by themselves: in between, don't draw the same thing twice. */
-    if (shown !== was || shown > 0.52 || shown < 0.22) draw(time, shown);
+    if (shown !== was || busy || later(shown) > 0.52 || shown * SPAN < 1.5) draw(time, shown);
     /* Get the small pictures ready a few at a time, while people read the first quote. */
     for (var i = 0, made = 0; i < texts.length && made < 2; i++) if (!texts[i].pic) { picture(texts[i]); made++; }
     requestAnimationFrame(tick);
