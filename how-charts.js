@@ -364,7 +364,7 @@
     var wake = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     var sight = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = views.filter(function (x) { return x.c === e.target; })[0]; if (!v || v.big) return; v.on = e.isIntersecting; if (v.on) wake(); }); });
 
-    var bars = [], playing = 0, touched = false, told = [];
+    var bars = [], playing = 0, inSight = false, told = [];
     var go = function (w) {
       week = w;
       bars.forEach(function (b) {
@@ -381,11 +381,10 @@
     };
     var bar = function (box) {
       var b = { box: box, range: $('input', box), out: $('output', box), play: $('.timebar__play', box) };
-      b.range.addEventListener('input', function () { touched = true; stop(); go(Number(b.range.value)); });
-      b.play.addEventListener('click', function () { touched = true; if (playing) stop(); else run(); });
+      b.range.addEventListener('input', function () { stop(); go(Number(b.range.value)); });
+      b.play.addEventListener('click', function () { if (playing) stop(); else run(); });
       bars.push(b);
     };
-    bar($('.timebar', page));
 
     /* MARK: Up close: one window for all of them, with a switch on top. A new picture pushes the old one out. */
     var box = document.getElementById('closer'), stage = $('.closer__stage', box), side = $('.closer__side', box), top = $('.closer__pick', box), foot = $('.closer__time', box), zoom = $('.closer__zoom', box);
@@ -394,8 +393,8 @@
       pic: [['cloud', 'Skills'], ['ball', 'Level'], ['disc', 'Words'], ['tower', 'Talking']]
     };
     var open = null, set = null, made = { map: null, pic: null }, at = 0, view = null;
-    if (box.showModal) open = window.howWindow(box, function () { views.forEach(function (v) { if (v.big) v.on = false; }); });
-    foot.appendChild($('.timebar', page).cloneNode(true)); bar($('.timebar', foot));
+    if (box.showModal) open = window.howWindow(box, function () { views.forEach(function (v) { if (v.big) v.on = false; }); if (inSight && week < END && !playing && !calm) run(); });
+    bar($('.timebar', foot));
 
     var put = function (kind) {
       if (made[kind]) return made[kind];
@@ -488,7 +487,8 @@
     });
     all('.pic', page).forEach(function (f) {
       var kind = f.getAttribute('data-pic'), c = $('canvas', f), v = new View(c, kind, { map: lands.de, tap: function () { show('pic', kind); } });
-      v.size(); sight.observe(c); $('button', f).addEventListener('click', function () { show('pic', kind); });
+      v.size(); sight.observe(c);
+      f.addEventListener('click', function (e) { if (e.target !== c) show('pic', kind); }); /* on the picture itself a click may be a turn: the View tells them apart */
     });
     var resize = function () { views.forEach(function (v) { if (v.c.clientWidth) v.size(); }); };
     window.addEventListener('resize', resize);
@@ -500,8 +500,10 @@
     if (!calm) {
       var io = new IntersectionObserver(function (es) {
         var e = es[es.length - 1];
-        if (e.intersectionRatio > 0.3 && !touched) { touched = true; setTimeout(function () { if (!playing && !week) run(); }, 900); }
-        if (!e.isIntersecting && playing && !box.open) stop();
+        inSight = e.isIntersecting;
+        /* The six months go by while the cards are in sight; out of sight they wait */
+        if (e.intersectionRatio > 0.3 && week < END) setTimeout(function () { if (inSight && !playing && !box.open && week < END) run(); }, 900);
+        if (!inSight && playing && !box.open) stop();
       }, { threshold: [0, 0.3] });
       io.observe($('.four__grid', page));
     }

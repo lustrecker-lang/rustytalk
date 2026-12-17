@@ -20,13 +20,39 @@
 
   /* MARK: The marked sentence */
   var marked = $('.marked');
-  if (marked) once(marked, 0.5, function () { marked.classList.add('is-visible'); });
+  if (marked) {
+    once(marked, 0.5, function () { marked.classList.add('is-visible'); });
+    /* Pointing at a word, tapping it or tabbing to it says what Rusty noticed */
+    var said = $('.marked__say', marked), words = marked.querySelectorAll('mark');
+    var tell = function (m) {
+      marked.classList.toggle('is-told', !!m);
+      words.forEach(function (w) { w.classList.toggle('is-on', w === m); });
+      if (m) { said.textContent = m.getAttribute('data-say'); said.className = 'marked__say ' + m.classList[0]; }
+    };
+    words.forEach(function (m) {
+      m.tabIndex = 0; m.setAttribute('role', 'button');
+      m.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tell(m); });
+      m.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') tell(null); });
+      m.addEventListener('click', function () { tell(m); });
+      m.addEventListener('focus', function () { tell(m); });
+      m.addEventListener('blur', function () { tell(null); });
+    });
+  }
+
+  /* MARK: The row of skills: the arrows move it a card at a time */
+  (function () {
+    var row = $('.cans'), arrows = document.querySelectorAll('.hops__nav .arrow');
+    if (!row) return;
+    var put = function () { var end = row.scrollWidth - row.clientWidth - 1; arrows.forEach(function (a) { a.disabled = a.getAttribute('data-dir') === '-1' ? row.scrollLeft <= 0 : row.scrollLeft >= end; }); };
+    arrows.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: Number(a.getAttribute('data-dir')) * (row.children[1].offsetLeft - row.children[0].offsetLeft), behavior: still ? 'auto' : 'smooth' }); }); });
+    row.addEventListener('scroll', put, { passive: true }); window.addEventListener('resize', put); put();
+  })();
 
   /* MARK: A skill comes back, a little later each time. The days are examples. */
   (function () {
     var box = $('.hops__plot');
     if (!box) return;
-    var fig = $('.hops__fig'), word = $('.hops__now strong'), line = $('.hops__now span');
+    var fig = $('.hops__fig'), line = $('.hops__now');
     var svg = el('svg', {}); box.appendChild(svg);
     var LATER = [1, 3, 7, 16, 35, 75], MOST = 9, calls, good, rest, span = 12, want = 12, grow = 1, raf = 0, last = 0, timer = 0;
     var clear = function () { calls = []; good = 0; rest = 0; };
@@ -38,20 +64,12 @@
       return Math.round(days / 30) + ' months';
     };
     var answer = function (how) {
-      var was = good >= 2, text;
-      if (how === 'wrong') {
-        good = was ? 1 : 0; rest = Math.max(0, rest - 1);
-        text = was ? 'A slip happens. It comes back in the next call.' : 'No harm done. It comes back in the next call.';
-      } else if (how === 'help') text = was ? 'Still yours, but Rusty checks again soon.' : 'Nearly. Help doesn’t count yet, so it comes back soon.';
-      else {
-        good += 1; rest = Math.min(LATER.length, rest + 1);
-        text = good === 1 ? 'Right once. One more day to go.' : good === 2 ? 'Right on two different days, without help.' : 'Still there. Rusty waits longer before the next check.';
-      }
+      var was = good >= 2;
+      if (how === 'wrong') { good = was ? 1 : 0; rest = Math.max(0, rest - 1); }
+      else if (how === 'right') { good += 1; rest = Math.min(LATER.length, rest + 1); }
       calls.push({ how: how, days: how === 'right' ? LATER[rest - 1] : 1 });
       if (calls.length > MOST) calls.shift();
-      word.textContent = good >= 2 ? 'It’s yours' : 'Getting there';
-      fig.classList.toggle('is-known', good >= 2);
-      line.textContent = text;
+      line.textContent = 'It comes back: ' + say(calls[calls.length - 1].days) + '.';
       want = Math.max(12, calls.reduce(function (n, c) { return n + c.days; }, 0) * 1.06);
       grow = still ? 1 : 0;
       if (still) { span = want; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
@@ -87,7 +105,6 @@
       svg.replaceChildren(out);
     };
     clear();
-    word.textContent = 'New'; line.textContent = 'It hasn’t come up in a call yet.';
     draw();
     fig.addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]');
@@ -101,23 +118,6 @@
       var play = ['help', 'right', 'right', 'right', 'right'];
       var go = function () { if (timer === -1 || !play.length) return; answer(play.shift()); timer = setTimeout(go, still ? 0 : 1900); };
       timer = setTimeout(go, still ? 0 : 700);
-    });
-  })();
-
-  /* MARK: The stamps */
-  (function () {
-    var all = $('.stamps__all'), one = $('.stamps__one');
-    if (!all) return;
-    all.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      all.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      $('img', one).src = $('img', b).getAttribute('src');
-      var h = $('h3', one), small = document.createElement('small');
-      small.textContent = b.getAttribute('data-code');
-      h.textContent = 'The ' + b.textContent; h.appendChild(small);
-      $('p', one).textContent = b.getAttribute('data-can');
-      if (!still && one.animate) one.firstElementChild.animate([{ transform: 'scale(0.82) rotate(-5deg)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     });
   })();
 
@@ -153,13 +153,30 @@
     document.querySelectorAll('[data-open="stuck"]').forEach(function (b) { b.addEventListener('click', function () { box.scrollTop = 0; open(); }); });
   })();
 
+  /* MARK: The stamps: a click shows what it stands for, another click puts it away */
+  (function () {
+    var all = $('.stamps__all'), box = document.getElementById('stamp');
+    if (!all || !box || !box.showModal) return;
+    var open = window.howWindow(box);
+    all.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      $('img', box).src = $('img', b).getAttribute('src');
+      $('h2', box).textContent = 'The ' + b.textContent.trim();
+      $('small', box).textContent = b.getAttribute('data-code');
+      $('p', box).textContent = b.getAttribute('data-can');
+      open();
+    });
+    $('.wl__in', box).addEventListener('click', function (e) { if (!e.target.closest('.wl__close')) $('.wl__close', box).click(); });
+  })();
+
   /* MARK: A call from start to end: it plays by itself, part by part, until someone takes over */
   (function () {
     var card = $('.ride__card');
     if (!card) return;
     var parts = [].slice.call(card.querySelectorAll('.ride__parts > li')), bar = $('.ride__bar', card), box = $('.ride__steps', bar);
-    var clock = $('.ride__clock', bar), play = $('.ride__play', bar), at = 0, run = 0, on = false, last = 0, raf = 0, seen = false, touched = false;
-    var LONG = 5.6; /* seconds a part stays, long enough to read it */
+    var clock = $('.ride__clock', bar), play = $('.ride__play', bar), label = $('.ride__name', bar), at = 0, run = 0, on = false, last = 0, raf = 0, seen = false, touched = false;
+    var LONG = 4.8; /* seconds a part stays, long enough to read it */
     var time = function (s) { return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); };
     var num = function (i, k) { return Number(parts[i].getAttribute(k)); };
     var steps = parts.map(function (li, i) {
@@ -177,6 +194,7 @@
       at = i; run = r;
       parts.forEach(function (li, k) { li.classList.toggle('is-on', k === i); });
       steps.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      label.textContent = steps[i].textContent;
       paint();
     };
     var tick = function (now) {
@@ -198,109 +216,101 @@
     }, { threshold: [0, 0.45, 0.6] }).observe(card);
   })();
 
-  /* MARK: Between two calls: the switch and the swipe say the same thing */
+  /* MARK: The topics of a life as a network: each with what someone talks about in it, some of it shared by two.
+     The places are worked out once for the size of the screen; after that it only drifts a little. */
   (function () {
-    var track = $('.between__track'), pick = $('.between .pick');
-    if (!track) return;
-    var cards = track.children, inputs = pick.querySelectorAll('input'), busy = 0;
-    var off = function (i) { return cards[i].offsetLeft - cards[0].offsetLeft; };
-    var show = function (i) { track.scrollTo({ left: Math.min(off(i), track.scrollWidth - track.clientWidth), behavior: still ? 'auto' : 'smooth' }); };
-    pick.addEventListener('change', function () { clearTimeout(busy); busy = setTimeout(function () { busy = 0; }, 900); show($('input:checked', pick).value === '1' ? 1 : 0); });
-    track.addEventListener('scroll', function () {
-      if (busy) return;
-      var i = track.scrollLeft > off(1) / 2 ? 1 : 0;
-      if (!inputs[i].checked) { inputs[i].checked = true; pick.style.setProperty('--at', i); }
-    }, { passive: true });
-    /* The card that peeks in can be tapped too */
-    [].forEach.call(cards, function (c, i) { c.addEventListener('click', function () { if (!inputs[i].checked) { inputs[i].checked = true; inputs[i].dispatchEvent(new Event('change', { bubbles: true })); } }); });
-  })();
-
-  /* MARK: The web of a life: twelve topics round the middle, the levels as its rings. Further out is more to say. */
-  (function () {
-    var box = $('.life__web'), list = $('.life__all'), hold = $('.life__card'), pick = $('.life .pick');
-    if (!box) return;
-    var RING = ['A1', 'A2', 'B1', 'B2'], topics = [].map.call(list.children, function (li) {
-      return { name: li.getAttribute('data-topic'), knows: $('p', li).textContent, says: [].map.call(li.querySelectorAll('ol li'), function (x) { return x.textContent; }) };
-    });
-    var n = topics.length, at = 2, level = 1, far = still ? 2 : 0, raf = 0, last = 0, seen = false, turned = false, timer = 0;
-    box.closest('.life__both').classList.add('is-live');
-    var svg = el('svg', { viewBox: '-300 -272 600 544', role: 'group', 'aria-label': 'A web of twelve topics. Pick one.' }); box.appendChild(svg);
-    var R = 216, way = function (i) { var a = i / n * TAU - Math.PI / 2; return [Math.cos(a), Math.sin(a)]; };
-    var rad = function (k) { return k <= 0 ? 0 : R * (0.16 + 0.84 * k / 4); };
-    /* A thread from topic to topic hangs in a little, as in a real web */
-    var ring = function (r) {
-      var d = '';
-      for (var i = 0; i <= n; i++) { var p = way(i % n), m = way(i - 0.5); d += i ? 'Q' + (m[0] * r * 0.88).toFixed(1) + ' ' + (m[1] * r * 0.88).toFixed(1) + ' ' + (p[0] * r).toFixed(1) + ' ' + (p[1] * r).toFixed(1) : 'M' + (p[0] * r).toFixed(1) + ' ' + (p[1] * r).toFixed(1); }
-      return d + 'Z';
-    };
-    var fill = el('path', { 'class': 'fill' }), spokes = [], knots = [], names = [];
-    svg.appendChild(fill);
-    [1, 2, 3, 4].forEach(function (k) { svg.appendChild(el('path', { d: ring(rad(k)), 'class': 'thread' })); });
-    topics.forEach(function (t, i) {
-      var p = way(i), s = el('line', { x1: 0, y1: 0, x2: p[0] * (R + 8), y2: p[1] * (R + 8), 'class': 'spoke' });
-      svg.appendChild(s); spokes.push(s);
-    });
-    var edge = el('path', { 'class': 'edge' }); svg.appendChild(edge);
-    var mine = el('line', { x1: 0, y1: 0, 'class': 'mine' }); svg.appendChild(mine);
-    topics.forEach(function (t, i) {
-      var p = way(i), g = el('g', { 'class': 'topic', tabindex: 0, role: 'button', 'aria-label': t.name }), four = [];
-      var side = Math.abs(p[0]) < 0.1 ? 'middle' : p[0] > 0 ? 'start' : 'end';
-      /* what a finger can hit: the whole slice */
-      var a = way(i - 0.5), b = way(i + 0.5), w = 300;
-      g.appendChild(el('path', { d: 'M0 0L' + a[0] * w + ' ' + a[1] * w + 'L' + b[0] * w + ' ' + b[1] * w + 'Z', 'class': 'hit' }));
-      [1, 2, 3, 4].forEach(function (k) { var c = el('circle', { cx: p[0] * rad(k), cy: p[1] * rad(k), r: 4.5, 'class': 'knot' }); g.appendChild(c); four.push(c); });
-      g.appendChild(el('text', { x: p[0] * (R + 20), y: p[1] * (R + 20) + (Math.abs(p[1]) > 0.9 ? (p[1] > 0 ? 12 : -2) : 6), 'text-anchor': side }, t.name));
-      g.addEventListener('click', function (e) {
-        /* on the web itself, how far out says which level */
-        var b = svg.getBoundingClientRect(), k = 600 / b.width, d = Math.hypot((e.clientX - b.left) * k - 300, (e.clientY - b.top) * k - 272);
-        mine_(i, d > 30 && d < R + 12 ? mid(0, Math.round((d / R - 0.16) / 0.84 * 4) - 1, 3) : level);
+    var box = $('.life__net'), list = $('.life__all');
+    if (!box || !list) return;
+    /* Where each topic starts, on a wide screen and on a phone, from 0 to 1 */
+    var WIDE = { 'Home': [0.1, 0.3], 'Days': [0.3, 0.72], 'Work': [0.51, 0.8], 'Food': [0.44, 0.3], 'Family': [0.66, 0.2], 'Friends': [0.72, 0.64], 'Free time': [0.9, 0.74], 'Travel': [0.9, 0.22] };
+    var TALL = { 'Home': [0.2, 0.12], 'Travel': [0.74, 0.1], 'Food': [0.46, 0.33], 'Free time': [0.84, 0.4], 'Days': [0.16, 0.52], 'Family': [0.56, 0.6], 'Work': [0.24, 0.86], 'Friends': [0.76, 0.84] };
+    var dots = [], links = [], hubs = {};
+    [].forEach.call(list.children, function (li) { var t = $('strong', li).textContent; hubs[t] = dots.length; dots.push({ name: t, hub: true, of: [dots.length] }); });
+    [].forEach.call(list.children, function (li) {
+      var h = hubs[$('strong', li).textContent];
+      li.querySelectorAll('li').forEach(function (p) {
+        var i = dots.length, and = p.getAttribute('data-and'), of = [h]; if (and) of.push(hubs[and]);
+        dots.push({ name: p.textContent, hub: false, of: of });
+        of.forEach(function (k) { links.push([k, i]); });
       });
-      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mine_(i, level); } });
-      svg.appendChild(g); knots.push(four); names.push(g);
     });
-    RING.forEach(function (l, k) { var m = way(0.5), r = rad(k + 1) * 0.94; svg.appendChild(el('text', { x: m[0] * r, y: m[1] * r + 4, 'class': 'lv' }, l)); });
+    var svg = el('svg', { role: 'img', 'aria-label': 'A network of topics: ' + Object.keys(hubs).join(', ') + '. Each is linked to what someone talks about in it.' });
+    var defs = el('defs', {});
+    ['hub', 'bit'].forEach(function (n) { var g = el('radialGradient', { id: 'net-' + n, cx: 0.36, cy: 0.32, r: 0.7, 'class': 'g-' + n }); [0, 0.62, 1].forEach(function (o) { g.appendChild(el('stop', { offset: o })); }); defs.appendChild(g); });
+    svg.appendChild(defs);
+    var lines = links.map(function () { var l = el('line', {}); svg.appendChild(l); return l; });
+    dots.forEach(function (d, i) {
+      d.g = el('g', { 'class': d.hub ? 'hub' : 'bit' }); d.c = el('circle', { fill: 'url(#net-' + (d.hub ? 'hub' : 'bit') + ')' }); d.t = el('text', {}, d.name);
+      d.g.appendChild(d.c); d.g.appendChild(d.t); svg.appendChild(d.g);
+      d.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') light(i); });
+      d.g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') light(-1); });
+      d.g.addEventListener('click', function () { light(lit === i ? -1 : i); });
+    });
+    box.appendChild(svg);
+    /* Pointing at one: what belongs to it stays, the rest steps back */
+    var lit = -1, light = function (i) {
+      lit = i;
+      var mine = function (d, k) { return i < 0 || k === i || (dots[i].hub ? d.of.indexOf(i) >= 0 : dots[i].of.indexOf(k) >= 0); };
+      dots.forEach(function (d, k) { d.g.classList.toggle('is-off', !mine(d, k)); });
+      links.forEach(function (l, k) { lines[k].setAttribute('class', i < 0 ? '' : l.indexOf(i) >= 0 ? 'is-lit' : 'is-off'); });
+    };
 
-    var draw = function () { var d = ring(rad(far)); fill.setAttribute('d', d); edge.setAttribute('d', d); };
+    var W = 0, H = 0, ctx = document.createElement('canvas').getContext('2d'), age = still ? 9 : 0, seen = false, raf = 0, last = 0, t = 0;
+    var lay = function () {
+      W = box.clientWidth; H = box.clientHeight; if (!W) return;
+      var tall = W < 640, at = tall ? TALL : WIDE, font = getComputedStyle(box).fontFamily, size = tall ? 12.5 : 14.5, big = tall ? 17 : 21;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); box.classList.toggle('is-tall', tall);
+      var nth = {};
+      dots.forEach(function (d, i) {
+        d.r = d.hub ? (tall ? 13 : 19) : (tall ? 5.5 : 7.5);
+        ctx.font = '600 ' + (d.hub ? big : size) + 'px ' + font;
+        d.w = Math.max(d.r * 2, ctx.measureText(d.name).width) / 2 + (tall ? 5 : 9); d.up = d.r + 4; d.down = d.r + (d.hub ? big : size) + (tall ? 8 : 12);
+        if (d.hub) { d.home = at[d.name]; d.x = d.home[0] * W; d.y = d.home[1] * H; return; }
+        var a = dots[d.of[0]], b = dots[d.of[1]], k = nth[d.of[0]] = (nth[d.of[0]] || 0) + 1, way = k * 2.4 + d.of[0];
+        d.x = b ? (a.x + b.x) / 2 : a.x + Math.cos(way) * 80; d.y = b ? (a.y + b.y) / 2 + k : a.y + Math.sin(way) * 70;
+      });
+      var LONG = tall ? 52 : 92;
+      for (var n = 0; n < 420; n++) {
+        links.forEach(function (l) {
+          var a = dots[l[0]], b = dots[l[1]], x = b.x - a.x, y = b.y - a.y, f = Math.hypot(x, y) || 1, pull = (f - LONG) / f * (b.of.length > 1 ? 0.02 : 0.07);
+          b.x -= x * pull; b.y -= y * pull; a.x += x * pull * 0.12; a.y += y * pull * 0.12;
+        });
+        dots.forEach(function (d) { if (d.hub) { d.x += (d.home[0] * W - d.x) * 0.06; d.y += (d.home[1] * H - d.y) * 0.06; } });
+        /* No two of them, names included, on top of each other */
+        for (var i = 0; i < dots.length; i++) for (var j = i + 1; j < dots.length; j++) {
+          var p = dots[i], q = dots[j], ox = p.w + q.w - Math.abs(p.x - q.x), top = Math.min(p.y + p.down, q.y + q.down) - Math.max(p.y - p.up, q.y - q.up);
+          if (ox <= 0 || top <= 0) continue;
+          var mp = p.hub ? 0.25 : 1, mq = q.hub ? 0.25 : 1, sum = mp + mq;
+          if (ox < top) { var sx = (p.x < q.x ? -1 : 1) * ox * 0.6 / sum; p.x += sx * mp; q.x -= sx * mq; }
+          else { var sy = (p.y < q.y ? -1 : 1) * top * 0.6 / sum; p.y += sy * mp; q.y -= sy * mq; }
+        }
+        dots.forEach(function (d) { d.x = mid(d.w, d.x, W - d.w); d.y = mid(d.up + 2, d.y, H - d.down); });
+      }
+      dots.forEach(function (d) { d.c.setAttribute('r', d.r); d.t.setAttribute('y', d.r + (d.hub ? big : size) + (tall ? 1 : 3)); d.t.setAttribute('font-size', d.hub ? big : size); });
+      draw();
+    };
+    var ease = function (k) { return 1 - Math.pow(1 - mid(0, k, 1), 3); };
+    var draw = function () {
+      var sway = still ? 0 : 3.2;
+      dots.forEach(function (d, i) {
+        var k = d.hub ? ease((age - i * 0.07) / 0.6) : ease((age - 0.5 - i * 0.025) / 0.7), a = dots[d.of[0]];
+        d.X = d.x + Math.sin(t * 0.5 + i * 1.9) * sway; d.Y = d.y + Math.cos(t * 0.42 + i * 2.7) * sway;
+        if (!d.hub) { d.X = a.X + (d.X - a.X) * k; d.Y = a.Y + (d.Y - a.Y) * k; } /* it comes out of its topic */
+        d.k = k;
+        d.g.setAttribute('transform', 'translate(' + d.X.toFixed(2) + ' ' + d.Y.toFixed(2) + ')'); d.c.setAttribute('transform', 'scale(' + k.toFixed(3) + ')');
+        d.t.setAttribute('opacity', mid(0, k * 2 - 1, 1).toFixed(2));
+      });
+      links.forEach(function (l, i) { var a = dots[l[0]], b = dots[l[1]], n = lines[i]; n.setAttribute('x1', a.X.toFixed(2)); n.setAttribute('y1', a.Y.toFixed(2)); n.setAttribute('x2', b.X.toFixed(2)); n.setAttribute('y2', b.Y.toFixed(2)); n.style.opacity = b.k < 0.02 ? 0 : ''; });
+    };
     var tick = function (now) {
-      var dt = Math.min(0.05, (now - last) / 1000); last = now;
-      far += (level + 1 - far) * (1 - Math.exp(-dt * 5.5)); draw();
-      raf = Math.abs(level + 1 - far) > 0.004 ? requestAnimationFrame(tick) : 0;
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; age += dt; draw();
+      raf = seen && !still ? requestAnimationFrame(tick) : 0;
     };
-    var card = function () {
-      var t = topics[at], d = document.createElement('div'), add = function (tag, text, c) { var e = document.createElement(tag); e.textContent = text; if (c) e.className = c; d.appendChild(e); return e; };
-      add('h4', t.name); add('p', t.knows, 'knows'); add('small', 'At ' + RING[level] + ', you could say:'); add('blockquote', '“' + t.says[level] + '”');
-      return d;
-    };
-    /* The new one pushes the old one out, towards the side it comes from */
-    var push = function (dir) {
-      var old = hold.lastElementChild, now = card(), opt = { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
-      if (still || !now.animate || !old.children.length) { hold.replaceChildren(now); return; }
-      hold.replaceChildren(old, now); old.className = 'is-old';
-      old.animate([{ transform: 'none' }, { transform: 'translateX(' + -104 * dir + '%)' }], opt).onfinish = function () { old.remove(); };
-      now.animate([{ transform: 'translateX(' + 104 * dir + '%)' }, { transform: 'none' }], opt);
-    };
-    var show = function (dir) {
-      var p = way(at), r = rad(level + 1);
-      names.forEach(function (g, i) { g.classList.toggle('is-on', i === at); g.setAttribute('aria-pressed', i === at); });
-      knots.forEach(function (f, i) { f.forEach(function (c, k) { c.setAttribute('class', 'knot' + (k <= level ? ' is-in' : '') + (i === at && k === level ? ' is-here' : '')); c.setAttribute('r', i === at && k === level ? 10 : 4.5); }); });
-      mine.setAttribute('x2', p[0] * r); mine.setAttribute('y2', p[1] * r);
-      pick.querySelectorAll('input')[level].checked = true; pick.style.setProperty('--at', level);
-      if (dir) push(dir); else hold.replaceChildren(card());
-      if (still) { far = level + 1; draw(); } else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); }
-    };
-    var mine_ = function (i, l) {
-      turned = true; clearTimeout(timer);
-      if (i === at && l === level) return;
-      var dir = l !== level && i === at ? (l > level ? 1 : -1) : ((i - at + n) % n <= n / 2 ? 1 : -1);
-      at = i; level = l; show(dir);
-    };
-    pick.addEventListener('change', function () { mine_(at, Number($('input:checked', pick).value)); });
-    show(0); draw();
-    once(box, 0.5, function () {
-      seen = true; last = performance.now(); if (!still) raf = requestAnimationFrame(tick);
-      /* It shows once by itself that the same topic goes further: one level up */
-      timer = setTimeout(function () { if (!turned && !still) { level = 2; show(1); } }, 3400);
-    });
+    box.classList.add('is-live');
+    lay(); window.addEventListener('resize', function () { if (box.clientWidth !== W) lay(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+    if (still) return;
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].intersectionRatio > 0.2; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, { threshold: [0, 0.2] }).observe(box);
   })();
 
   if (!window.fetch) return;
@@ -320,22 +330,23 @@
     });
     var box = $('.find__plot'), cap = $('.find figcaption'), pick = $('.find .pick');
     if (!box) return;
-    var SAYS = ['Before your first call, it could be anything.', 'A few answers in, Rusty has a first idea.',
-      'After the first call: most likely A2.', 'After the second: between A2 and B1. So you start at A2, the easier one.'];
-    var NAMES = ['Zero', 'A1', 'A2', 'B1', 'B2', 'C1'], PLAIN = ['', 'First chats', 'Everyday life', 'Conversations', 'At ease', ''];
+    var SAYS = ['It could be anything.', 'A first idea.', 'Most likely A2.', 'Between A2 and B1, so you start at A2.'];
+    var NAMES = ['A1', 'A2', 'B1', 'B2'];
+    /* The scale runs from below A1 to C1; the picture shows the four in the middle */
+    curve.forEach(function (c) { var n = (c.w.length - 1) / 6; c.w = c.w.slice(Math.round(n), Math.round(n * 5) + 1); });
     var svg = el('svg', {}); box.appendChild(svg);
     var now = curve[0].w.slice(), at = 0, raf = 0, last = 0, top = 30, band = 0, timer = 0, picked = false;
     var peak = function (w) { return Math.max.apply(null, w); };
     top = peak(now) * 1.9;
     var draw = function () {
-      var W = box.clientWidth, H = box.clientHeight, plain = W >= 520, base = H - (plain ? 54 : 34), n = now.length;
+      var W = box.clientWidth, H = box.clientHeight, base = H - 34, n = now.length;
       if (!W) return;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       var X = function (i) { return (i / (n - 1)) * W; }, Y = function (v) { return base - (v / top) * (base - 16); };
-      var out = document.createDocumentFragment(), w = W / 6;
+      var out = document.createDocumentFragment(), w = W / 4;
       if (band > 0.01) {
-        out.appendChild(el('rect', { x: w * 2, y: 4, width: w, height: base - 4, rx: 14, 'class': 'start', opacity: band }));
-        out.appendChild(el('text', { x: w * 2.5, y: 24, 'class': 'here', opacity: band }, W < 520 ? 'Start' : 'You start here'));
+        out.appendChild(el('rect', { x: w, y: 4, width: w, height: base - 4, rx: 14, 'class': 'start', opacity: band }));
+        out.appendChild(el('text', { x: w * 1.5, y: 24, 'class': 'here', opacity: band }, W < 420 ? 'Start' : 'You start here'));
       }
       var d = 'M0 ' + Y(now[0]);
       for (var i = 1; i < n; i++) d += 'L' + X(i).toFixed(1) + ' ' + Y(now[i]).toFixed(1);
@@ -344,8 +355,7 @@
       out.appendChild(el('line', { x1: 0, x2: W, y1: base, y2: base, 'class': 'base' }));
       NAMES.forEach(function (name, i) {
         if (i) out.appendChild(el('line', { x1: w * i, x2: w * i, y1: base - 5, y2: base + 5, 'class': 'base' }));
-        out.appendChild(el('text', { x: w * (i + 0.5), y: base + 25, 'class': 'name' + (i === 2 && band > 0.5 ? ' is-on' : '') }, name));
-        if (plain && PLAIN[i]) out.appendChild(el('text', { x: w * (i + 0.5), y: base + 45, 'class': 'plain' }, PLAIN[i]));
+        out.appendChild(el('text', { x: w * (i + 0.5), y: base + 25, 'class': 'name' + (i === 1 && band > 0.5 ? ' is-on' : '') }, name));
       });
       svg.replaceChildren(out);
     };

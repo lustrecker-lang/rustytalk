@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
   <link rel="stylesheet" href="styles.css?v=20270127">
-  <link rel="stylesheet" href="how.css?v=20270127">
+  <link rel="stylesheet" href="how.css?v=20270128">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -106,77 +106,44 @@
     <section class="phero">
       <div class="phero__media"><img src="photos/voice-closeup-profile-02.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 34%" fetchpriority="high"></div>
       <div class="phero__copy">
-        <h1>How Rusty<br>works.</h1>
-        <p>You talk. Rusty takes care of the rest.</p>
+        <h1>You talk.<br>Rusty takes care of the rest.</h1>
       </div>
     </section>
 
-    <!-- How every section here is written: the heading says what you're looking at, the line under it (.why) why it
-         matters, and the text how it works. Someone who only reads the headings should understand the page. -->
-    <!-- The whole thing at a glance, before any detail: one call leads to the next -->
+    <!-- As little text as possible: a heading that says what you're looking at, and a picture that shows it. -->
+    <!-- The whole thing at a glance: four steps round a ring -->
     <section class="sect round" aria-labelledby="round-title">
       <h2 id="round-title" class="reveal">How Rusty helps you learn</h2>
-      <p class="why reveal" style="--i:1">One call leads to the next.</p>
-      <div class="round__loop reveal" style="--i:1">
+      <div class="loop reveal" style="--i:1">
+        <svg class="loop__ring" viewBox="0 0 320 320" aria-hidden="true"><path class="a-1" d="M108.3 53.9A118 118 0 0 1 208.0 52.2M199.9 42.0L208.0 52.2L195.7 56.5"/><path class="a-2" d="M266.1 108.3A118 118 0 0 1 267.8 208.0M278.0 199.9L267.8 208.0L263.5 195.7"/><path class="a-3" d="M211.7 266.1A118 118 0 0 1 112.0 267.8M120.1 278.0L112.0 267.8L124.3 263.5"/><path class="a-4" d="M53.9 211.7A118 118 0 0 1 52.2 112.0M42.0 120.1L52.2 112.0L56.5 124.3"/><g class="i" transform="translate(53.6 53.6) scale(1.917)"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></g><g class="i" transform="translate(220.4 53.6) scale(1.917)"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></g><g class="i" transform="translate(220.4 220.4) scale(1.917)"><path d="M8 2.5v4M16 2.5v4M3 10h18M9 15.6l2.1 2.1 4-4"/><rect x="3" y="4.5" width="18" height="17" rx="3"/></g><g class="i" transform="translate(53.6 220.4) scale(1.917)"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g></svg>
         <ol>
-          <li><h3>You have a conversation</h3><p>About your day, your work, whatever’s on your mind.</p></li>
-          <li><h3>Rusty listens closely</h3><p>What can you already say? Where do you get stuck?</p></li>
-          <li><h3>Your next call is planned</h3><p>What slipped comes back. Something new comes when you’re ready.</p></li>
-          <li><h3>Speaking gets easier</h3><p>Little by little, you say more and need less help.</p></li>
+          <li><h3>You have a conversation</h3><p>About your day, your work, anything.</p></li>
+          <li><h3>Rusty listens closely</h3><p>What comes easily, and where you get stuck.</p></li>
+          <li><h3>Your next call is planned</h3><p>What slipped comes back.</p></li>
+          <li><h3>Speaking gets easier</h3><p>You say more, with less help.</p></li>
         </ol>
-        <p class="round__again">Then you talk again, and Rusty knows where to start.</p>
       </div>
     </section>
 
-    <!-- A call, to read and to hear. The recording, and when each line starts, are in call.js: it says how to change them. -->
-    <section class="call" id="call" aria-labelledby="call-title">
-      <div class="call__copy">
-        <!-- call.js puts "Listen to" in front where there is something to play -->
-        <h2 id="call-title" class="reveal">A sample conversation</h2>
-        <p class="why reveal" style="--i:1">It’s just a conversation.</p>
-        <p class="reveal" style="--i:1">Stuck on a word? Say it in English, and you get a nudge, not a lecture. Then you carry on.</p>
-        <div class="player reveal" style="--i:2" hidden>
-          <button class="player__btn" type="button" aria-label="Listen to the call">
-            <svg class="player__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>
-            <svg class="player__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
-          </button>
-          <div class="player__body">
-            <span class="player__label">Tap to listen</span>
-            <span class="player__bar" aria-hidden="true"><i></i></span>
-          </div>
-          <span class="player__time" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="call__talk">
-        <ol class="talk" data-stagger>
-          <li class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Und, was hast du am Wochenende gemacht?</p><small>So, what did you do at the weekend?</small></li>
-          <li class="say say--you"><span class="visually-hidden">You: </span><p><span lang="de">Ich habe gekocht. Mit…</span> how do you say ‘mushrooms’?</p></li>
-          <li class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze! Und was hast du mit den Pilzen gekocht?</p><small>Mushrooms! And what did you cook with them?</small></li>
-          <li class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Eine Suppe mit Pilzen!</p><small>A soup with mushrooms!</small></li>
-        </ol>
-        <p class="talk__note">An example call, in German.</p>
-      </div>
-    </section>
-
+    <!-- A call from start to end: how.js plays it, one part after the other, with a line to jump along. data-from and
+         data-to are the clock of an example call of ten minutes. -->
     <section class="ride" id="during" aria-labelledby="shape-title">
       <div class="sect ride__head">
         <h2 id="shape-title" class="reveal">What happens during a call</h2>
-        <p class="why reveal" style="--i:1">Ten minutes, from hello to see you tomorrow.</p>
       </div>
       <div class="ride__card">
         <div class="ride__media"><img src="photos/table-voice-home.jpg" alt="A woman at a table at home, talking into her phone." loading="lazy"></div>
+        <button class="ride__stuck" type="button" data-open="stuck">What if I get stuck?</button>
         <ol class="ride__parts">
           <li data-from="0" data-to="120">
-            <h3>A personal catch-up</h3>
-            <p>The first question is about you, and it’s always an easy one.</p>
+            <h3>Catch-up</h3>
             <div class="talk">
               <div class="say"><span class="visually-hidden">Rusty: </span><p>You moved last week! How’s the new place?</p></div>
               <div class="say say--you"><span class="visually-hidden">You: </span><p>Good! But there are boxes everywhere.</p></div>
             </div>
           </li>
           <li data-from="120" data-to="180">
-            <h3>A short warm-up</h3>
-            <p>A minute on things you can already say, so you’re talking before you have time to freeze.</p>
+            <h3>Warm-up</h3>
             <div class="talk">
               <div class="say"><span class="visually-hidden">Rusty: </span><p>What can you see from your window?</p></div>
               <div class="say say--you"><span class="visually-hidden">You: </span><p>A park. And my neighbour’s cat.</p></div>
@@ -184,23 +151,20 @@
           </li>
           <li data-from="180" data-to="480">
             <h3>Today’s activity</h3>
-            <p>A scene to act out, a story to tell back, new words, some practice, or just catching up. It changes from call to call.</p>
             <div class="talk">
               <div class="say"><span class="visually-hidden">Rusty: </span><p>Let’s act it out. I’m the neighbour, at your door. Hello?</p></div>
               <div class="say say--you"><span class="visually-hidden">You: </span><p>Hi! I’m new here. Is that your cat?</p></div>
             </div>
           </li>
           <li data-from="480" data-to="540">
-            <h3>A second try at a mistake</h3>
-            <p>Near the end, one thing that went wrong comes back, and this time you get to say it right.</p>
+            <h3>Second try</h3>
             <div class="talk">
               <div class="say"><span class="visually-hidden">Rusty: </span><p>One more time: when did you move?</p></div>
               <div class="say say--you"><span class="visually-hidden">You: </span><p>I moved last week. Not ‘I have moved’!</p></div>
             </div>
           </li>
           <li data-from="540" data-to="600">
-            <h3>A follow-up for next time</h3>
-            <p>You leave with a question. And in your next call, Rusty asks.</p>
+            <h3>Next time</h3>
             <div class="talk">
               <div class="say"><span class="visually-hidden">Rusty: </span><p>Tell me tomorrow if you’ve met the neighbour!</p></div>
               <div class="say say--you"><span class="visually-hidden">You: </span><p>I will. See you tomorrow!</p></div>
@@ -210,56 +174,35 @@
         <div class="ride__bar" hidden>
           <button class="ride__play" type="button" aria-label="Play the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
           <span class="ride__clock" aria-hidden="true">0:00</span>
+          <strong class="ride__name" aria-hidden="true"></strong>
           <div class="ride__steps"></div>
         </div>
       </div>
-      <div class="ride__foot">
-        <p>It’s in English here so you can follow. Your own call is in the language you’re learning. Not in the mood for today’s activity? Say so, and you’ll do something else.</p>
-        <button class="btn" type="button" data-open="stuck">What if I get stuck?</button>
-      </div>
     </section>
 
-    <section class="between" id="after" aria-labelledby="between-title">
-      <div class="sect between__head">
-        <div>
-          <h2 id="between-title" class="reveal">What happens between calls</h2>
-          <p class="why reveal" style="--i:1">The homework is Rusty’s, not yours.</p>
-        </div>
-        <fieldset class="pick pick--two reveal" style="--i:1">
-          <legend class="visually-hidden">Which part</legend>
-          <label><input type="radio" name="between" value="0" checked><span>After a call</span></label>
-          <label><input type="radio" name="between" value="1"><span>Before the next</span></label>
-        </fieldset>
-      </div>
-      <div class="between__track" tabindex="0" role="group" aria-label="After a call, and before the next">
+    <section class="sect between" id="after" aria-labelledby="between-title">
+      <h2 id="between-title" class="reveal">What happens between calls</h2>
+      <div class="between__two" data-stagger>
         <article class="between__card">
           <div>
-            <h3>What Rusty does after each call</h3>
-            <p class="why">What counts is what you say. No quizzes.</p>
-            <p>Rusty goes through the whole conversation: what came out right, where you needed help, and which words were new.</p>
-            <figure class="marked" data-reveal>
-              <blockquote>“Yesterday I <mark class="m-1">went</mark> to the <mark class="m-3">cinema</mark>, <mark class="m-2">because</mark> I was tired.”</blockquote>
-              <figcaption>
-                <p class="m-1"><strong>Talking about the past</strong> Right, without help.</p>
-                <p class="m-2"><strong>Saying why</strong> Right, with a little help.</p>
-                <p class="m-3"><strong>A new word</strong> You said it for the first time.</p>
-              </figcaption>
-            </figure>
+            <h3>After a call</h3>
+            <!-- Pointing at a word (or tapping it) says what Rusty noticed: how.js -->
+            <div class="marked" data-reveal>
+              <blockquote>“Yesterday I <mark class="m-1" data-say="Right, without help">went</mark> to the <mark class="m-3" data-say="A new word">cinema</mark>, <mark class="m-2" data-say="Right, with a little help">because</mark> I was tired.”</blockquote>
+              <p class="marked__say" aria-live="polite"></p>
+            </div>
           </div>
           <div class="shot"><div class="shot__screen"><img class="is-on" src="screens/level.jpg?v=3" alt="Rusty’s Activity screen: level A2, 30 skills, the words you know, and the stamps so far, from Stranger to Explorer." width="644" height="1400" loading="lazy"></div></div>
         </article>
         <article class="between__card" id="next">
           <div>
-            <h3>How Rusty plans your next call</h3>
-            <p class="why">You don’t have to plan a thing.</p>
-            <p>Every call builds on the last, with a few things at a time. Your Thursday call might have:</p>
+            <h3>Before the next</h3>
             <ul class="between__list">
-              <li><h4>A topic from your life</h4><p>Your sister’s wedding is on Saturday. That’s where the call starts.</p></li>
-              <li><h4>A mistake to practise again</h4><p>The past tense slipped on Tuesday, so it comes back first.</p></li>
-              <li><h4>A skill to check again</h4><p>You compared two things just right a few days ago. Is it still there?</p></li>
-              <li><h4>A new skill</h4><p>Making plans, because you’re ready for it.</p></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>Your life</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8M3 3v5h5"/></svg>A second try</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.4l2.7 2.7L16 9.6"/></svg>A skill check</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg>Something new</li>
             </ul>
-            <p class="between__note">Was the last call too hard? Then this one is a step easier.</p>
           </div>
           <div class="shot"><div class="shot__screen"><img class="is-on" src="screens/ringing.jpg" alt="A phone ringing: Rusty is calling." width="644" height="1400" loading="lazy"></div></div>
         </article>
@@ -267,41 +210,44 @@
     </section>
 
     <section class="sect hops" id="skills" aria-labelledby="hops-title">
-      <div class="hops__head">
-        <h2 id="hops-title" class="reveal">Rusty works with skills</h2>
-        <div class="reveal" style="--i:1"><p class="why">A skill is one thing you can do when you speak.</p><p>Talking about yesterday is one. Saying why is another. Rusty doesn’t go by chapters or lessons. It listens for skills like these:</p></div>
+      <div class="hops__top">
+        <div>
+          <h2 id="hops-title" class="reveal">Rusty works with skills</h2>
+          <p class="why reveal" style="--i:1">A skill is one thing you can do when you speak.</p>
+          <p class="reveal" style="--i:1">Rusty doesn’t go by chapters or lessons. It listens for skills like these.</p>
+        </div>
+        <div class="hops__nav">
+          <button class="arrow" type="button" data-dir="-1" aria-label="Back" aria-controls="can-track"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="arrow" type="button" data-dir="1" aria-label="More skills" aria-controls="can-track"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
       <!-- Six of the skills, as something you'd say; the underlined part is where the skill shows -->
-      <ul class="hops__can" data-stagger>
+      <ul class="track cans" id="can-track" tabindex="0" aria-label="Examples of skills, scroll sideways for more" data-stagger>
         <li><p>“Yesterday I <span class="fix">cooked</span> for friends.”</p><small>Talking about the past</small></li>
         <li><p>“I like it <span class="fix">because</span> it’s quiet.”</p><small>Saying why</small></li>
         <li><p>“This one is <span class="fix">better than</span> that one.”</p><small>Comparing</small></li>
         <li><p>“I’m going <span class="fix">to the station</span>.”</p><small>Saying where you’re going</small></li>
         <li><p>“On Saturday I<span class="fix">’ll visit</span> my sister.”</p><small>Making plans</small></li>
         <li><p>“<span class="fix">If I had</span> time, <span class="fix">I’d learn</span> to sail.”</p><small>Imagining</small></li>
+        <li class="cans__more"><p>And many more</p></li>
       </ul>
+      <!-- Every skill of each language, as a map to open (how-charts.js) -->
       <div class="maps">
-        <div class="hops__head">
-          <h3 class="reveal">Every skill in each language</h3>
-          <div class="reveal" style="--i:1"><p>Each dot is a skill, and a line means one builds on the other. No two languages look the same.</p></div>
-        </div>
         <ul class="maps__list" data-stagger>
           <li><button type="button" data-map="de"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-german.svg" alt="" width="22" height="22">German</span><span class="maps__n"><strong>78</strong> skills</span></button></li>
           <li><button type="button" data-map="ru"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-russian.svg" alt="" width="22" height="22">Russian</span><span class="maps__n"><strong>79</strong> skills</span></button></li>
           <li><button type="button" data-map="zh"><canvas aria-hidden="true"></canvas><span class="maps__name"><img src="art/flag-mandarin.svg" alt="" width="22" height="22">Mandarin</span><span class="maps__n"><strong>82</strong> skills</span></button></li>
         </ul>
-        <ul class="key"><li style="--k: var(--lv-1)">A1, first chats</li><li style="--k: var(--lv-2)">A2, everyday life</li><li style="--k: var(--lv-3)">B1, real conversations</li><li style="--k: var(--lv-4)">B2, at ease</li></ul>
-        <p class="maps__more"><button class="btn btn--quiet" type="button" data-map="de">Look closer</button></p>
       </div>
-      <div class="hops__head hops__head--two">
-        <h2 class="reveal">How Rusty helps you remember what you’ve learnt</h2>
-        <div class="reveal" style="--i:1"><p class="why">You practise it until it sticks.</p><p>Get a skill right on two different days, without help, and it counts as yours. Rusty still brings it back now and then, so you don’t lose it.</p></div>
+      <div class="hops__two">
+        <h2 class="reveal">How Rusty helps you remember</h2>
+        <p class="lede reveal" style="--i:1">Get a skill right on two different days, without help, and it’s yours. Rusty still brings it back now and then.</p>
       </div>
       <figure class="hops__fig reveal">
-        <div class="hops__now" aria-live="polite"><strong></strong><span></span></div>
+        <p class="hops__now visually-hidden" aria-live="polite"></p>
         <div class="hops__plot" aria-hidden="true"></div>
         <div class="hops__ask">
-          <p>You talk about yesterday in your next call. How does it go?</p>
+          <p>How does your next call go?</p>
           <div><button type="button" data-go="right">Right</button><button type="button" data-go="help">With help</button><button type="button" data-go="wrong">Wrong</button></div>
         </div>
       </figure>
@@ -309,27 +255,28 @@
 
     <section class="sect word" id="words" aria-labelledby="word-title">
       <h2 id="word-title" class="reveal">How Rusty tracks your vocabulary</h2>
-      <p class="why reveal" style="--i:1">Knowing a word isn’t the same as using it.</p>
-      <p class="word__lede reveal" style="--i:1">So Rusty keeps track of the words you’ve heard, understood and used. Take the mushrooms from the sample conversation:</p>
+      <!-- One word, three times: heard, understood, used. The picture (art/mushroom.svg) gets its colour as it goes. -->
       <ol class="word__steps" data-stagger>
-        <li class="is-heard"><h3>You hear the word</h3><blockquote><p lang="de">Pilze!</p><small>Mushrooms!</small></blockquote><p>Rusty says it in a conversation.</p></li>
-        <li class="is-followed"><h3>You understand it</h3><blockquote><p lang="de">Magst du Pilze?</p><small>Do you like mushrooms?</small></blockquote><p>It comes up again, and you can answer.</p></li>
-        <li class="is-said"><h3>You use it yourself</h3><blockquote><p lang="de">Ich habe heute Pilze gekauft.</p><small>I bought mushrooms today.</small></blockquote><p>Now it’s yours. Repeating it right after Rusty doesn’t count.</p></li>
+        <li><img src="art/mushroom.svg" alt="Heard." width="200" height="200" loading="lazy"><div class="talk">
+          <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Pilze!</p><small>Mushrooms!</small></div>
+        </div></li>
+        <li><img src="art/mushroom.svg" alt="Understood." width="200" height="200" loading="lazy"><div class="talk">
+          <div class="say"><span class="visually-hidden">Rusty: </span><p lang="de">Magst du Pilze?</p><small>Do you like mushrooms?</small></div>
+          <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ja, sehr!</p><small>Yes, a lot!</small></div>
+        </div></li>
+        <li><img src="art/mushroom.svg" alt="Used." width="200" height="200" loading="lazy"><div class="talk">
+          <div class="say say--you"><span class="visually-hidden">You: </span><p lang="de">Ich habe heute Pilze gekauft.</p><small>I bought mushrooms today.</small></div>
+        </div></li>
       </ol>
-      <div class="word__back reveal">
-        <p>You had to ask for this one, so it comes back until it stays.</p>
-        <ol><li>Next day</li><li>3 days</li><li>1 week</li><li>3 weeks</li><li>2 months</li></ol>
-      </div>
     </section>
 
     <section class="sect find" id="level" aria-labelledby="find-title">
       <div>
         <h2 id="find-title" class="reveal">How Rusty finds your level</h2>
-        <p class="why reveal" style="--i:1">Not sure of it yourself? That’s fine.</p>
-        <p class="find__lede reveal" style="--i:1">It takes your first two calls. You talk, listen to a few short bits, and say the words you know. “I don’t know” is a good answer too. You start where it feels comfortable, and Rusty keeps adjusting as you go.</p>
+        <p class="lede reveal" style="--i:1">Your first two calls show where to start. After that, Rusty keeps adjusting.</p>
       </div>
       <figure class="find__chart reveal" style="--i:1">
-        <div class="find__plot" role="img" aria-label="A curve over the levels from zero to C1. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
+        <div class="find__plot" role="img" aria-label="A curve over the levels from A1 to B2. It starts wide and flat. After two calls it is narrow and stands between A2 and B1."></div>
         <figcaption aria-live="polite"></figcaption>
         <fieldset class="pick pick--four">
           <legend class="visually-hidden">How much Rusty has heard</legend>
@@ -342,136 +289,92 @@
     </section>
 
     <section class="four" id="months" aria-labelledby="months-title">
-      <div class="sect four__head">
+      <div class="sect">
         <h2 id="months-title" class="reveal">How Rusty sees your progress</h2>
-        <div class="reveal" style="--i:1"><p class="why">Four things, because one number can’t say it all.</p><p>Your skills, your level, your words and your conversations. Together they show how well you really speak. Here’s what that could look like for someone who already speaks some German and has a call every weekday for six months. It starts empty, because only what you’ve shown counts.</p></div>
+        <p class="lede reveal" style="--i:1">Your skills, your level, your words and your conversations. This is an example: six months, with a call every weekday.</p>
       </div>
-      <!-- The slider stays in sight only while the cards are -->
-      <div class="four__play">
       <div class="four__grid">
         <figure class="pic" data-pic="cloud">
-          <figcaption><h3>Your skills</h3><p><strong data-n="known">0</strong><span>of 78 shown in a call</span></p></figcaption>
+          <figcaption><h3><button type="button">Your skills</button></h3><p><strong data-n="known">0</strong><span>of 78 shown in a call</span></p></figcaption>
           <canvas role="img" aria-label="A cloud of 78 connected dots, one for each skill in German. More of them turn green as the weeks go by."></canvas>
-          <button type="button">Look closer</button>
         </figure>
         <figure class="pic" data-pic="ball">
-          <figcaption><h3>Your level</h3><p><strong data-n="share">0%</strong><span>of the way from A1 to B2</span></p></figcaption>
+          <figcaption><h3><button type="button">Your level</button></h3><p><strong data-n="share">0%</strong><span>of the way from A1 to B2</span></p></figcaption>
           <canvas role="img" aria-label="A glass ball that fills with green, with a line where each level ends."></canvas>
-          <button type="button">Look closer</button>
         </figure>
         <figure class="pic" data-pic="disc">
-          <figcaption><h3>Your words</h3><p><strong data-n="said">0</strong><span>you’ve used yourself</span></p></figcaption>
+          <figcaption><h3><button type="button">Your words</button></h3><p><strong data-n="said">0</strong><span>you’ve used yourself</span></p></figcaption>
           <canvas role="img" aria-label="A disc of the 2,000 most common words, the most common in the middle. Words light up as they are understood and said."></canvas>
-          <button type="button">Look closer</button>
         </figure>
         <figure class="pic" data-pic="tower">
-          <figcaption><h3>Your conversations</h3><p><strong data-n="talk">0</strong><span>words in a typical answer</span></p></figcaption>
+          <figcaption><h3><button type="button">Your conversations</button></h3><p><strong data-n="talk">0</strong><span>words in a typical answer</span></p></figcaption>
           <canvas role="img" aria-label="A tower with a disc for every few calls. The discs get wider as the answers get longer."></canvas>
-          <button type="button">Look closer</button>
         </figure>
       </div>
-      <div class="timebar">
-        <button class="timebar__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-        <input type="range" min="0" max="26" step="1" value="0" aria-label="Week">
-        <output>Day 1</output>
-      </div>
-      </div>
-      <ul class="key"><li style="--k: var(--dot-2)">You can use it</li><li style="--k: var(--dot-1)">You’re getting there</li><li style="--k: var(--dot-0)">Hasn’t come up yet</li></ul>
-      <p class="four__note">An example, not a promise.</p>
     </section>
 
     <section class="stamps" id="stamps" aria-labelledby="stamps-title">
       <div class="stamps__media"><img src="photos/waterfront-friends-walking.jpg" alt="" loading="lazy"></div>
       <div class="stamps__copy">
         <h2 id="stamps-title" class="reveal">Language levels and milestones</h2>
-        <p class="why reveal" style="--i:1">Sixteen stamps on the way.</p>
-        <p class="reveal" style="--i:1">A level says how far you’ve come: from your first words (A1) to feeling at ease with anyone (B2). Those are four big steps, so Rusty cuts them into sixteen small ones, each with a stamp.</p>
-        <p class="reveal" style="--i:1">Your first two calls show where you begin. After that, you get a stamp when its skills are yours and a call goes well. It’s never taken back.</p>
+        <p class="reveal" style="--i:1">Four big steps, cut into sixteen small ones. Each one earns you a stamp, and it’s never taken back.</p>
       </div>
-      <div class="stamps__pick">
       <div class="stamps__all">
         <div>
           <h3>First chats<small>A1</small></h3>
           <ul>
-            <li><button type="button" data-code="Day one" data-can="You’re at the very start: a few words, maybe a greeting. Everything from here is new ground." aria-pressed="false"><img src="stamps/stranger.svg" alt="" width="512" height="512" loading="lazy"><span>Stranger</span></button></li>
-            <li><button type="button" data-code="A1.1" data-can="You can greet people, say who you are and where you’re from, and answer simple questions about yourself. You understand short, slow questions, especially when they’re repeated." aria-pressed="false"><img src="stamps/tourist.svg" alt="" width="512" height="512" loading="lazy"><span>Tourist</span></button></li>
-            <li><button type="button" data-code="A1.2" data-can="You can have a short, simple chat about yourself: your family, your things, what you like and don’t like. You answer in short sentences and ask a few questions back. People need to speak slowly and clearly." aria-pressed="false"><img src="stamps/guest.svg" alt="" width="512" height="512" loading="lazy"><span>Guest</span></button></li>
-            <li><button type="button" data-code="A1.3" data-can="You can talk about everyday life: what you do, eat, read and watch, at home and at work. You put simple sentences together on your own, and you follow slow, clear speech." aria-pressed="false"><img src="stamps/newcomer.svg" alt="" width="512" height="512" loading="lazy"><span>Newcomer</span></button></li>
-            <li><button type="button" data-code="A1.4" data-can="You can talk about your life now and what already happened: your routine, your home, your weekend, where things are. You link a few sentences together, and you get by in simple moments with patient people." aria-pressed="false"><img src="stamps/neighbour.svg" alt="" width="512" height="512" loading="lazy"><span>Neighbour</span></button></li>
+            <li><button type="button" data-code="Day one" data-can="You’re at the very start: a few words, maybe a greeting. Everything from here is new ground." aria-haspopup="dialog"><img src="stamps/stranger.svg" alt="" width="512" height="512" loading="lazy"><span>Stranger</span></button></li>
+            <li><button type="button" data-code="A1.1" data-can="You can greet people, say who you are and where you’re from, and answer simple questions about yourself. You understand short, slow questions, especially when they’re repeated." aria-haspopup="dialog"><img src="stamps/tourist.svg" alt="" width="512" height="512" loading="lazy"><span>Tourist</span></button></li>
+            <li><button type="button" data-code="A1.2" data-can="You can have a short, simple chat about yourself: your family, your things, what you like and don’t like. You answer in short sentences and ask a few questions back. People need to speak slowly and clearly." aria-haspopup="dialog"><img src="stamps/guest.svg" alt="" width="512" height="512" loading="lazy"><span>Guest</span></button></li>
+            <li><button type="button" data-code="A1.3" data-can="You can talk about everyday life: what you do, eat, read and watch, at home and at work. You put simple sentences together on your own, and you follow slow, clear speech." aria-haspopup="dialog"><img src="stamps/newcomer.svg" alt="" width="512" height="512" loading="lazy"><span>Newcomer</span></button></li>
+            <li><button type="button" data-code="A1.4" data-can="You can talk about your life now and what already happened: your routine, your home, your weekend, where things are. You link a few sentences together, and you get by in simple moments with patient people." aria-haspopup="dialog"><img src="stamps/neighbour.svg" alt="" width="512" height="512" loading="lazy"><span>Neighbour</span></button></li>
           </ul>
         </div>
         <div>
           <h3>Everyday life<small>A2</small></h3>
           <ul>
-            <li><button type="button" data-code="A2.1" data-can="You can talk about the people in your life: family, friends, colleagues, what they do. You say who you did things with and for. Short chats with people you know feel comfortable." aria-pressed="false"><img src="stamps/friend.svg" alt="" width="512" height="512" loading="lazy"><span>Friend</span></button></li>
-            <li><button type="button" data-code="A2.2" data-can="You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things." aria-pressed="true"><img src="stamps/explorer.svg" alt="" width="512" height="512" loading="lazy"><span>Explorer</span></button></li>
-            <li><button type="button" data-code="A2.3" data-can="You handle most everyday situations: shops, cafés, prices, amounts, ages, years. You compare things and say what’s missing. When you don’t know a word, you find another way and keep going." aria-pressed="false"><img src="stamps/regular.svg" alt="" width="512" height="512" loading="lazy"><span>Regular</span></button></li>
-            <li><button type="button" data-code="A2.4" data-can="You can make plans and tell a short story: what happened, what you were doing, what you’ll do next. You answer in full sentences, and everyday conversations rarely lose you." aria-pressed="false"><img src="stamps/resident.svg" alt="" width="512" height="512" loading="lazy"><span>Resident</span></button></li>
+            <li><button type="button" data-code="A2.1" data-can="You can talk about the people in your life: family, friends, colleagues, what they do. You say who you did things with and for. Short chats with people you know feel comfortable." aria-haspopup="dialog"><img src="stamps/friend.svg" alt="" width="512" height="512" loading="lazy"><span>Friend</span></button></li>
+            <li><button type="button" data-code="A2.2" data-can="You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things." aria-haspopup="dialog"><img src="stamps/explorer.svg" alt="" width="512" height="512" loading="lazy"><span>Explorer</span></button></li>
+            <li><button type="button" data-code="A2.3" data-can="You handle most everyday situations: shops, cafés, prices, amounts, ages, years. You compare things and say what’s missing. When you don’t know a word, you find another way and keep going." aria-haspopup="dialog"><img src="stamps/regular.svg" alt="" width="512" height="512" loading="lazy"><span>Regular</span></button></li>
+            <li><button type="button" data-code="A2.4" data-can="You can make plans and tell a short story: what happened, what you were doing, what you’ll do next. You answer in full sentences, and everyday conversations rarely lose you." aria-haspopup="dialog"><img src="stamps/resident.svg" alt="" width="512" height="512" loading="lazy"><span>Resident</span></button></li>
           </ul>
         </div>
         <div>
           <h3>Real conversations<small>B1</small></h3>
           <ul>
-            <li><button type="button" data-code="B1.1" data-can="You can describe people, places and things in detail, and explain exactly which one you mean. Your sentences are longer and hold together, on most topics you know." aria-pressed="false"><img src="stamps/observer.svg" alt="" width="512" height="512" loading="lazy"><span>Observer</span></button></li>
-            <li><button type="button" data-code="B1.2" data-can="You can hold a real conversation on topics you care about. You say what you think and why, agree and disagree, and follow when people talk naturally. Mistakes rarely stop the conversation." aria-pressed="false"><img src="stamps/debater.svg" alt="" width="512" height="512" loading="lazy"><span>Debater</span></button></li>
-            <li><button type="button" data-code="B1.3" data-can="You can talk about what isn’t real yet: wishes, plans that depend on something, what you’d do if. You give advice and react to other people’s ideas." aria-pressed="false"><img src="stamps/dreamer.svg" alt="" width="512" height="512" loading="lazy"><span>Dreamer</span></button></li>
-            <li><button type="button" data-code="B1.4" data-can="You can tell a full story and pass on what other people said. You handle dates, journeys and how things were done, and you keep up with natural, fast speech." aria-pressed="false"><img src="stamps/storyteller.svg" alt="" width="512" height="512" loading="lazy"><span>Storyteller</span></button></li>
+            <li><button type="button" data-code="B1.1" data-can="You can describe people, places and things in detail, and explain exactly which one you mean. Your sentences are longer and hold together, on most topics you know." aria-haspopup="dialog"><img src="stamps/observer.svg" alt="" width="512" height="512" loading="lazy"><span>Observer</span></button></li>
+            <li><button type="button" data-code="B1.2" data-can="You can hold a real conversation on topics you care about. You say what you think and why, agree and disagree, and follow when people talk naturally. Mistakes rarely stop the conversation." aria-haspopup="dialog"><img src="stamps/debater.svg" alt="" width="512" height="512" loading="lazy"><span>Debater</span></button></li>
+            <li><button type="button" data-code="B1.3" data-can="You can talk about what isn’t real yet: wishes, plans that depend on something, what you’d do if. You give advice and react to other people’s ideas." aria-haspopup="dialog"><img src="stamps/dreamer.svg" alt="" width="512" height="512" loading="lazy"><span>Dreamer</span></button></li>
+            <li><button type="button" data-code="B1.4" data-can="You can tell a full story and pass on what other people said. You handle dates, journeys and how things were done, and you keep up with natural, fast speech." aria-haspopup="dialog"><img src="stamps/storyteller.svg" alt="" width="512" height="512" loading="lazy"><span>Storyteller</span></button></li>
           </ul>
         </div>
         <div>
           <h3>At ease<small>B2</small></h3>
           <ul>
-            <li><button type="button" data-code="B2.1" data-can="You talk easily and naturally, even with people you’ve just met. You use the small words that make speech sound real, and you move between casual and formal without thinking." aria-pressed="false"><img src="stamps/local.svg" alt="" width="512" height="512" loading="lazy"><span>Local</span></button></li>
-            <li><button type="button" data-code="B2.2" data-can="You follow films, news and fast talk between native speakers. Long, dense sentences don’t lose you, and you can build them yourself when you want to." aria-pressed="false"><img src="stamps/insider.svg" alt="" width="512" height="512" loading="lazy"><span>Insider</span></button></li>
-            <li><button type="button" data-code="B2.3" data-can="You say exactly what you mean. You pick between two ways of saying something for the shade of meaning, play with word order for emphasis, and it sounds right." aria-pressed="false"><img src="stamps/wordsmith.svg" alt="" width="512" height="512" loading="lazy"><span>Wordsmith</span></button></li>
+            <li><button type="button" data-code="B2.1" data-can="You talk easily and naturally, even with people you’ve just met. You use the small words that make speech sound real, and you move between casual and formal without thinking." aria-haspopup="dialog"><img src="stamps/local.svg" alt="" width="512" height="512" loading="lazy"><span>Local</span></button></li>
+            <li><button type="button" data-code="B2.2" data-can="You follow films, news and fast talk between native speakers. Long, dense sentences don’t lose you, and you can build them yourself when you want to." aria-haspopup="dialog"><img src="stamps/insider.svg" alt="" width="512" height="512" loading="lazy"><span>Insider</span></button></li>
+            <li><button type="button" data-code="B2.3" data-can="You say exactly what you mean. You pick between two ways of saying something for the shade of meaning, play with word order for emphasis, and it sounds right." aria-haspopup="dialog"><img src="stamps/wordsmith.svg" alt="" width="512" height="512" loading="lazy"><span>Wordsmith</span></button></li>
           </ul>
         </div>
-      </div>
-      <div class="stamps__one" aria-live="polite"><img src="stamps/explorer.svg" alt="" width="512" height="512"><div><h3>The Explorer<small>A2.2</small></h3><p>You can get around: say where you’re going and how, ask the way, ask for what you need and say what you have to do. You follow people speaking at a normal pace about familiar things.</p></div></div>
       </div>
     </section>
 
     <section class="sect life" id="life" aria-labelledby="keeps-title">
-      <div class="life__head">
-        <h2 id="keeps-title" class="reveal">What Rusty knows about you</h2>
-        <div class="reveal" style="--i:1"><p class="why">The topics are yours. Your level sets how far you get with them.</p><p>Rusty keeps what you tell it in twelve parts of your life, and that’s what your calls are about. You could talk about your family in your first week and still be talking about it two years later, only with much more to say.</p></div>
-      </div>
-      <div class="life__both">
-        <div class="life__web"></div>
-        <div class="life__side">
-          <div class="life__card" aria-live="polite"><div></div></div>
-          <p class="life__ask" id="life-ask">Talk about it at your level</p>
-          <fieldset class="pick pick--four" aria-labelledby="life-ask">
-            <label><input type="radio" name="life" value="0"><span>A1</span></label>
-            <label><input type="radio" name="life" value="1" checked><span>A2</span></label>
-            <label><input type="radio" name="life" value="2"><span>B1</span></label>
-            <label><input type="radio" name="life" value="3"><span>B2</span></label>
-          </fieldset>
-        </div>
-        <ul class="life__all">
-          <li data-topic="Home"><h3>Home</h3><p>You’re moving to Lisbon in March.</p><ol><li>My flat is small, but I like it.</li><li>We’re moving to Lisbon in March.</li><li>I’ve found a flat that has a little balcony.</li><li>It’s not that I’m unhappy here. I just need a change.</li></ol></li>
-          <li data-topic="Your days"><h3>Your days</h3><p>You’re up at six and walk the dog first.</p><ol><li>I get up at six.</li><li>First I walk the dog, then I have breakfast.</li><li>If I don’t get up early, my whole day goes wrong.</li><li>I never thought I’d say this, but I’d miss my mornings.</li></ol></li>
-          <li data-topic="Family"><h3>Family</h3><p>Your sister Anna is getting married.</p><ol><li>My sister’s name is Anna.</li><li>My sister is getting married in June.</li><li>I have to give a speech, which makes me nervous.</li><li>Had I known about the speech, I’d have thought twice.</li></ol></li>
-          <li data-topic="Friends"><h3>Friends</h3><p>You’ve known Maria since school.</p><ol><li>Maria is my best friend.</li><li>I met Maria at school.</li><li>She’s the one I call when something goes wrong.</li><li>We can go months without talking and pick up where we left off.</li></ol></li>
-          <li data-topic="Work"><h3>Work</h3><p>You work in finance. Jonas is your colleague.</p><ol><li>I work in a bank.</li><li>Yesterday I had three meetings.</li><li>My boss asked me if I could take on more.</li><li>It was meant to be a quick call, and it took all morning.</li></ol></li>
-          <li data-topic="Free time"><h3>Free time</h3><p>You play padel on Sundays.</p><ol><li>I play padel on Sundays.</li><li>I play better than last year.</li><li>If it rained on Sunday, we’d play inside.</li><li>I’d rather lose a good game than win a dull one.</li></ol></li>
-          <li data-topic="Food"><h3>Food</h3><p>You cook when you need to switch off.</p><ol><li>I like soup.</li><li>I cooked for friends at the weekend.</li><li>It’s a dish that my grandmother used to make.</li><li>The trick is to leave it alone, however good it smells.</li></ol></li>
-          <li data-topic="Travel"><h3>Travel</h3><p>Japan is next on your list.</p><ol><li>I want to go to Japan.</li><li>Last summer we went to Italy.</li><li>I’ve heard that Japan is beautiful in spring.</li><li>What struck me most was how quiet the trains were.</li></ol></li>
-          <li data-topic="Your past"><h3>Your past</h3><p>You grew up by the sea.</p><ol><li>I’m from a small town.</li><li>When I was little, we lived by the sea.</li><li>That’s the house I grew up in.</li><li>Looking back, I had no idea how lucky we were.</li></ol></li>
-          <li data-topic="Plans"><h3>Plans</h3><p>You’d like to learn to sail.</p><ol><li>I want to learn to sail.</li><li>Next year I’m going to learn to sail.</li><li>If I had time, I’d learn to sail.</li><li>By next summer I’ll have learnt to sail, or sold the boat.</li></ol></li>
-          <li data-topic="Health"><h3>Health</h3><p>Rusty never asks about this. It’s only there if you bring it up.</p><ol><li>I’m tired today.</li><li>My back hurts, so I’m staying at home.</li><li>The doctor told me to take it easy.</li><li>It’s nothing serious, it’s just taking its time.</li></ol></li>
-          <li data-topic="You"><h3>You</h3><p>You like to take your time before you answer.</p><ol><li>I’m a bit shy.</li><li>I’m calmer than my sister.</li><li>I’m someone who needs time to think.</li><li>People take me for shy, but I’m just slow to warm up.</li></ol></li>
-        </ul>
-      </div>
-      <div class="life__yours reveal">
-        <h3>You decide what stays and what goes</h3>
-        <ul>
-          <li><strong>See everything</strong><span>What Rusty knows about you has its own page in the app.</span></li>
-          <li><strong>Add or delete</strong><span>Tell Rusty something new, or take something out.</span></li>
-          <li><strong>Topics to avoid</strong><span>Name one, and Rusty won’t bring it up.</span></li>
-          <li><strong>Your calls aren’t recorded</strong><span>Unless you switch it on. What was said is kept as text. <a href="privacy.html">How we handle your voice</a></span></li>
-        </ul>
-      </div>
+      <h2 id="keeps-title" class="reveal">A vocabulary that fits your life</h2>
+      <p class="lede reveal" style="--i:1">Your calls are about your life, so the words you learn are the ones you need.</p>
+      <!-- An example of someone's topics, and what they talk about in each; data-and: it belongs to that topic too.
+           how.js draws them as a network. -->
+      <ul class="life__all">
+          <li><strong>Home</strong><ul><li>balcony</li><li>neighbours</li><li>boxes</li><li data-and="Food">kitchen</li></ul></li>
+          <li><strong>Days</strong><ul><li>early mornings</li><li data-and="Home">the dog</li><li data-and="Work">the bus</li><li data-and="Food">coffee</li></ul></li>
+          <li><strong>Family</strong><ul><li>sister</li><li data-and="Friends">wedding</li><li>speech</li><li data-and="Food">grandma</li></ul></li>
+          <li><strong>Work</strong><ul><li>bank</li><li>meetings</li><li>boss</li><li data-and="Friends">colleagues</li></ul></li>
+          <li><strong>Free time</strong><ul><li data-and="Friends">padel</li><li data-and="Travel">sailing</li><li>films</li><li>guitar</li></ul></li>
+          <li><strong>Food</strong><ul><li>soup</li><li>mushrooms</li><li>baking</li><li>market</li></ul></li>
+          <li><strong>Travel</strong><ul><li>Japan</li><li>Lisbon</li><li>trains</li><li>the sea</li></ul></li>
+          <li><strong>Friends</strong><ul><li>birthdays</li><li>school</li></ul></li>
+      </ul>
+      <div class="life__net"></div>
     </section>
 
     <section class="sect faq" id="questions" aria-labelledby="faq-title">
@@ -567,13 +470,30 @@
       </div>
     </dialog>
 
+    <!-- One stamp up close: how.js fills it with the one that was clicked. A click anywhere closes it again. -->
+    <dialog class="wl stamp" id="stamp" aria-labelledby="stamp-title">
+      <div class="wl__in">
+        <button class="wl__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <img src="stamps/explorer.svg" alt="" width="512" height="512">
+        <h2 id="stamp-title" tabindex="-1"></h2>
+        <small></small>
+        <p></p>
+      </div>
+    </dialog>
+
     <!-- A picture up close: how-charts.js fills it -->
     <dialog class="wl closer" id="closer" aria-labelledby="closer-title">
       <div class="closer__in">
         <div class="closer__top"><div class="closer__pick"></div><button class="wl__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
         <div class="closer__stage"><div class="closer__zoom"><button type="button" aria-label="Closer">+</button><button type="button" aria-label="Further away">−</button></div></div>
         <div class="closer__side"></div>
-        <div class="closer__time"></div>
+        <div class="closer__time">
+          <div class="timebar">
+            <button class="timebar__play" type="button" aria-label="Play the six months"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z" fill="currentColor"/><path class="q" d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+            <input type="range" min="0" max="26" step="1" value="0" aria-label="Week">
+            <output>Day 1</output>
+          </div>
+        </div>
       </div>
     </dialog>
 
@@ -629,8 +549,7 @@
   </footer>
 
   <script src="script.js?v=20270127"></script>
-  <script src="call.js?v=20270125"></script>
-  <script src="how.js?v=20270127"></script>
-  <script src="how-charts.js?v=20270127"></script>
+  <script src="how.js?v=20270128"></script>
+  <script src="how-charts.js?v=20270128"></script>
 </body>
 </html>
