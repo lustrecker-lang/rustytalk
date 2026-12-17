@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270101">
+  <link rel="stylesheet" href="styles.css?v=20270118">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -296,157 +296,112 @@
       </div>
     </section>
 
-    <!-- What Rusty knows about you: one thing said in one call, asked about in the next (an example, in the language they pick), then three more. Each is something the app does. -->
+    <!-- How Rusty adapts to you, three ways: what it remembers, how fast it goes, what it talks about. Each is something
+         the app does: the life it keeps and asks about, the wishes it holds on to for later calls (and a step easier after a
+         hard one), and grammar practised through your own life. The phone shows the same moment. Examples in German. -->
     <section class="how" id="knows" aria-labelledby="knows-title">
       <div class="how__copy">
         <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
-        <p class="reveal" style="--i:1">Most courses teach everyone the same way. Rusty learns yours: your pace, your interests, and how you like to be taught. Want it slower, or fewer corrections? Say it once, and that’s how your calls go.</p>
+        <p class="reveal" style="--i:1">Most courses teach everyone the same way.<br>Rusty adapts to you.</p>
         <fieldset class="pick reveal" style="--i:2">
-          <legend class="visually-hidden">Show the example in</legend>
-          <label><input type="radio" name="example" value="de" checked><img src="art/flag-german.svg" alt="" width="256" height="256"><span class="visually-hidden">German</span></label>
-          <label><input type="radio" name="example" value="ru"><img src="art/flag-russian.svg" alt="" width="256" height="256"><span class="visually-hidden">Russian</span></label>
-          <label><input type="radio" name="example" value="zh"><img src="art/flag-mandarin.svg" alt="" width="256" height="256"><span class="visually-hidden">Mandarin</span></label>
+          <legend class="visually-hidden">What Rusty adapts</legend>
+          <label><input type="radio" name="trait" value="memory" checked><span>Memory</span></label>
+          <label><input type="radio" name="trait" value="pace"><span>Pace</span></label>
+          <label><input type="radio" name="trait" value="interests"><span>Interests</span></label>
         </fieldset>
-        <ol class="recall" data-stagger>
-          <li>
+        <div class="traits reveal" style="--i:3">
+          <div class="trait is-on" data-trait="memory">
             <h3>On Tuesday, you mention it.</h3>
-            <div class="says">
-              <div class="say say--you is-on" data-lang="de"><p lang="de">Meine Schwester heiratet im Juni.</p><small>My sister is getting married in June.</small></div>
-              <div class="say say--you" data-lang="ru"><p lang="ru">Моя сестра выходит замуж в июне.</p><small>My sister is getting married in June.</small></div>
-              <div class="say say--you" data-lang="zh"><p lang="zh">我姐姐六月结婚。</p><small>My sister is getting married in June.</small></div>
-            </div>
-          </li>
-          <li>
+            <div class="say say--you"><p lang="de">Meine Schwester heiratet im Juni.</p><small>My sister is getting married in June.</small></div>
             <h3>On Friday, Rusty asks.</h3>
-            <div class="says">
-              <div class="say is-on" data-lang="de"><p lang="de">Und deine Schwester? Schon ein Geschenk?</p><small>So how’s your sister? Have you got a present yet?</small></div>
-              <div class="say" data-lang="ru"><p lang="ru">Ну как там сестра? Подарок уже есть?</p><small>So how’s your sister? Have you got a present yet?</small></div>
-              <div class="say" data-lang="zh"><p lang="zh">你姐姐怎么样？礼物买好了吗？</p><small>So how’s your sister? Have you got a present yet?</small></div>
-            </div>
-          </li>
-        </ol>
+            <div class="say"><p lang="de">Und deine Schwester? Schon ein Geschenk?</p><small>So how’s your sister? Have you got a present yet?</small></div>
+          </div>
+          <div class="trait" data-trait="pace">
+            <h3>Too fast? Say so once.</h3>
+            <div class="say say--you"><p lang="de">Nicht so schnell, bitte.</p><small>Not so fast, please.</small></div>
+            <h3>Rusty slows down, next time too.</h3>
+            <div class="say"><p lang="de">Klar. Was machst du am Wochenende?</p><small>Sure. What are you doing at the weekend?</small></div>
+          </div>
+          <div class="trait" data-trait="interests">
+            <h3>You play padel.</h3>
+            <div class="say say--you"><p lang="de">Am Sonntag spiele ich Padel.</p><small>On Sunday I’m playing padel.</small></div>
+            <h3>So padel is how you practise the past.</h3>
+            <div class="say"><p lang="de">Und, wer hat am Sonntag gewonnen?</p><small>So, who won on Sunday?</small></div>
+          </div>
+        </div>
+        <p class="how__more reveal"><a href="how.html">How Rusty works<span aria-hidden="true">→</span></a></p>
       </div>
-      <!-- The app's home screen -->
+      <!-- The app's real screens, with an example learner -->
       <div class="shot how__shot reveal reveal--scale" style="--i:1">
         <div class="shot__screen">
-          <img class="is-on" src="screens/home.jpg?v=3" alt="Rusty’s home screen: a phone to tap, and “Call your teacher”." width="644" height="1400" loading="lazy">
+          <img class="is-on" data-trait="memory" src="screens/knows.jpg?v=1" alt="The app’s page with what Rusty knows about you: “Moving to Lisbon in March”, “Anna · sister, getting married in June”, and topics to avoid." width="644" height="1400" loading="lazy">
+          <img data-trait="pace" src="screens/pace.jpg?v=1" alt="Rusty during a call, with the question written on the screen: “Was machst du am Wochenende?”" width="644" height="1400" loading="lazy">
+          <img data-trait="interests" src="screens/interests.jpg?v=1" alt="Rusty during a call, with the word “gewonnen”, won." width="644" height="1400" loading="lazy">
         </div>
       </div>
-      <ul class="knows" data-stagger>
-        <li><h3>The words you have</h3><p>And the ones that haven’t stuck yet.</p></li>
-        <li><h3>The mistake you keep making</h3><p>It comes back until you get it right.</p></li>
-        <li><h3>The day it was too much</h3><p>The next call is easier.</p></li>
-      </ul>
-      <p class="how__more reveal"><a class="btn btn--quiet" href="how.html">How Rusty works</a></p>
     </section>
 
-    <!-- The languages Rusty speaks today -->
-    <!-- A slow ribbon of hellos in the three languages -->
-    <div class="ribbon" aria-hidden="true">
-      <div class="ribbon__track"><div class="ribbon__row"><span lang="ru">Привет!</span><i></i><span lang="de">Na, wie geht’s?</span><i></i><span lang="zh">好久不见！</span><i></i><span lang="ru">Как дела?</span><i></i><span lang="de">Erzähl mal!</span><i></i><span lang="zh">我们聊聊吧。</span><i></i><span lang="ru">Давай поговорим.</span><i></i><span lang="de">Schön, dich zu hören!</span><i></i><span lang="zh">你好！</span><i></i></div><div class="ribbon__row"><span lang="ru">Привет!</span><i></i><span lang="de">Na, wie geht’s?</span><i></i><span lang="zh">好久不见！</span><i></i><span lang="ru">Как дела?</span><i></i><span lang="de">Erzähl mal!</span><i></i><span lang="zh">我们聊聊吧。</span><i></i><span lang="ru">Давай поговорим.</span><i></i><span lang="de">Schön, dich zu hören!</span><i></i><span lang="zh">你好！</span><i></i></div></div>
-    </div>
-
-    <!-- To add a language: copy one <li class="lang">, put its flag in art/, and add a hello to the ribbon above. -->
+    <!-- The languages Rusty speaks today, straight on the page. The flags wave and say hello (script.js); tapping one opens
+         the waiting list in that language. To add one: copy an <li> and put its flag in art/ (plain paths, no transforms). -->
     <section class="langs" id="languages" aria-labelledby="langs-title">
       <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
-      <p class="lede reveal" style="--i:1">Rusty talks with you in the language you’re learning, and explains in English when you need it.</p>
       <ul class="langs__grid" data-stagger>
-        <li class="lang">
-          <p class="lang__say" lang="ru">Ну, как дела?</p>
-          <img class="lang__flag" src="art/flag-russian.svg" alt="" width="256" height="256" loading="lazy">
-          <h3>Russian</h3>
-        </li>
-        <li class="lang">
-          <p class="lang__say" lang="de">Na, wie geht’s?</p>
-          <img class="lang__flag" src="art/flag-german.svg" alt="" width="256" height="256" loading="lazy">
-          <h3>German</h3>
-        </li>
-        <li class="lang">
-          <p class="lang__say" lang="zh">最近怎么样？</p>
-          <img class="lang__flag" src="art/flag-mandarin.svg" alt="" width="256" height="256" loading="lazy">
-          <h3>Mandarin</h3>
-        </li>
-        <li class="lang lang--next">
-          <h3>Yours next?</h3>
-          <p>Tell us which language you’re waiting for.</p>
-          <a href="#waitlist" data-language="other">Ask for it</a>
-        </li>
+        <li><a class="lang" href="#waitlist" data-language="Russian">
+          <span class="lang__flag" data-flag="art/flag-russian.svg"><img src="art/flag-russian.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>Russian</span><span lang="ru" aria-hidden="true">Привет!</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="German">
+          <span class="lang__flag" data-flag="art/flag-german.svg"><img src="art/flag-german.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>German</span><span lang="de" aria-hidden="true">Hallo!</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="Mandarin">
+          <span class="lang__flag" data-flag="art/flag-mandarin.svg"><img src="art/flag-mandarin.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>Mandarin</span><span lang="zh" aria-hidden="true">你好！</span></span></span>
+        </a></li>
       </ul>
+      <p class="langs__next reveal">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
     </section>
 
-    <!-- Who it's for: a half-circle level gauge, A1 to B2 highlighted -->
+    <!-- Who it's for: a half-circle scale you can slide along, A1 to B2 in green. Each level says something you could say by
+         then, one small story that grows; below and above Rusty's range it says where to go instead (script.js). -->
     <section class="fit" id="fit" aria-labelledby="fit-title">
-      <h2 id="fit-title" class="reveal">Built for A1 to B2.</h2>
-      <p class="lede reveal" style="--i:1">Past your first words, not yet fluent. If you can put a few sentences together, even slowly, you have enough to start.</p>
-
-      <figure class="gauge glass" data-reveal>
-        <svg class="gauge__svg" viewBox="-30 -24 660 340" role="img" aria-labelledby="gauge-title">
-          <title id="gauge-title">A scale of language levels from zero to C2. Rusty covers A1, A2, B1 and B2.</title>
-          <defs>
-            <linearGradient id="gauge-grad" x1="80" y1="200" x2="450" y2="110" gradientUnits="userSpaceOnUse">
-              <stop class="gauge__from" offset="0"/>
-              <stop class="gauge__to" offset="1"/>
-            </linearGradient>
-          </defs>
-          <!-- Full scale, zero to C2 -->
-          <path class="gauge__track" d="M60 300 A240 240 0 0 1 540 300" />
-          <!-- Rusty's range, A1 to B2. Draws itself in when scrolled into view. -->
-          <path class="gauge__range" d="M83.8 195.9 A240 240 0 0 1 449.6 112.4" pathLength="1" />
-          <g class="gauge__ticks">
-            <line x1="78" y1="300" x2="42" y2="300" />
-            <line x1="100" y1="203.7" x2="67.6" y2="188.1" />
-            <line class="cut" x1="161.6" y1="126.4" x2="139.1" y2="98.3" />
-            <line class="cut" x1="250.6" y1="83.6" x2="242.6" y2="48.5" />
-            <line class="cut" x1="349.4" y1="83.6" x2="357.4" y2="48.5" />
-            <line x1="438.4" y1="126.4" x2="460.9" y2="98.3" />
-            <line x1="500" y1="203.7" x2="532.4" y2="188.1" />
-            <line x1="522" y1="300" x2="558" y2="300" />
-          </g>
-          <g class="gauge__labels">
-            <text x="17.3" y="235.5">Zero</text>
-            <text class="in" style="--i:0" x="73.3" y="119.2">A1</text>
-            <text class="in" style="--i:1" x="174.2" y="38.7">A2</text>
-            <text class="in" style="--i:2" x="300" y="10">B1</text>
-            <text class="in" style="--i:3" x="425.8" y="38.7">B2</text>
-            <text x="526.7" y="119.2">C1</text>
-            <text x="582.7" y="235.5">C2</text>
-          </g>
-          <g class="gauge__center">
-            <text class="gauge__big" x="300" y="250">A1–B2</text>
-            <text class="gauge__small" x="300" y="290">Rusty is for you</text>
-          </g>
-        </svg>
-
-        <figcaption class="gauge__notes">
-          <p><strong>Starting from zero?</strong> Learn your first words with an app or a tutor, then come back.</p>
-          <p><strong>C1 and up?</strong> You’ve outgrown us. A specialist tutor will take you further.</p>
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- Pricing: Free and Pro side by side -->
-    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
-      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Go Pro when you want to talk more.</p>
-      <div class="plans glass reveal" style="--i:2">
-        <table>
-          <caption class="visually-hidden">Free and Pro compared</caption>
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
-              <th scope="col" class="is-pro"><span class="plan__name">Pro</span><span class="plan__price">$49<small> / month</small></span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
-            <tr><th scope="row">Extra call minutes, every month <span class="tip"><button class="tip__btn" type="button" aria-label="What happens to minutes you don’t use" aria-expanded="false" aria-controls="tip-minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor"/></svg></button><span class="tip__text" id="tip-minutes" role="tooltip">Daily and monthly minutes don’t carry over. Minute packs never expire.</span></span></th><td><span class="no" aria-label="Not included">–</span></td><td>300 min<small>about 600 a month in all</small></td></tr>
-            <tr><th scope="row">Rusty calls you</th><td>1 a day</td><td>Up to 3 a day</td></tr>
-            <tr><th scope="row">Voice notes</th><td>3 a day</td><td>Up to 20 a day</td></tr>
-            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-            <tr><th scope="row">Top up with minute packs</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min</td></tr>
-          </tbody>
-        </table>
+      <div class="fit__copy">
+        <h2 id="fit-title" class="reveal">Built for A1 to B2.</h2>
+        <p class="reveal" style="--i:1">Past your first words, not yet fluent. If you can put a few sentences together, even slowly, you have enough to start.</p>
+      </div>
+      <div class="gauge reveal">
+        <fieldset class="gauge__dial">
+          <legend class="visually-hidden">Your level</legend>
+          <svg class="gauge__svg" viewBox="-30 -24 660 340" aria-hidden="true">
+            <defs>
+              <linearGradient id="gauge-grad" x1="80" y1="200" x2="450" y2="110" gradientUnits="userSpaceOnUse">
+                <stop class="gauge__from" offset="0"/>
+                <stop class="gauge__to" offset="1"/>
+              </linearGradient>
+            </defs>
+            <path class="gauge__track" d="M60 300A240 240 0 0 1 540 300"/>
+            <path class="gauge__bed" d="M92.7 179.1A240 240 0 0 1 434.3 101.1"/>
+            <path class="gauge__range" d="M92.7 179.1A240 240 0 0 1 434.3 101.1"/>
+            <path class="gauge__fill" d="M92.7 179.1A240 240 0 0 1 434.3 101.1" pathLength="100"/>
+            <circle class="gauge__knob" r="27"/>
+          </svg>
+          <label style="left:4.62%;top:76.24%"><input type="radio" name="level" value="0"><span>Zero</span></label>
+          <label style="left:15.53%;top:41.94%" class="in"><input type="radio" name="level" value="1" checked><span>A1</span></label>
+          <label style="left:30.86%;top:18.18%" class="in"><input type="radio" name="level" value="2"><span>A2</span></label>
+          <label style="left:50.00%;top:9.71%" class="in"><input type="radio" name="level" value="3"><span>B1</span></label>
+          <label style="left:69.14%;top:18.18%" class="in"><input type="radio" name="level" value="4"><span>B2</span></label>
+          <label style="left:84.47%;top:41.94%"><input type="radio" name="level" value="5"><span>C1</span></label>
+          <label style="left:95.38%;top:76.24%"><input type="radio" name="level" value="6"><span>C2</span></label>
+          <div class="gauge__big" aria-hidden="true"><div class="gauge__roll"><span>Zero</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div></div>
+        </fieldset>
+        <div class="gauge__says">
+          <div class="say-at" data-level="0"><p>Not quite yet.</p><small>Learn your first words with an app or a tutor, then come back.</small></div>
+          <div class="say-at is-on" data-level="1"><p>“I like drinking coffee.”</p></div>
+          <div class="say-at" data-level="2"><p>“Yesterday I drank three coffees.”</p></div>
+          <div class="say-at" data-level="3"><p>“I can’t sleep because I drank too much coffee.”</p></div>
+          <div class="say-at" data-level="4"><p>“If I’d had less coffee, I could be asleep now.”</p></div>
+          <div class="say-at" data-level="5"><p>You’ve outgrown us.</p><small>A specialist tutor will take you further.</small></div>
+        </div>
       </div>
     </section>
 
@@ -479,7 +434,7 @@
             <span class="app__name">Busuu</span>
           </button>
           <button class="app" type="button" role="tab" id="pair-teacher" aria-controls="with-teacher" aria-selected="false" tabindex="-1">
-            <span class="app__icon" data-initial="T" aria-hidden="true"><img src="icons/teacher.jpg" alt="" width="120" height="120" loading="lazy"></span>
+            <span class="app__icon" data-initial="T" aria-hidden="true"><img src="icons/teacher.jpg?v=2" alt="" width="120" height="120" loading="lazy"></span>
             <span class="app__name">Your teacher</span>
           </button>
         </div>
@@ -556,12 +511,12 @@
           </div>
           <div class="with" role="tabpanel" id="with-teacher" aria-labelledby="pair-teacher">
             <div class="with__copy">
-              <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/teacher.jpg" alt="" width="120" height="120" loading="lazy"></div>
+              <div class="with__two" aria-hidden="true"><img src="art/touch-icon.png" alt="" width="180" height="180" loading="lazy"><i></i><img src="icons/teacher.jpg?v=2" alt="" width="120" height="120" loading="lazy"></div>
               <h3>Homework you do out loud.</h3>
               <p>Tell Rusty what you covered in class and talk about it on the way home. Next time, show your teacher your level, your skills and the words you’ve said.</p>
             </div>
             <div class="with__show">
-              <div class="week" role="img" aria-label="A week: class on Monday and Thursday, Rusty every day." data-icon="icons/teacher.jpg" data-app="0,3" data-rusty="0,1,2,3,4,5,6"></div>
+              <div class="week" role="img" aria-label="A week: class on Monday and Thursday, Rusty every day." data-icon="icons/teacher.jpg?v=2" data-app="0,3" data-rusty="0,1,2,3,4,5,6"></div>
               <div class="with__talk">
                 <div class="say say--you"><span class="visually-hidden">You: </span><p>We talked about family in class.</p></div>
                 <div class="say"><span class="visually-hidden">Rusty: </span><p>Then tell me about yours. Who’s the loudest?</p></div>
@@ -584,6 +539,32 @@
         <h2 id="moments-title">Ten minutes a day.<br><span class="scribble">Out loud.<svg viewBox="0 0 300 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13C58 5 118 4 168 9s88 7 127-3"/></svg></span></h2>
         <p class="ten__where"><span class="is-on">On a run,</span> <span>in the car,</span> <span>on the train,</span> <span>at the kitchen table.</span> All it takes is ten minutes and your voice.</p>
         <a class="more" href="moments.html">Where you’ll use it</a>
+      </div>
+    </section>
+
+    <!-- Pricing: Free and Pro side by side -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
+      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Go Pro when you want to talk more.</p>
+      <div class="plans glass reveal" style="--i:2">
+        <table>
+          <caption class="visually-hidden">Free and Pro compared</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
+              <th scope="col" class="is-pro"><span class="plan__name">Pro</span><span class="plan__price">$49<small> / month</small></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
+            <tr><th scope="row">Extra call minutes, every month <span class="tip"><button class="tip__btn" type="button" aria-label="What happens to minutes you don’t use" aria-expanded="false" aria-controls="tip-minutes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor"/></svg></button><span class="tip__text" id="tip-minutes" role="tooltip">Daily and monthly minutes don’t carry over. Minute packs never expire.</span></span></th><td><span class="no" aria-label="Not included">–</span></td><td>300 min<small>about 600 a month in all</small></td></tr>
+            <tr><th scope="row">Rusty calls you</th><td>1 a day</td><td>Up to 3 a day</td></tr>
+            <tr><th scope="row">Voice notes</th><td>3 a day</td><td>Up to 20 a day</td></tr>
+            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+            <tr><th scope="row">Top up with minute packs</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -684,7 +665,7 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270101"></script>
-  <script src="voices.js?v=20270101" defer></script>
+  <script src="script.js?v=20270118"></script>
+  <script src="voices.js?v=20270118" defer></script>
 </body>
 </html>

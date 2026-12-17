@@ -352,22 +352,6 @@
     }
   }
 
-  /* Reveal animations (level gauge): start once scrolled into view. */
-  var gauges = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) {
-    gauges.forEach(function (g) { g.classList.add('is-visible'); });
-  } else {
-    var gio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          gio.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.25 });
-    gauges.forEach(function (g) { gio.observe(g); });
-  }
-
   /* Photos: if a file doesn't load, show the plain tile instead of a broken image. */
   document.querySelectorAll('.photo img').forEach(function (img) {
     function missing() { img.parentElement.classList.add('is-missing'); }
@@ -706,14 +690,14 @@
   });
 })();
 
-/* The example on the home page, in the language they pick. */
+/* How Rusty adapts: pick one, and its example and the phone change with it. */
 (function () {
   var pick = document.querySelector('.pick');
   if (!pick) return;
   function show() {
     var on = pick.querySelector('input:checked');
     pick.style.setProperty('--at', Array.prototype.indexOf.call(pick.querySelectorAll('input'), on));
-    document.querySelectorAll('.says .say').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-lang') === on.value); });
+    document.querySelectorAll('#knows [data-trait]').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-trait') === on.value); });
   }
   pick.addEventListener('change', show);
   show(); /* a browser going back keeps what was picked */
@@ -781,4 +765,143 @@
       timer = setInterval(next, 5600);
     }
   }, { threshold: 0.25 }).observe(document.querySelector('.ten'));
+})();
+
+/* The flags: their own drawings, with every point of them moved by one slow wave, so they stay flat and sharp.
+   They start still and move only while on screen. When they first arrive, each says hello once, one after another. */
+(function () {
+  var list = document.querySelector('.langs__grid');
+  if (!list || !window.fetch || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var flags = [], seen = false, raf = 0, last = 0;
+
+  var load = function (box, n) {
+    fetch(box.getAttribute('data-flag')).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
+      /* names inside a drawing (its clip shapes) get a number, so two drawings never share one */
+      text = text.replace(/\bid="([^"]+)"/g, 'id="f' + n + '-$1"').replace(/url\(#([^)]+)\)/g, 'url(#f' + n + '-$1)');
+      var svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+      if (svg.nodeName !== 'svg') return;
+      var view = svg.getAttribute('viewBox').split(/[ ,]+/).map(Number);
+      var paths = [].map.call(svg.querySelectorAll('path'), function (p) {
+        return { el: null, parts: p.getAttribute('d').match(/[a-z]|-?\d*\.?\d+/gi).map(function (v) { return isNaN(v) ? v : Number(v); }) };
+      });
+      svg.setAttribute('aria-hidden', 'true');
+      svg = document.importNode(svg, true);
+      [].forEach.call(svg.querySelectorAll('path'), function (p, i) { paths[i].el = p; });
+      box.replaceChildren(svg);
+      var flag = { paths: paths, x: view[0], w: view[2], size: 0, want: 1, at: n * 0.9 };
+      var link = box.closest('.lang');
+      link.addEventListener('pointerenter', function () { flag.want = 1.9; });
+      link.addEventListener('pointerleave', function () { flag.want = 1; });
+      flags.push(flag);
+    }).catch(function () {}); /* the still picture stays */
+  };
+
+  var draw = function (now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    flags.forEach(function (f) {
+      f.size += (f.want - f.size) * Math.min(1, dt * 2.2);
+      f.at += dt * (0.95 + 0.35 * f.size);
+      f.paths.forEach(function (p) {
+        var out = '', x = null;
+        p.parts.forEach(function (v) {
+          if (typeof v === 'string') { out += v; return; }
+          if (x === null) { x = v; return; }
+          /* held at the pole on the left, freer towards the right */
+          var u = (x - f.x) / f.w, reach = f.size * f.w * 0.021 * (0.25 + u);
+          out += (x + Math.cos(u * 6.6 - f.at) * reach * 0.22).toFixed(1) + ' ' + (v + Math.sin(u * 6.6 - f.at) * reach).toFixed(1) + ' ';
+          x = null;
+        });
+        p.el.setAttribute('d', out);
+      });
+    });
+    raf = requestAnimationFrame(draw);
+  };
+
+  new IntersectionObserver(function (entries) {
+    var on = entries[entries.length - 1].isIntersecting;
+    if (on && !seen) { seen = true; [].forEach.call(list.querySelectorAll('[data-flag]'), load); }
+    cancelAnimationFrame(raf);
+    if (on) { last = performance.now(); raf = requestAnimationFrame(draw); }
+  }, { rootMargin: '80px' }).observe(list);
+
+  var hello = new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) return;
+    hello.disconnect();
+    list.querySelectorAll('.lang').forEach(function (l, i) {
+      setTimeout(function () { l.classList.add('is-hello'); }, 1300 + i * 750);
+      setTimeout(function () { l.classList.remove('is-hello'); }, 3300 + i * 750);
+    });
+  }, { threshold: 0.7 });
+  hello.observe(list);
+})();
+
+/* Who it's for: slide along the scale, tap a level or use the arrow keys. The green fills up to the knob and the big
+   letters roll with it. The first time it's seen it walks from A1 to B2 by itself, until somebody touches it. */
+(function () {
+  var dial = document.querySelector('.gauge__dial');
+  if (!dial) return;
+  var svg = dial.querySelector('svg'), knob = dial.querySelector('.gauge__knob'), fill = dial.querySelector('.gauge__fill');
+  var roll = dial.querySelector('.gauge__roll'), inputs = dial.querySelectorAll('input'), says = document.querySelectorAll('.say-at');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = 180 / 7, FROM = 149.75, TO = 55.96; /* degrees: one level, and where the green starts and ends */
+  var at = 0, want = 1, raf = 0, last = 0, held = false, timer = 0;
+
+  var draw = function () {
+    var deg = 180 - (at + 0.5) * STEP, rad = deg * Math.PI / 180;
+    knob.setAttribute('cx', (300 + 240 * Math.cos(rad)).toFixed(2));
+    knob.setAttribute('cy', (300 - 240 * Math.sin(rad)).toFixed(2));
+    var full = Math.max(0, Math.min(1, (FROM - deg) / (FROM - TO)));
+    fill.style.strokeDashoffset = (100 - full * 100).toFixed(2);
+    fill.style.opacity = full > 0 ? 1 : 0;
+    roll.style.transform = 'translateY(' + (-at / 7 * 100).toFixed(3) + '%)';
+  };
+  var tick = function (now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    at += (want - at) * (1 - Math.exp(-dt * (held ? 18 : 5.5)));
+    if (Math.abs(want - at) < 0.001) { at = want; raf = 0; } else raf = requestAnimationFrame(tick);
+    draw();
+  };
+  var go = function (to) {
+    want = to;
+    if (still) { at = to; draw(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+  var pick = function (k) {
+    inputs[k].checked = true;
+    var level = String(Math.min(k, 5)); /* C1 and C2 say the same */
+    says.forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-level') === level); });
+  };
+  var stop = function () { clearTimeout(timer); timer = -1; };
+
+  dial.addEventListener('change', function (e) { stop(); var k = Number(e.target.value); pick(k); go(k); });
+
+  /* Sliding: where the finger is around the circle */
+  var where = function (e) {
+    var b = svg.getBoundingClientRect(), s = 660 / b.width;
+    var x = (e.clientX - b.left) * s - 330, y = 324 - (e.clientY - b.top) * s;
+    var deg = Math.atan2(Math.max(y, 0), x) * 180 / Math.PI;
+    return { k: Math.max(0, Math.min(6, (180 - deg) / STEP - 0.5)), r: Math.sqrt(x * x + y * y) };
+  };
+  svg.addEventListener('pointerdown', function (e) {
+    var w = where(e);
+    if (w.r < 190 || w.r > 290) return;
+    stop(); held = true; dial.classList.add('is-held');
+    try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+    pick(Math.round(w.k)); go(w.k);
+  });
+  svg.addEventListener('pointermove', function (e) { if (held) { var w = where(e); pick(Math.round(w.k)); go(w.k); } });
+  ['pointerup', 'pointercancel'].forEach(function (n) {
+    svg.addEventListener(n, function () { if (!held) return; held = false; dial.classList.remove('is-held'); go(Math.round(want)); });
+  });
+
+  if (still || !('IntersectionObserver' in window)) { at = 1; draw(); return; }
+  draw();
+  var io = new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) return;
+    io.disconnect();
+    if (timer) return;
+    var walk = function (k) { pick(k); go(k); if (k < 4) timer = setTimeout(walk, k === 3 ? 3800 : 3000, k + 1); };
+    timer = setTimeout(walk, 500, 1);
+  }, { threshold: 0.6 });
+  io.observe(dial);
 })();
