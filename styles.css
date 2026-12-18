@@ -21,7 +21,7 @@
   --ink: var(--ink-warm);
   --muted: rgba(27, 24, 20, 0.62);
   --hair: rgba(27, 24, 20, 0.1);
-  --green-soft: color-mix(in srgb, var(--green) 13%, transparent); /* tinted areas: the Pro column, tags */
+  --green-soft: color-mix(in srgb, var(--green) 13%, transparent); /* tinted areas: the "more minutes" column, tags */
 
   /* Glass */
   /* Glass: blurred panels, never outlined. --glass sits on the page; --frost sits over photos. */
@@ -899,7 +899,7 @@ html:not(.js) .pick { display: none; }
 .try__again { margin-top: 12px; padding: 6px 12px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1rem; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 0.2s ease; }
 .try__again:hover { color: var(--ink); }
 
-/* Pricing: Free and Pro in one table on glass */
+/* Pricing: free, and with minutes bought, in one table on glass */
 .plans {
   max-width: 820px;
   margin: clamp(28px, 5vw, 56px) auto 0;
@@ -918,9 +918,9 @@ html:not(.js) .pick { display: none; }
   .plans tbody tr:hover th, .plans tbody tr:hover td:not(:last-child) { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
   .plans tbody tr:hover td:last-child { background: color-mix(in srgb, var(--green) 22%, transparent); }
 }
-/* The Pro column sits on a tinted strip */
-.plans .is-pro, .plans tbody td:last-child { background: var(--green-soft); }
-.plans .is-pro { border-radius: 18px 18px 0 0; }
+/* The "more minutes" column sits on a tinted strip */
+.plans .is-more, .plans tbody td:last-child { background: var(--green-soft); }
+.plans .is-more { border-radius: 18px 18px 0 0; }
 .plans tbody tr:last-child td:last-child { border-radius: 0 0 18px 18px; }
 .plan__name { display: block; font-size: 1.05rem; font-weight: 600; color: var(--muted); }
 .plan__price { display: block; margin-top: 2px; font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 2.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
