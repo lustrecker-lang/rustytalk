@@ -751,12 +751,6 @@ html:not(.js) .pick { display: none; }
 .more { display: inline-block; margin-top: 1.3rem; font-weight: 600; text-decoration-color: rgba(255, 255, 255, 0.5); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-decoration-color 0.3s ease; }
 .more:hover { text-decoration-color: #fff; }
 
-/* Where you'll use it (moments.html) */
-.page > .phero + .zoom { margin-top: clamp(10px, 2vw, 24px); }
-.phero.who { margin-bottom: var(--section); }
-.phero .panel__note { font-size: 1rem; line-height: 1.5; }
-.payoff .btn { margin-top: 2rem; }
-
 /* How Rusty works has its own sheet: how.css */
 
 /* What people struggle with (voices.js draws it). Until the script takes over, or with less motion asked for: a plain list. */
@@ -776,7 +770,7 @@ html:not(.js) .pick { display: none; }
 .voices.is-live .voices__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
 .voices.is-live .voices__line, .voices.is-live .voices__end { position: absolute; inset: clamp(86px, 13vh, 132px) var(--pad) auto; margin: 0; opacity: 0; }
 
-/* Stories (moments.html): one row of photo cards that scrolls sideways and snaps */
+/* A row of photo cards that scrolls sideways and snaps */
 .stories__head {
   display: flex;
   align-items: flex-end;
@@ -928,6 +922,19 @@ html:not(.js) .pick { display: none; }
 .plans .yes { width: 22px; height: 22px; color: var(--green); vertical-align: middle; }
 .plans .no { color: var(--muted); opacity: 0.6; }
 .plans td small { display: block; margin-top: 1px; font-size: 0.82rem; font-weight: 400; line-height: 1.35; color: var(--muted); }
+/* Languages and pricing (languages.html): the three packs under the table, and what's the same in every language */
+.packs { display: flex; justify-content: center; gap: clamp(10px, 2vw, 18px); max-width: 820px; margin: clamp(16px, 2.4vw, 24px) auto 0; padding: 0; list-style: none; font-feature-settings: "tnum" 1; }
+.packs li { flex: 1; display: grid; gap: 2px; padding: clamp(14px, 2vw, 20px) 10px; border-radius: 20px; background: var(--green-soft); }
+.packs strong { font-weight: 600; color: var(--muted); }
+.packs span { font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 500; letter-spacing: -0.02em; }
+.lp .langs { margin-top: var(--section); }
+.same__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin: clamp(22px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
+.same__list li { padding-top: 18px; border-top: 1px solid var(--hair); }
+.same__list h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.same__list p { margin-top: 0.4rem; color: var(--muted); }
+.same__list a { color: var(--ink); white-space: nowrap; text-decoration-color: var(--green); text-underline-offset: 3px; }
+@media (max-width: 720px) { .same__list { grid-template-columns: 1fr; } }
+
 /* The one explanation in the table: by pointing at the i, or tapping it */
 .plans tbody th { position: relative; }
 .tip__btn { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -8px -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); vertical-align: middle; cursor: pointer; }
@@ -1112,6 +1119,90 @@ html:not(.js) .withs { display: none; }
   transition: opacity 0.6s ease;
 }
 .shot__screen img.is-on { opacity: 1; }
+
+/* The features' phone: screens drawn in the page (phones.js), sized from the screen's own width (cqw), like a picture.
+   Changing screens, the new one pushes the old one out to the left, never showing through it. */
+.scrs { container-type: size; background: #111; }
+.scr { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-system); transform: translateX(100%); transition: transform 0.6s var(--ease); }
+.scr.is-on { transform: none; }
+.scr.was-on { transform: translateX(-100%); }
+html:not(.js) .scr:not(.is-on) { display: none; }
+.scr img { opacity: 1; transition: none; }
+.scr__bar { position: absolute; top: 6.4cqw; left: 13cqw; right: 8.6cqw; display: flex; justify-content: space-between; align-items: center; font-size: 4.3cqw; font-weight: 600; letter-spacing: -0.01em; }
+.scr__bar svg { width: 15.4cqw; height: auto; fill: currentColor; }
+
+/* A call: the mouth talks, the word Rusty gave you comes up under the name */
+.scr--call { color: #fff; background: radial-gradient(34cqw 34cqw at 50% 67cqw, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 100%), linear-gradient(#1c1a17, #0d0c0b); }
+.cl__time { position: absolute; top: 19cqw; right: 6.2cqw; font-size: 4cqw; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
+.cl__mouth { position: absolute; top: 49cqw; left: 29cqw; width: 42cqw; transform: rotate(-7deg); }
+.cl__mouth svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cl__name { position: absolute; top: 103cqw; inset-inline: 0; text-align: center; font-family: var(--serif); font-size: 7.6cqw; font-weight: 500; }
+.cl__word { position: absolute; top: 127.5cqw; inset-inline: 0; height: 8cqw; overflow: hidden; text-align: center; font-size: 4.5cqw; color: rgba(255, 255, 255, 0.72); }
+.cl__roll { display: block; transition: transform 0.7s var(--ease), opacity 0.5s ease; }
+.cl__roll > span { display: flex; justify-content: center; align-items: baseline; height: 8cqw; line-height: 8cqw; }
+.cl__word b { font-family: var(--serif); font-size: 5.6cqw; font-weight: 500; color: #fff; }
+.cl__word i { margin: 0 2.2cqw; font-style: normal; opacity: 0.6; }
+.cl__word.is-next .cl__roll { transform: translateY(-8cqw); }
+.cl__word.is-none .cl__roll { opacity: 0; }
+.cl__btns { position: absolute; top: 183cqw; inset-inline: 16cqw; display: flex; justify-content: space-between; align-items: center; }
+.cl__btns i { display: grid; place-items: center; width: 14cqw; height: 14cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.13); }
+.cl__btns svg { width: 47%; color: rgba(255, 255, 255, 0.85); }
+.cl__btns .cl__end { width: 19.3cqw; height: 19.3cqw; background: #e6453d; }
+.cl__btns .cl__end svg { width: 46%; color: #fff; }
+
+/* Rusty calls you: the phone buzzes, briefly and softly, and rests in between */
+@keyframes buzz {
+  0%, 26%, 100% { transform: none; }
+  2%, 10%, 18% { transform: translateX(-1.2px) rotate(-0.35deg); }
+  6%, 14%, 22% { transform: translateX(1.2px) rotate(0.35deg); }
+}
+.feats__shot.is-ringing { animation: buzz 1.7s linear infinite; }
+
+/* Activity: the page arrives, the days fill in green one after another, the last calls slide in */
+.scr--act { color: #1b1814; background: #f6f2eb; }
+.ac__back { position: absolute; top: 15.8cqw; left: 4cqw; display: grid; place-items: center; width: 10.9cqw; height: 10.9cqw; border-radius: 50%; background: #fdfaf5; box-shadow: 0 1cqw 3cqw rgba(60, 40, 20, 0.1); }
+.ac__back svg { width: 45%; }
+.ac__title { position: absolute; top: 29.6cqw; left: 4cqw; font-family: var(--serif); font-size: 9.4cqw; font-weight: 500; letter-spacing: -0.01em; }
+.ac__card { position: absolute; top: 42.8cqw; left: 5.1cqw; right: 5.1cqw; padding: 4cqw 3.9cqw 4.6cqw; border-radius: 6.2cqw; background: #fff; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.06); }
+.ac__seg { display: grid; grid-template-columns: 1fr 1fr; padding: 0.9cqw; border-radius: 99px; background: #ebe6de; font-size: 3.4cqw; font-weight: 600; text-align: center; }
+.ac__seg span { padding: 1.9cqw 0; border-radius: 99px; color: #6d655c; }
+.ac__seg span:first-child { color: #1b1814; background: #fff; box-shadow: 0 0.3cqw 1cqw rgba(0, 0, 0, 0.08); }
+.ac__month { margin-top: 4.6cqw; font-size: 2.7cqw; font-weight: 500; color: #7b736a; }
+.ac__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.1cqw; margin: 1.6cqw 0 0; padding: 0; list-style: none; }
+.ac__days li { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2.1cqw; background: #f5f3f0; }
+.ac__days .is-gap { background: none; }
+.ac__days .is-miss { background: #ebebea; transition: background-color 0.5s ease var(--d, 0s); }
+/* a day with a call fills from the bottom, like a glass */
+.ac__days .is-call::before { content: ""; position: absolute; inset: 0; background: #0b8a66; transform-origin: 50% 100%; transition: transform 0.7s var(--ease) var(--d, 0s); }
+.scr--act.is-from .ac__days .is-call::before { transform: scaleY(0); transition: none; }
+.scr--act.is-from .ac__days .is-miss { background: #f5f3f0; transition: none; }
+.ac__head { position: absolute; left: 6cqw; right: 6cqw; display: flex; justify-content: space-between; font-size: 3.7cqw; font-weight: 600; }
+.ac__head--calls { top: 135cqw; }
+.ac__head--level { top: 185.5cqw; }
+.ac__head span { font-weight: 400; color: #7b736a; }
+.ac__calls { position: absolute; top: 142.5cqw; left: 5.1cqw; display: flex; gap: 2.6cqw; margin: 0; padding: 0; list-style: none; }
+.ac__calls li { flex: none; width: 32.1cqw; height: 37.6cqw; padding: 3.4cqw; border-radius: 4.7cqw; background: #fff; transition: transform 0.8s var(--ease) var(--d, 0s), opacity 0.5s ease var(--d, 0s); }
+.ac__calls li:nth-child(2) { --d: 0.12s; }
+.ac__calls li:nth-child(3) { --d: 0.24s; }
+.scr--act.is-from .ac__calls li { transform: translateX(60cqw); opacity: 0; transition: none; }
+.ac__calls b { display: grid; justify-items: center; width: 11.5cqw; padding: 1.4cqw 0 1cqw; border-radius: 2.2cqw; background: #1b1814; color: #fff; font-size: 2.3cqw; font-weight: 700; line-height: 1; }
+.ac__calls b span { font-size: 4.7cqw; font-weight: 600; margin-top: 0.4cqw; }
+.ac__calls p { margin-top: 3.2cqw; padding-top: 3.4cqw; border-top: 1px solid #e6e1d9; font-size: 3.2cqw; line-height: 1.45; }
+.ac__calls em, .ac__calls p span { display: block; font-style: normal; }
+.ac__calls em { color: #0b8a66; }
+.ac__tiles { position: absolute; top: 193.5cqw; left: 5.1cqw; right: 5.1cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw; }
+.ac__tiles > div { position: relative; height: 40cqw; border-radius: 4.7cqw; background: #fff; }
+/* the level: a glass ball that fills like a liquid */
+.ac__ball i { position: absolute; top: 5cqw; left: 50%; width: 22cqw; height: 22cqw; margin-left: -11cqw; overflow: hidden; border-radius: 50%; background: #f1efeb; box-shadow: inset 0 0 0 0.4cqw #e4e0d9; }
+.ac__ball i::before { content: ""; position: absolute; inset: 0; top: 52%; background: #5fb89a; border-radius: 50% 50% 0 0 / 1.4cqw 1.4cqw 0 0; transition: transform 1.4s var(--ease) 1.2s; }
+.scr--act.is-from .ac__ball i::before { transform: translateY(100%); transition: none; }
+/* the skills: a small cloud of dots */
+.ac__tiles .ac__cloud { background-image:
+  radial-gradient(circle at 34% 30%, #0b8a66 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 52% 22%, #f5cc5e 1.3cqw, transparent 1.4cqw),
+  radial-gradient(circle at 62% 38%, #0b8a66 1.6cqw, transparent 1.7cqw), radial-gradient(circle at 44% 46%, #d9d3ca 1.2cqw, transparent 1.3cqw),
+  radial-gradient(circle at 28% 52%, #f5cc5e 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 70% 56%, #0b8a66 1.2cqw, transparent 1.3cqw),
+  radial-gradient(circle at 56% 62%, #f5cc5e 1.5cqw, transparent 1.6cqw), radial-gradient(circle at 40% 70%, #0b8a66 1.3cqw, transparent 1.4cqw),
+  radial-gradient(circle at 74% 26%, #d9d3ca 1.1cqw, transparent 1.2cqw), radial-gradient(circle at 22% 34%, #d9d3ca 1cqw, transparent 1.1cqw); }
 
 /* Fit: the half-circle level gauge on the left, A1 to B2 highlighted, and the words on the right */
 .fit { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
@@ -2165,6 +2256,6 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .wl, .wl::backdrop, .site-head, .menu, .menu-scrim, .menu__col li, .menu__card img { transition: none !important; }
   .js .zoom { height: auto; --q: 1; --c: 1; }
   .js .zoom__stage { position: relative; }
-  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .apps__hint, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
+  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .apps__hint, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .scr, .cl__roll, .ac__days li, .ac__days li::before, .ac__calls li, .ac__ball i::before, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
   .btn:hover, .app:hover .app__icon, .card:hover .photo img { transform: none; }
 }

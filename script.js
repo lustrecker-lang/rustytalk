@@ -172,7 +172,9 @@
   /* Features: one item open at a time, its photo on the right. Moves on by itself every
      few seconds while on screen, until the visitor picks one. */
   var fItems = document.querySelectorAll('.fi');
-  var fPics = document.querySelectorAll('.feats__media img, .feats__shot img');
+  var fPics = document.querySelectorAll('.feats__media img');
+  /* how long each one stays: the call is a whole little conversation (phones.js) */
+  var fStay = [15200, 6000, 8000];
   if (fItems.length) {
     var fNow = 0, fTimer = null, fPicked = false, fSeen = false;
     var showFeat = function (i) {
@@ -182,11 +184,12 @@
         li.querySelector('.fi__head').setAttribute('aria-expanded', k === i ? 'true' : 'false');
       });
       fPics.forEach(function (img) { img.classList.toggle('is-on', Number(img.getAttribute('data-i')) === i); });
+      if (window.RustyPhones) window.RustyPhones.show(i);
     };
-    var stopFeat = function () { clearInterval(fTimer); fTimer = null; };
+    var stopFeat = function () { clearTimeout(fTimer); fTimer = null; };
     var runFeat = function () {
       if (fTimer || fPicked || reduce || !fSeen) return;
-      fTimer = setInterval(function () { showFeat((fNow + 1) % fItems.length); }, 5000);
+      fTimer = setTimeout(function () { fTimer = null; showFeat((fNow + 1) % fItems.length); runFeat(); }, fStay[fNow] || 6000);
     };
     fItems.forEach(function (li, i) {
       li.querySelector('.fi__head').addEventListener('click', function () { fPicked = true; stopFeat(); showFeat(i); });
@@ -390,7 +393,7 @@
           '<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required placeholder="you@example.com"></label>' +
           '<div class="form__row">' +
             '<label class="field"><span>Language you want</span><span class="field__select"><select name="language" required>' +
-              '<option value="Russian">Russian</option><option value="German">German</option><option value="Mandarin">Mandarin</option><option value="other">Another language</option>' +
+              '<option value="Russian">Russian</option><option value="German">German</option><option value="Mandarin">Mandarin</option><option value="French">French</option><option value="other">Another language</option>' +
             '</select></span></label>' +
             '<label class="field"><span>Your phone</span><span class="field__select"><select name="phone" required>' +
               '<option value="">Choose one</option><option value="iPhone">iPhone</option><option value="Android">Android</option>' +

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rusty · A teacher who calls you, so you finally speak</title>
-  <meta name="description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
+  <meta name="description" content="Practise speaking Russian, German, Mandarin or French out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
   <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#f6f2eb">
   <meta property="og:title" content="Rusty · A teacher who calls you, so you finally speak">
-  <meta property="og:description" content="Practise speaking Russian, German or Mandarin out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
+  <meta property="og:description" content="Practise speaking Russian, German, Mandarin or French out loud. Rusty calls you, gets to know you and talks at your level, A1 to B2. Ten minutes a day, free. For iPhone.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://rusty.talk/">
   <meta property="og:url" content="https://rusty.talk/">
@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270127">
+  <link rel="stylesheet" href="styles.css?v=20270128">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -48,9 +48,7 @@
       </a>
       <nav class="site-head__links" aria-label="Main">
         <a href="how.html">How it works</a>
-        <a href="moments.html">Where you’ll use it</a>
-        <a href="#languages">Languages</a>
-        <a href="#pricing">Pricing</a>
+        <a href="languages.html">Languages &amp; pricing</a>
       </nav>
       <div class="site-head__end">
         <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
@@ -69,9 +67,7 @@
             <p class="menu__label">Rusty</p>
             <ul>
               <li><a href="how.html">How it works</a></li>
-              <li><a href="moments.html">Where you’ll use it</a></li>
-              <li><a href="#languages">Languages</a></li>
-              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="languages.html">Languages &amp; pricing</a></li>
             </ul>
           </div>
           <div class="menu__col">
@@ -112,7 +108,7 @@
       <div class="hero__inner">
         <div class="hero__copy">
           <h1>You know the words.<br>You’re just <img class="wordmark" src="rustywordmark.svg" alt="Rusty" width="895" height="339">.</h1>
-          <p class="sub">Rusty is a teacher who calls you, gets to know you, and talks with you out loud, at your level. In Russian, German or Mandarin.</p>
+          <p class="sub">Rusty is a teacher who calls you, gets to know you, and talks with you out loud, at your level. In Russian, German, Mandarin or French.</p>
           <a class="btn btn--light btn--lg" id="hero-cta" href="#waitlist">Join the waiting list</a>
         </div>
         <a class="hero__scroll" href="#stories">Scroll down</a>
@@ -269,11 +265,46 @@
           <img src="photos/wood-wall-checking-phone-01.jpg" alt="A woman looks down at her phone as it rings." style="object-position: 60% 30%" data-i="1" loading="lazy">
           <img src="photos/checking-app-by-window.jpg" alt="A woman by a window looks at her phone." style="object-position: 62% 40%" data-i="2" loading="lazy">
         </div>
+        <!-- The phone: three screens of the app, drawn here so they move (phones.js). The call talks, the phone rings and
+             buzzes, Activity fills in. Without JavaScript each one stands still in its finished state. -->
         <div class="shot feats__shot">
-          <div class="shot__screen">
-            <img class="is-on" src="screens/call.jpg?v=4" alt="Rusty during a call, with the word “утром”, in the morning." width="644" height="1400" data-i="0" loading="lazy">
-            <img src="screens/ringing.jpg?v=1" alt="An iPhone ringing: an incoming call from Rusty, with Decline and Accept." width="644" height="1400" data-i="1" loading="lazy">
-            <img src="screens/activity.jpg?v=3" alt="Rusty’s Activity screen: the days with a call in green, and the last calls with what each one added, like “+5 words”." width="644" height="1400" data-i="2" loading="lazy">
+          <div class="shot__screen scrs">
+            <div class="scr scr--call is-on" data-i="0" role="img" aria-label="Rusty during a call: the teacher’s mouth talks, and the word “Pilze”, mushrooms, comes up on the screen.">
+              <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
+              <span class="cl__time">1:34</span>
+              <div class="cl__mouth"><svg aria-hidden="true"></svg></div>
+              <p class="cl__name">Your teacher</p>
+              <p class="cl__word"><span class="cl__roll"><span><b lang="de">Pilze</b><i>·</i>mushrooms</span><span><b lang="de">lecker</b><i>·</i>delicious</span></span></p>
+              <div class="cl__btns" aria-hidden="true">
+                <i><svg viewBox="0 0 24 24"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7.2L7.5 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 9h10M7 12.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i>
+                <i class="cl__end"><svg viewBox="0 0 24 24"><path d="M12 9c3.3 0 6.5.9 8.6 2.6.6.5.8 1.3.5 2l-.9 2c-.3.7-1.1 1-1.8.8l-3-1c-.6-.2-1-.8-1-1.4v-1.6a13 13 0 0 0-4.8 0V14c0 .6-.4 1.2-1 1.4l-3 1c-.7.2-1.5-.1-1.8-.8l-.9-2c-.3-.7-.1-1.5.5-2C5.5 9.9 8.7 9 12 9z" fill="currentColor"/></svg></i>
+                <i><svg viewBox="0 0 24 24"><path d="M3.5 9.5h3.2L11.5 5v14l-4.8-4.5H3.5z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>
+              </div>
+            </div>
+            <div class="scr scr--ring" data-i="1">
+              <img src="screens/ringing.jpg?v=1" alt="An iPhone ringing: an incoming call from Rusty, with Decline and Accept." width="644" height="1400" loading="lazy">
+            </div>
+            <div class="scr scr--act" data-i="2" role="img" aria-label="Rusty’s Activity page: December, the days with a call filling in green one after another, and the last calls with what each one added, like “+5 words”.">
+              <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
+              <span class="ac__back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="ac__title">Activity</p>
+              <div class="ac__card">
+                <p class="ac__seg"><span>Month</span><span>Year</span></p>
+                <p class="ac__month">December 2026</p>
+                <ol class="ac__days"><li class="is-gap"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-miss"></li><li class="is-miss"></li><li class="is-miss"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+              </div>
+              <p class="ac__head ac__head--calls">Recent activity<span>See all</span></p>
+              <ul class="ac__calls">
+                <li><b>DEC<span>17</span></b><p>8:24 minutes<em>+5 words</em></p></li>
+                <li><b>DEC<span>16</span></b><p>6:09 minutes<span>+5 words</span></p></li>
+                <li><b>DEC<span>15</span></b><p>6:55 minutes<span>+2 skills</span></p></li>
+              </ul>
+              <p class="ac__head ac__head--level">Level</p>
+              <div class="ac__tiles">
+                <div class="ac__ball"><i></i></div>
+                <div class="ac__cloud"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -344,6 +375,10 @@
         <li><a class="lang" href="#waitlist" data-language="Mandarin">
           <span class="lang__flag" data-flag="art/flag-mandarin.svg"><img src="art/flag-mandarin.svg" alt="" width="256" height="256" loading="lazy"></span>
           <span class="lang__name"><span class="lang__roll"><span>Mandarin</span><span lang="zh" aria-hidden="true">你好！</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="French">
+          <span class="lang__flag" data-flag="art/flag-french.svg"><img src="art/flag-french.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>French</span><span lang="fr" aria-hidden="true">Bonjour&#8239;!</span></span></span>
         </a></li>
       </ul>
       <p class="langs__next reveal">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
@@ -507,46 +542,6 @@
       </div>
     </section>
 
-    <!-- One photo, one thought. The places themselves are on moments.html. -->
-    <section class="closing ten" id="moments" aria-labelledby="moments-title">
-      <div class="closing__media">
-        <img class="is-on" src="photos/running-trail-wide.jpg" alt="A woman runs along a dry, sunny trail." style="--at: 46% 50%; --at-phone: 51% 50%" loading="lazy">
-        <img src="photos/coastal-suv-side-view.jpg" alt="A woman drives along the coast, talking." style="--at: 50% 40%; --at-phone: 38% 50%" loading="lazy">
-        <img src="photos/commuting-train-wide.jpg" alt="A woman with earbuds talks on the train." style="--at: 50% 44%; --at-phone: 40% 50%" loading="lazy">
-        <img src="photos/table-voice-home.jpg" alt="A woman at her table at home talks into her phone." style="--at: 50% 30%; --at-phone: 47% 50%" loading="lazy">
-      </div>
-      <div class="ten__copy reveal">
-        <h2 id="moments-title">Ten minutes a day.<br><span class="scribble">Out loud.<svg viewBox="0 0 300 20" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13C58 5 118 4 168 9s88 7 127-3"/></svg></span></h2>
-        <p class="ten__where"><span class="is-on">On a run,</span> <span>in the car,</span> <span>on the train,</span> <span>at the kitchen table.</span> All it takes is ten minutes and your voice.</p>
-        <a class="more" href="moments.html">Where you’ll use it</a>
-      </div>
-    </section>
-
-    <!-- Pricing: free every day, and minutes to buy when you want more (no subscription) -->
-    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
-      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Add minutes when you want to talk more.</p>
-      <div class="plans glass reveal" style="--i:2">
-        <table>
-          <caption class="visually-hidden">Free, and with minutes you buy</caption>
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
-              <th scope="col" class="is-more"><span class="plan__name">With more minutes</span><span class="plan__price"><small>from </small>$3.99</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
-            <tr><th scope="row">Minutes on top</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min<small>never expire</small></td></tr>
-            <tr><th scope="row">Keep a call going</th><td><span class="no" aria-label="Not included">–</span></td><td>Up to 30 min</td></tr>
-            <tr><th scope="row">Rusty calls you</th><td>1 a day</td><td>1 a day</td></tr>
-            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- A few questions; the rest are on about.html -->
     <section class="sect faq" id="questions" aria-labelledby="faq-title">
       <h2 id="faq-title" class="reveal">Good to know</h2>
@@ -554,6 +549,10 @@
           <details open>
             <summary>Is Rusty a real person?</summary>
             <p>No. Rusty is software. It calls you, talks with you out loud and remembers what you told it, but there’s nobody on the other end.</p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>Ten minutes of calls a day are free. Want more? Add minutes from $3.99: they never expire, and there’s no subscription. <a href="languages.html#pricing">See the prices</a></p>
           </details>
           <details>
             <summary>What if I miss a day?</summary>
@@ -601,9 +600,7 @@
           <p class="site-foot__label">Rusty</p>
           <ul>
             <li><a href="how.html">How it works</a></li>
-            <li><a href="moments.html">Where you’ll use it</a></li>
-            <li><a href="#languages">Languages</a></li>
-            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="languages.html">Languages &amp; pricing</a></li>
             <li><a href="#waitlist">Waiting list</a></li>
           </ul>
         </div>
@@ -645,9 +642,10 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270127"></script>
+  <script src="script.js?v=20270128"></script>
   <script src="mouth.js?v=20270125"></script>
-  <script src="try.js?v=20270125"></script>
+  <script src="try.js?v=20270128"></script>
+  <script src="phones.js?v=20270128"></script>
   <script src="voices.js?v=20270125" defer></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="195 196 634 634" width="512" height="512">
+  <defs>
+    <clipPath id="flag-silhouette">
+      <path d="M 252 376 C 252 358, 265 350.5, 284 344 C 360 318, 440 318, 512 342 C 584 366, 664 366, 740 340 C 759 333.5, 772 354, 772 372 L 772 650 C 772 668, 759 675.5, 740 682 C 664 708, 584 708, 512 684 C 440 660, 360 660, 284 686 C 265 692.5, 252 672, 252 654 Z" />
+    </clipPath>
+    <clipPath id="fold-region">
+      <path d="M 532 300 C 512 430, 522 580, 502 730 L 795 730 L 795 300 Z" />
+    </clipPath>
+  </defs>
+
+  <g id="french-flag" clip-path="url(#flag-silhouette)">
+    <g id="flag-main-stripes">
+      <path id="stripe-blue" fill="#3F5F9E" d="M 230 300 L 426 300 L 426 730 L 230 730 Z" />
+      <path id="stripe-white" fill="#F7F3E9" d="M 425 300 L 599 300 L 599 730 L 425 730 Z" />
+      <path id="stripe-red" fill="#CA564B" d="M 598 300 L 795 300 L 795 730 L 598 730 Z" />
+    </g>
+
+    <g id="flag-fold-depth" clip-path="url(#fold-region)">
+      <path id="stripe-white-dark" fill="#E6DDC9" d="M 425 300 L 599 300 L 599 730 L 425 730 Z" />
+      <path id="stripe-red-dark" fill="#B0443A" d="M 598 300 L 795 300 L 795 730 L 598 730 Z" />
+    </g>
+  </g>
+</svg>

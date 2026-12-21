@@ -47,7 +47,7 @@
   }
   function tell(words) { status.textContent = words; }
 
-  var LANG = { German: 'de', Russian: 'ru', Mandarin: 'zh' };
+  var LANG = { German: 'de', Russian: 'ru', Mandarin: 'zh', French: 'fr' };
   /* What's to be pressed: the hang-up button, or the way on */
   function offer(onward, more) {
     button.hidden = onward || more; join.hidden = !onward; again.hidden = !more;

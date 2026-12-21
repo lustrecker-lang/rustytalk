@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Languages and pricing · Rusty</title>
+  <meta name="description" content="Practise speaking Russian, German, Mandarin or French out loud with Rusty, from A1 to B2. Ten minutes a day are free; buy more minutes when you want them, no subscription.">
+  <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta property="og:title" content="Languages and pricing · Rusty">
+  <meta property="og:description" content="Practise speaking Russian, German, Mandarin or French out loud with Rusty, from A1 to B2. Ten minutes a day are free; buy more minutes when you want them, no subscription.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rusty.talk/languages.html">
+  <meta property="og:url" content="https://rusty.talk/languages.html">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
+  <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=20270128">
+  <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      if (/[?&]font=system/.test(location.search)) document.documentElement.classList.add('font-system');
+    })();
+  </script>
+</head>
+<body>
+
+
+  <header class="site-head" id="site-head">
+    <div class="site-head__bar">
+      <a class="brand" href="index.html#top" aria-label="Rusty, home">
+        <img src="rusty_appicon.png?v=2" alt="" width="34" height="34">
+        <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
+      </a>
+      <nav class="site-head__links" aria-label="Main">
+        <a href="how.html">How it works</a>
+        <a href="languages.html">Languages &amp; pricing</a>
+      </nav>
+      <div class="site-head__end">
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The menu: drops down from the bar, over a blurred page -->
+    <div class="menu" id="menu" inert>
+      <div class="menu__main">
+        <div class="menu__cols">
+          <div class="menu__col">
+            <p class="menu__label">Rusty</p>
+            <ul>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="languages.html">Languages &amp; pricing</a></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <p class="menu__label">Company</p>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
+              <li><a href="affiliates.html">Affiliates</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__foot">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@rusty.talk">support@rusty.talk</a>
+          <span>Invite-only for now</span>
+        </div>
+      </div>
+      <a class="menu__card" href="#waitlist">
+        <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
+        <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="page lp">
+
+    <section class="phero">
+      <div class="phero__media"><img src="photos/packing-suitcase.jpg" alt="Someone packing a suitcase for a trip." style="object-position: 50% 45%" fetchpriority="high"></div>
+      <div class="phero__copy">
+        <h1>Languages<br>and pricing</h1>
+        <p>Four languages, from A1 to B2. Ten minutes a day are free in all of them.</p>
+      </div>
+    </section>
+
+    <!-- The languages, with the flags that wave and say hello (script.js). To add one: copy an <li> and put its flag in
+         art/ (plain paths, no transforms). -->
+    <section class="langs" id="languages" aria-labelledby="langs-title">
+      <div class="langs__pick">
+      <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
+      <ul class="langs__grid" data-stagger>
+        <li><a class="lang" href="#waitlist" data-language="Russian">
+          <span class="lang__flag" data-flag="art/flag-russian.svg"><img src="art/flag-russian.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>Russian</span><span lang="ru" aria-hidden="true">Привет!</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="German">
+          <span class="lang__flag" data-flag="art/flag-german.svg"><img src="art/flag-german.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>German</span><span lang="de" aria-hidden="true">Hallo!</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="Mandarin">
+          <span class="lang__flag" data-flag="art/flag-mandarin.svg"><img src="art/flag-mandarin.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>Mandarin</span><span lang="zh" aria-hidden="true">你好！</span></span></span>
+        </a></li>
+        <li><a class="lang" href="#waitlist" data-language="French">
+          <span class="lang__flag" data-flag="art/flag-french.svg"><img src="art/flag-french.svg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="lang__name"><span class="lang__roll"><span>French</span><span lang="fr" aria-hidden="true">Bonjour&#8239;!</span></span></span>
+        </a></li>
+      </ul>
+      <p class="langs__next reveal">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
+      </div>
+    </section>
+
+    <!-- What's the same in every language. Facts only. -->
+    <section class="sect same" aria-labelledby="same-title">
+      <h2 id="same-title" class="reveal">In every language</h2>
+      <ul class="same__list reveal" style="--i:1">
+        <li><h3>A1 to B2</h3><p>From your first sentences to talking at ease.</p></li>
+        <li><h3>A man or a woman</h3><p>You pick your teacher’s voice, and give them a name.</p></li>
+        <li><h3>Its own skills</h3><p>Each language has its own map. <a href="how.html#skills">See the maps</a></p></li>
+      </ul>
+    </section>
+
+    <!-- Pricing: free every day, and minutes to buy when you want more (no subscription). Prices as in the App Store. -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="reveal">Free to talk, every day.</h2>
+      <p class="lede reveal" style="--i:1">Ten minutes a day cost nothing. Add minutes when you want to talk more.</p>
+      <div class="plans glass reveal" style="--i:2">
+        <table>
+          <caption class="visually-hidden">Free, and with minutes you buy</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan__name">Free</span><span class="plan__price">$0</span></th>
+              <th scope="col" class="is-more"><span class="plan__name">With more minutes</span><span class="plan__price"><small>from </small>$3.99</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Calls, every day</th><td>10 min</td><td>10 min</td></tr>
+            <tr><th scope="row">Minutes on top</th><td><span class="no" aria-label="Not included">–</span></td><td>30, 60 or 120 min<small>never expire</small></td></tr>
+            <tr><th scope="row">Keep a call going</th><td><span class="no" aria-label="Not included">–</span></td><td>Up to 30 min</td></tr>
+            <tr><th scope="row">Rusty calls you</th><td>1 a day</td><td>1 a day</td></tr>
+            <tr><th scope="row">Your level, words and progress</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="packs reveal" style="--i:3" aria-label="Minutes you can buy">
+        <li><strong>30 min</strong><span>$3.99</span></li>
+        <li><strong>60 min</strong><span>$6.99</span></li>
+        <li><strong>120 min</strong><span>$12.99</span></li>
+      </ul>
+    </section>
+
+    <section class="sect faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="reveal">Questions about pricing</h2>
+      <div class="faq__list reveal" style="--i:1">
+          <details open>
+            <summary>Is there a subscription?</summary>
+            <p>No. The ten minutes a day are free, and minutes you buy are paid once, in the app.</p>
+          </details>
+          <details>
+            <summary>When do the free minutes come back?</summary>
+            <p>Every day at midnight, your time. Minutes you didn’t use that day don’t carry over.</p>
+          </details>
+          <details>
+            <summary>Do bought minutes expire?</summary>
+            <p>No. They wait until the day’s free minutes are used up.</p>
+          </details>
+          <details>
+            <summary>How does a call keep going?</summary>
+            <p>Near the end of a call, Rusty asks if you’d like to keep going. Say yes, and the call goes on with your bought minutes, up to 30 minutes a call.</p>
+          </details>
+          <details>
+            <summary>What about the first calls?</summary>
+            <p>Your first two calls find your level. They’re free, up to 9 minutes each, and don’t use the day’s ten.</p>
+          </details>
+      </div>
+    </section>
+
+    <section class="sect join" aria-labelledby="join-title">
+      <h2 id="join-title" class="reveal">Ready to start speaking?</h2>
+      <div class="join__actions reveal" style="--i:1">
+        <a class="btn btn--lg" href="#waitlist">Join the waiting list</a>
+        <a href="how.html">See how it works</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a class="foot-card" href="#waitlist">
+        <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+
+      <div class="site-foot__cols" data-stagger>
+        <div>
+          <p class="site-foot__label">Rusty</p>
+          <ul>
+            <li><a href="how.html">How it works</a></li>
+            <li><a href="languages.html" aria-current="page">Languages &amp; pricing</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Company</p>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
+            <li><a href="affiliates.html">Affiliates</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
+            <li><a href="https://www.youtube.com/@rustytalk" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Legal</p>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-foot__bar">
+        <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js?v=20270128"></script>
+</body>
+</html>
