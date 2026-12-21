@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For teachers · Rusty</title>
+  <meta name="description" content="Rusty keeps your students talking between lessons. A page for teachers is in the making: your class, each student’s level and words, and calls that follow your lessons.">
+  <link rel="preload" href="fonts/allo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f6f2eb">
+  <meta property="og:title" content="For teachers · Rusty">
+  <meta property="og:description" content="Rusty keeps your students talking between lessons. A page for teachers is in the making: your class, each student’s level and words, and calls that follow your lessons.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rusty.talk/teachers.html">
+  <meta property="og:url" content="https://rusty.talk/teachers.html">
+  <meta property="og:site_name" content="Rusty">
+  <meta property="og:image" content="https://rusty.talk/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="You know the words. You’re just Rusty.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
+  <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
+  <link rel="stylesheet" href="styles.css?v=20270133">
+  <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+      if (/[?&]font=system/.test(location.search)) document.documentElement.classList.add('font-system');
+    })();
+  </script>
+</head>
+<body>
+
+
+  <header class="site-head" id="site-head">
+    <div class="site-head__bar">
+      <a class="brand" href="index.html#top" aria-label="Rusty, home">
+        <img src="rusty_appicon.png?v=2" alt="" width="34" height="34">
+        <img class="brand__word" src="rustywordmark.svg" alt="" width="895" height="339">
+      </a>
+      <nav class="site-head__links" aria-label="Main">
+        <a href="how.html">How it works</a>
+        <a href="languages.html">Languages &amp; pricing</a>
+      </nav>
+      <div class="site-head__end">
+        <a class="btn btn--small site-head__store" href="#waitlist">Join the list</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+          <span class="menu-btn__open">Menu</span><span class="menu-btn__close">Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- The menu: drops down from the bar, over a blurred page -->
+    <div class="menu" id="menu" inert>
+      <div class="menu__main">
+        <div class="menu__cols">
+          <div class="menu__col">
+            <p class="menu__label">Rusty</p>
+            <ul>
+              <li><a href="how.html">How it works</a></li>
+              <li><a href="languages.html">Languages &amp; pricing</a></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <p class="menu__label">Company</p>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="experts.html">Language experts</a></li>
+              <li><a href="teachers.html">For teachers</a></li>
+              <li><a href="creators.html">For creators</a></li>
+              <li><a href="about.html#contact">Contact us</a></li>
+              <li><a href="privacy.html">Privacy</a></li>
+              <li><a href="terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="menu__foot">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:support@rusty.talk">support@rusty.talk</a>
+          <span>Invite-only for now</span>
+        </div>
+      </div>
+      <a class="menu__card" href="#waitlist">
+        <img src="photos/walking-waterfront-voice-01.jpg" alt="" loading="lazy">
+        <span class="menu__cardtext">Ten minutes a day.<br>Out loud.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+    </div>
+    <div class="menu-scrim" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="page">
+
+    <section class="phero">
+      <div class="phero__media"><img src="photos/one-on-one-table-wide.jpg" alt="A teacher and her student talk across a wooden table." fetchpriority="high"></div>
+      <div class="phero__copy">
+        <h1>Know what your students<br>did between lessons.</h1>
+        <p>Rusty keeps your students talking on the days you don’t see them. A page for teachers is in the making.</p>
+        <div class="phero__actions"><a class="btn btn--light" href="#apply">Put your name down</a></div>
+      </div>
+    </section>
+
+    <!-- What the teacher side is meant to be. None of it is built yet: say "in the making", and no price or date. -->
+    <section class="sect" aria-labelledby="what-title">
+      <h2 id="what-title" class="reveal">What we’re building for teachers</h2>
+      <ul class="cards cards--3" data-stagger>
+        <li class="glass"><h3>Your class in Rusty</h3><p>You invite your students with one code. They keep calling Rusty in their own app.</p></li>
+        <li class="glass"><h3>Each student, before the lesson</h3><p>Their level, the words they’ve used, the days they talked, and what keeps slipping. Students choose what you see.</p></li>
+        <li class="glass"><h3>Calls that follow your lessons</h3><p>You tell Rusty what the class covered. That week’s calls practise it.</p></li>
+      </ul>
+    </section>
+
+    <section class="sect duo" aria-labelledby="how-title">
+      <div class="duo__media reveal reveal--scale"><img src="photos/one-on-one-smiling-closeup.jpg" alt="A teacher smiles while her student speaks." loading="lazy"></div>
+      <div>
+        <h2 id="how-title" class="reveal">How to take part</h2>
+        <ol class="points" data-stagger>
+          <li><h3>Put your name down</h3><p>Tell us what you teach and who learns with you. It takes two minutes.</p></li>
+          <li><h3>We ask how you teach</h3><p>What you’d want to see about a student, and what you wouldn’t.</p></li>
+          <li><h3>You try it first</h3><p>The first teachers use it with their own students, and tell us what’s missing.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2 class="reveal">Rusty doesn’t replace lessons. It fills the days between them.</h2>
+      <p class="reveal" style="--i:1">The explaining stays with you. Rusty is where your students say it out loud, at levels A1 to B2, in Russian, German, Mandarin and French.</p>
+    </section>
+
+    <section class="sect ask" id="apply" aria-labelledby="apply-title">
+      <div>
+        <h2 id="apply-title" class="reveal">Put your name down</h2>
+        <p class="lede reveal" style="--i:1">Tutors, teachers and whole schools. We’ll write to you when there’s something to try.</p>
+      </div>
+      <form class="form glass reveal" style="--i:1" data-lead="affiliate" novalidate>
+        <div class="form__body">
+          <div class="form__row">
+            <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>What do you do?</span>
+              <span class="field__select"><select name="role" required>
+                <option value="Tutor">Tutor</option>
+                <option value="Teacher at a school">Teacher at a school</option>
+                <option value="Language school">Language school</option>
+                <option value="Something else">Something else</option>
+              </select></span>
+            </label>
+            <label class="field"><span>Languages you teach</span><input type="text" name="languages" maxlength="120" placeholder="Russian, German…"></label>
+          </div>
+          <label class="field"><span>Where can we see your work? <small>Optional</small></span><input type="text" name="link" inputmode="url" autocapitalize="none" maxlength="300" placeholder="A website or profile"></label>
+          <label class="field"><span>Who learns with you? <small>Optional</small></span><textarea name="message" maxlength="4000" placeholder="How many students, at what level, and what you’d want to see about them."></textarea></label>
+          <label class="form__hp" aria-hidden="true">Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
+          <div class="form__foot">
+            <p class="form__note">We’ll only use this to write to you about this. <a href="privacy.html">Privacy policy</a></p>
+            <button class="btn" type="submit">Send</button>
+          </div>
+          <p class="form__error" role="alert" hidden></p>
+        </div>
+        <div class="form__done" tabindex="-1"><h3>Thank you. We’ve got it.</h3><p>We’ll write to you when there’s something to try.</p></div>
+      </form>
+    </section>
+
+    <section class="sect faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="reveal">Good to know</h2>
+      <div class="faq__list reveal" style="--i:1">
+          <details open>
+            <summary>Can I use it today?</summary>
+            <p>Not yet. The page for teachers is in the making, and there’s no date. Your students can already use Rusty by themselves, once they’re in.</p>
+          </details>
+          <details>
+            <summary>What will it cost?</summary>
+            <p>That isn’t decided. Putting your name down costs nothing and commits you to nothing; you’ll get the terms in writing first.</p>
+          </details>
+          <details>
+            <summary>We’re a school. Is this for us?</summary>
+            <p>Yes. Choose “Language school” in the form and tell us how many classes and teachers you have.</p>
+          </details>
+          <details>
+            <summary>Which students is Rusty right for?</summary>
+            <p>Students who already have some words and need speaking time, roughly levels A1 to B2. Rusty isn’t for complete beginners.</p>
+          </details>
+          <details>
+            <summary>What do my students need?</summary>
+            <p>An iPhone. Rusty is invite-only for now, so places are limited.</p>
+          </details>
+          <details>
+            <summary>You make videos or run a community?</summary>
+            <p>Then the <a href="creators.html">page for creators</a> is yours.</p>
+          </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a class="foot-card" href="#waitlist">
+        <img src="photos/outdoor-earbud-profile.jpg" alt="" loading="lazy">
+        <span class="foot-card__text">Rusty is<br>one call away.</span>
+        <span class="btn btn--light btn--small">Join the waiting list</span>
+      </a>
+
+      <div class="site-foot__cols" data-stagger>
+        <div>
+          <p class="site-foot__label">Rusty</p>
+          <ul>
+            <li><a href="how.html">How it works</a></li>
+            <li><a href="languages.html">Languages &amp; pricing</a></li>
+            <li><a href="#waitlist">Waiting list</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Company</p>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="experts.html">Language experts</a></li>
+            <li><a href="teachers.html" aria-current="page">For teachers</a></li>
+            <li><a href="creators.html">For creators</a></li>
+            <li><a href="about.html#contact">Contact us</a></li>
+            <li><a href="https://www.youtube.com/@rustytalk" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-foot__label">Legal</p>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-foot__bar">
+        <p>© 2026 Rusty · Flying Whale Technologies FZC, Ajman, UAE</p>
+        <p class="site-foot__note">Rusty is software, not a person. It’s for speaking practice, not official exams or certificates.</p>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="site-foot__word reveal" aria-hidden="true"><img src="rustywordmark.svg" alt="" width="895" height="339" loading="lazy"></div>
+  </footer>
+
+  <script src="script.js?v=20270130"></script>
+</body>
+</html>
