@@ -174,7 +174,7 @@
   var fItems = document.querySelectorAll('.fi');
   var fPics = document.querySelectorAll('.feats__media img');
   /* how long each one stays: the call is a whole little conversation (phones.js) */
-  var fStay = [15200, 6000, 8000];
+  var fStay = [20400, 6000, 8000];
   if (fItems.length) {
     var fNow = 0, fTimer = null, fPicked = false, fSeen = false;
     var showFeat = function (i) {

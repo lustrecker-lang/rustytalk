@@ -1,7 +1,8 @@
 /* The phone in "One teacher. Many ways to keep talking." (index.html, .feats__shot): three screens of the app, alive.
    script.js says which one is on (RustyPhones.show), and how long each stays: the call needs the longest.
-   - The call: Rusty's mouth talks in turns with you (mouth.js draws it), the clock runs, and the word Rusty gave you
-     comes up under the name. The turns follow the old example call (call.js): a question, your answer, "Pilze!".
+   - The call: a call with Nadine, as the app shows it with captions on. Her mouth talks in turns with you (mouth.js
+     draws it), her words come up as she says them, the clock runs, and a word she gave you comes up under her name.
+     The captions are only hers, as in the app; while you talk, her mouth rests.
    - Rusty calls you: the phone buzzes softly, then rests (styles.css, "buzz").
    - Activity: the page pushes in, the days with a call fill up one after another, the last calls slide in, the level
      fills like a liquid.
@@ -15,10 +16,40 @@
 
   /* The call. Seconds into one round of the conversation; it starts again after LOOP. */
   var call = phone.querySelector('.scr--call');
-  var word = call.querySelector('.cl__word'), clock = call.querySelector('.cl__time');
-  var LOOP = 15.2;
-  var RUSTY = [[0.4, 2.7], [6.9, 9.7], [11.9, 13.6]];   /* when Rusty talks; in between, you do */
-  var WORDS = [[0, 'none'], [7.1, ''], [12.2, 'next']];  /* nothing yet, then "Pilze", then "lecker" */
+  var word = call.querySelector('.cl__word'), clock = call.querySelector('.cl__time'), cap = call.querySelector('.cl__cap');
+  var LOOP = 20.4;
+  /* what Nadine says and when; in between, you answer (about your weekend, then mushrooms, then a soup) */
+  var LINES = [
+    { from: 0.4, to: 3.9, say: 'Hallo! Schön, dich zu hören. Wie war dein Wochenende?' },
+    { from: 8.3, to: 11.1, say: 'Pilze! Und was hast du mit den Pilzen gekocht?' },
+    { from: 13.6, to: 16.9, say: 'Eine Pilzsuppe? Lecker! Kochst du oft für Freunde?' }
+  ];
+  var RUSTY = LINES.map(function (l) { return [l.from, l.to]; });
+  var WORDS = [[0, 'none'], [8.4, ''], [14.9, 'next']];  /* nothing yet, then "Pilze", then "lecker" */
+  var capAt = -2, capWords = [];
+  /* Her captions: the line she's on, each word as it's said; the last one stays while you answer */
+  var showCap = function (t) {
+    var k = -1;
+    LINES.forEach(function (l, i) { if (t >= l.from) k = i; });
+    if (k !== capAt) {
+      capAt = k;
+      cap.classList.toggle('is-none', k < 0);
+      if (k >= 0) {
+        var inner = document.createElement('span'); /* one block, so the words wrap like text */
+        cap.replaceChildren(inner);
+        capWords = LINES[k].say.split(' ').map(function (w, i) {
+          var span = document.createElement('span');
+          span.textContent = (i ? ' ' : '') + w;
+          span.className = 'is-ahead';
+          inner.appendChild(span);
+          return span;
+        });
+      }
+    }
+    if (k < 0) return;
+    var l = LINES[k], share = (t - l.from) / (l.to - l.from);
+    capWords.forEach(function (span, i) { span.classList.toggle('is-ahead', i / capWords.length > share - 0.04); });
+  };
   var open = window.RustyMouth ? window.RustyMouth.draw(call.querySelector('.cl__mouth svg')) : function () {};
   var raf = 0, start = 0, last = 0, mouth = 0, said = 94, wordAt = -1;
 
@@ -48,6 +79,7 @@
     mouth += (talking(t) - mouth) * 0.45;
     open(mouth);
     showWord(t);
+    showCap(t);
     var s = said + Math.floor((ms - start) / 1000);
     if (s !== last) { last = s; clock.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
     raf = requestAnimationFrame(tick);
@@ -56,7 +88,7 @@
   var callGo = function () {
     callStop();
     if (reduce) { open(0.4); return; }
-    start = performance.now(); wordAt = -1;
+    start = performance.now(); wordAt = -1; capAt = -2;
     raf = requestAnimationFrame(tick);
   };
 

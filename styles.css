@@ -1004,11 +1004,6 @@ html:not(.js) .pick { display: none; }
 .is-open .app[aria-expanded="false"] .app__icon { transform: scale(0.9); }
 .app[aria-expanded="true"] .app__icon { transform: translateY(-3px); }
 /* While nothing is open: what to do. It makes room when something opens. */
-.apps__hint { display: grid; grid-template-rows: 1fr; text-align: center; color: var(--muted); transition: grid-template-rows 0.5s var(--ease), opacity 0.4s ease 0.15s; }
-.apps__hint span { min-height: 0; overflow: hidden; }
-.apps__hint span::before { content: ""; display: block; height: clamp(18px, 2.4vw, 26px); }
-.is-open .apps__hint { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease), opacity 0.15s ease; }
-html:not(.js) .apps__hint { display: none; }
 
 /* Every panel sits in the same place, so nothing jumps: one leaves, then the next one comes */
 .withs { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease); }
@@ -1146,9 +1141,18 @@ html:not(.js) .scr:not(.is-on) { display: none; }
 .cl__word i { margin: 0 2.2cqw; font-style: normal; opacity: 0.6; }
 .cl__word.is-next .cl__roll { transform: translateY(-8cqw); }
 .cl__word.is-none .cl__roll { opacity: 0; }
+/* Captions, as the app draws them: what the teacher is saying, two lines at most, the newest words at the bottom and
+   the start fading out above; each word comes up as it's said */
+.cl__cap { position: absolute; top: 140cqw; inset-inline: 7.6cqw; display: flex; align-items: flex-end; justify-content: center; height: 13.4cqw; overflow: hidden; margin: 0; font-size: 4.8cqw; font-weight: 500; line-height: 6.7cqw; text-align: center; color: rgba(255, 255, 255, 0.9); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.4), #000); mask-image: linear-gradient(rgba(0, 0, 0, 0.4), #000); transition: opacity 0.3s ease; }
+.cl__cap > span { display: block; }
+.cl__cap span span { transition: opacity 0.2s ease-out; }
+.cl__cap span.is-ahead { opacity: 0; }
+.cl__cap.is-none { opacity: 0; }
 .cl__btns { position: absolute; top: 183cqw; inset-inline: 16cqw; display: flex; justify-content: space-between; align-items: center; }
 .cl__btns i { display: grid; place-items: center; width: 14cqw; height: 14cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.13); }
 .cl__btns svg { width: 47%; color: rgba(255, 255, 255, 0.85); }
+.cl__btns .cl__cc { background: rgba(255, 255, 255, 0.22); }
+.cl__btns .cl__cc svg { color: #fff; }
 .cl__btns .cl__end { width: 19.3cqw; height: 19.3cqw; background: #e6453d; }
 .cl__btns .cl__end svg { width: 46%; color: #fff; }
 
@@ -2258,6 +2262,6 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .wl, .wl::backdrop, .site-head, .menu, .menu-scrim, .menu__col li, .menu__card img { transition: none !important; }
   .js .zoom { height: auto; --q: 1; --c: 1; }
   .js .zoom__stage { position: relative; }
-  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .apps__hint, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .scr, .cl__roll, .ac__days li, .ac__days li::before, .ac__calls li, .ac__ball i::before, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
+  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .scr, .cl__roll, .ac__days li, .ac__days li::before, .ac__calls li, .ac__ball i::before, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
   .btn:hover, .app:hover .app__icon, .card:hover .photo img { transform: none; }
 }
