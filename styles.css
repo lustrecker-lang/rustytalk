@@ -1257,6 +1257,9 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
 /* White button, for use over photos */
 .btn--light { background: #fff; color: var(--night-2); box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.5); }
 .btn--light:hover { box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.55); }
+/* The second button on a photo: see-through glass, no stroke */
+.btn--glass { background: rgba(255, 255, 255, 0.16); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.btn--glass:hover { background: rgba(255, 255, 255, 0.24); }
 
 
 /* Hero: a full-screen photo that stays put. script.js sets --p from 0 to 1 as the page slides
@@ -1963,6 +1966,15 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
 /* Small glass cards in a row */
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(22px, 3vw, 36px); }
 .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* For teachers and creators: what you get, as a plain list with ticks, two columns */
+.get__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 5vw, 72px); margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
+.get__list li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--hair); }
+.get__list svg { width: 22px; height: 22px; margin-top: 3px; color: var(--green); }
+.get__list h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+.get__list p { margin-top: 0.3rem; color: var(--muted); }
+.get__list--plain li { grid-template-columns: 1fr; }
+.get__after { margin-top: 1.4rem; color: var(--muted); }
+@media (max-width: 760px) { .get__list { grid-template-columns: 1fr; } }
 /* For teachers: one student as a teacher would see them, an example on glass */
 .seen { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
 .seen .lede { margin-left: 0; max-width: 34ch; }
