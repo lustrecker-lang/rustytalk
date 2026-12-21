@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270133">
+  <link rel="stylesheet" href="styles.css?v=20270134">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -103,7 +103,7 @@
       <div class="phero__media"><img src="photos/one-on-one-table-wide.jpg" alt="A teacher and her student talk across a wooden table." fetchpriority="high"></div>
       <div class="phero__copy">
         <h1>Know what your students<br>did between lessons.</h1>
-        <p>Rusty keeps your students talking on the days you don’t see them. A page for teachers is in the making.</p>
+        <p>Where each student keeps slipping, the words they really use, and what to work on next. A page for teachers is in the making.</p>
         <div class="phero__actions"><a class="btn btn--light" href="#apply">Put your name down</a></div>
       </div>
     </section>
@@ -113,9 +113,36 @@
       <h2 id="what-title" class="reveal">What we’re building for teachers</h2>
       <ul class="cards cards--3" data-stagger>
         <li class="glass"><h3>Your class in Rusty</h3><p>You invite your students with one code. They keep calling Rusty in their own app.</p></li>
-        <li class="glass"><h3>Each student, before the lesson</h3><p>Their level, the words they’ve used, the days they talked, and what keeps slipping. Students choose what you see.</p></li>
+        <li class="glass"><h3>Each student, before the lesson</h3><p>What they got wrong on the days in between, so you teach the student in front of you. Students choose what you see.</p></li>
         <li class="glass"><h3>Calls that follow your lessons</h3><p>You tell Rusty what the class covered. That week’s calls practise it.</p></li>
       </ul>
+    </section>
+
+    <!-- One student, as a teacher would see them before a lesson: an example, drawn here. What Rusty really keeps per
+         learner: mistakes that come back, words they've said themselves, their level, and what it plans next. -->
+    <section class="sect seen" aria-labelledby="seen-title">
+      <div class="seen__copy">
+        <h2 id="seen-title" class="reveal">What you’d see before a lesson</h2>
+        <p class="lede reveal" style="--i:1">An hour a week shows you a little. Rusty hears your student on the other six days, and tells you what it heard.</p>
+      </div>
+      <div class="sheet glass reveal reveal--scale" style="--i:1" role="img" aria-label="An example: Tom, level A2, talked on 5 of the last 7 days. He keeps slipping on the past with “sein” and on word order after “weil”. He has said 412 words himself, 9 of them new this week. Rusty suggests the past tense with verbs of movement.">
+        <div class="sheet__head"><p class="sheet__name">Tom</p><p class="sheet__level">A2 <span>5 of 7 days</span></p></div>
+        <div class="sheet__part">
+          <h3>Keeps slipping</h3>
+          <ul>
+            <li><span lang="de">ich <del>habe</del> <ins>bin</ins> gegangen</span><small>6 times</small></li>
+            <li><span lang="de">weil ich <del>habe</del> keine Zeit <ins>habe</ins></span><small>4 times</small></li>
+          </ul>
+        </div>
+        <div class="sheet__part sheet__part--two">
+          <div><h3>Words he’s said</h3><p class="sheet__big">412</p></div>
+          <div><h3>New this week</h3><p class="sheet__words" lang="de">der Umzug, kündigen, eigentlich <span lang="en">+6</span></p></div>
+        </div>
+        <div class="sheet__part">
+          <h3>Rusty suggests</h3>
+          <p class="sheet__next">The past with verbs of movement: gehen, fahren, kommen.</p>
+        </div>
+      </div>
     </section>
 
     <section class="sect duo" aria-labelledby="how-title">
