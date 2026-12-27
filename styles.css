@@ -260,7 +260,7 @@ body:not(.home) { padding-top: 68px; }
   -webkit-backdrop-filter: saturate(160%) blur(18px);
   backdrop-filter: saturate(160%) blur(18px);
   border-bottom: 1px solid transparent; /* blurred, so no line under it */
-  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease, height 0.45s var(--ease), padding 0.45s var(--ease);
 }
 .site-head.is-clear .site-head__bar {
   background: transparent;
@@ -449,9 +449,9 @@ html.menu-open { overflow: hidden; }
   z-index: 1;
   overflow: hidden;
   max-width: var(--frame);
-  margin: 0 auto;
+  margin: 0 auto var(--frame-gap);
   padding: clamp(40px, 6vw, 76px) var(--pad) 0;
-  border-radius: var(--frame-round) var(--frame-round) 0 0;
+  border-radius: var(--frame-round);
   background: var(--bg);
   color: var(--ink);
   color-scheme: dark;
@@ -1364,7 +1364,8 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
    The washes go, or the margins would be another colour than the sheet. */
 @media (min-width: 1513px) {
   body.home::before { display: none; }
-  .site-head.is-clear .site-head__bar { border-color: transparent; } /* its line would run past the photo */
+  /* The photo starts a little lower here, so the menu on it does too. No line under it: it would run past the photo. */
+  .site-head.is-clear .site-head__bar { height: calc(68px + 1.8 * var(--frame-gap)); padding-top: calc(1.8 * var(--frame-gap)); border-color: transparent; }
   .home .sheet { background: none; border-radius: 0; box-shadow: none; }
   .home .sheet::before { content: ""; position: absolute; inset: 0 calc(var(--frame-side) - 1px); z-index: -1; background: var(--bg); border-radius: 44px 44px 0 0; }
 }
@@ -1551,8 +1552,7 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
 .panel__note { margin-top: 1.1rem; color: var(--frost-muted); }
 
 /* Closing: one more full-width photo, words in the middle */
-.closing { display: grid; place-items: center; min-height: 92vh; min-height: min(92svh, 980px); max-width: var(--frame); margin: var(--section) auto 0; border-radius: var(--frame-round) var(--frame-round) 0 0; text-align: center; }
-.home .site-foot { border-radius: 0; } /* it carries on from the closing photo */
+.closing { display: grid; place-items: center; min-height: 92vh; min-height: min(92svh, 980px); max-width: var(--frame); margin: var(--section) auto var(--frame-gap); border-radius: var(--frame-round); text-align: center; }
 .closing__inner { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--section) var(--pad); }
 .closing h2 { font-size: clamp(2.9rem, 8.4vw, 6.2rem); line-height: 1; letter-spacing: -0.03em; }
 .closing .btn { margin-top: 2.1rem; }
