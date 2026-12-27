@@ -310,21 +310,6 @@
     }, { passive: true });
     updateHead();
 
-    /* Underline the link of the part of the page you're in. */
-    var spyLinks = {};
-    head.querySelectorAll('.site-head__links a').forEach(function (a) {
-      var id = (a.getAttribute('href') || '').split('#')[1];
-      if (id && document.getElementById(id)) spyLinks[id] = a;
-    });
-    if (isHome && 'IntersectionObserver' in window) {
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (spyLinks[e.target.id]) spyLinks[e.target.id].classList.toggle('is-current', e.isIntersecting);
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      Object.keys(spyLinks).forEach(function (id) { spy.observe(document.getElementById(id)); });
-    }
-
     if (menuBtn && menu) {
       menu.querySelectorAll('.menu__col li').forEach(function (li, i) { li.style.setProperty('--i', i); });
       var setMenu = function (open) {
@@ -354,23 +339,6 @@
     if (img.complete && img.naturalWidth === 0) missing();
     else img.addEventListener('error', missing);
   });
-
-  /* The i in the pricing table: a tap opens it, a tap anywhere else or Escape closes it. */
-  var tips = document.querySelectorAll('.tip');
-  if (tips.length) {
-    var openTip = function (which) {
-      tips.forEach(function (t) {
-        t.classList.toggle('is-open', t === which);
-        t.querySelector('.tip__btn').setAttribute('aria-expanded', t === which ? 'true' : 'false');
-      });
-    };
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('.tip__btn');
-      var tip = btn && btn.parentElement;
-      openTip(tip && !tip.classList.contains('is-open') ? tip : null);
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openTip(null); });
-  }
 })();
 
 /* The waiting list: a card that opens over whatever page you're on, from every link to #waitlist. Written here once,
