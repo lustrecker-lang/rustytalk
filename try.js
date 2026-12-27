@@ -1,5 +1,5 @@
-/* Try Rusty: a 30-second live call on the home page, in a card (index.html #languages). "Get started" brings the flags,
-   tapping one starts the call in its language; the mouth takes their place until it's over, and then shows one sentence
+/* Try Rusty: a 30-second live call on the home page, in a card (index.html #languages). Tapping
+   a flag starts the call in its language; the mouth takes their place until it's over, and then shows one sentence
    of yours, put right.
 
    The server (acquired/functions/try.js) decides everything that costs money: whether there's a call left, what Rusty is
@@ -293,11 +293,6 @@
     check = window.RustyCheck && window.RustyCheck(box.querySelector('.try__check'), 'try');
     if (!check && !pretend) return;
     if (!pretend && !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
-    section.querySelector('.langs__start').hidden = false;
-    section.querySelector('.langs__go').addEventListener('click', function () {
-      section.classList.add('is-pick');
-      flags[0].focus({ preventScroll: true });
-    });
     flags.forEach(function (f) {
       f.setAttribute('role', 'button');
       f.setAttribute('aria-label', 'Call Rusty in ' + f.getAttribute('data-language'));

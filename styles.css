@@ -677,23 +677,7 @@ html.menu-open { overflow: hidden; }
 .js .call.is-started .say { opacity: 0.32; transition: opacity 0.5s ease; transition-delay: 0s; }
 .js .call.is-started .say.is-said { opacity: 1; }
 
-/* How Rusty adapts: three examples in one place, the picked one showing (one goes before the next comes) */
-.traits { display: grid; max-width: 30rem; margin-top: clamp(24px, 3vw, 32px); }
-.trait { display: grid; align-content: start; }
-.js .trait { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity 0.14s ease, transform 0s linear 0.14s, visibility 0s linear 0.14s; }
-.js .trait.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.32s ease 0.14s, transform 0.45s var(--ease) 0.14s, visibility 0s linear 0.14s; }
-/* What you say, and under it what Rusty learns from it */
-.trait .say { justify-self: start; max-width: 100%; border-radius: 24px 24px 24px 7px; }
-.trait h3 { margin-top: clamp(20px, 2.2vw, 26px); font-size: clamp(1.3rem, 2.1vw, 1.6rem); line-height: 1.2; text-wrap: balance; }
-.trait > p { margin-top: 0.45rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); color: var(--muted); text-wrap: balance; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .trait.is-on .say { animation: say-in 0.55s var(--ease) 0.14s backwards; }
-  .js .trait.is-on h3 { animation: say-in 0.55s var(--ease) 0.7s backwards; }
-  .js .trait.is-on > p { animation: say-in 0.55s var(--ease) 0.9s backwards; }
-}
-html:not(.js) .trait + .trait { margin-top: 40px; }
-
-/* Memory, Pace, Interests: one track, and a thumb that slides to the one picked */
+/* A few choices (how.html): one track, and a thumb that slides to the one picked */
 .pick {
   position: relative;
   display: grid;
@@ -851,18 +835,14 @@ html:not(.js) .pick { display: none; }
 
 /* Try Rusty (try.js): the invitation, then the flags, then the call: the mouth, what it says, one button. The three lie on
    top of each other, so nothing on the page moves, and one is gone before the next comes. */
-.langs__start[hidden], .try[hidden] { display: none; }
-.langs__start { display: flex; flex-direction: column; align-items: center; }
-.langs__start img { width: clamp(80px, 8vw, 100px); height: auto; border-radius: 24%; box-shadow: 0 0 0 1px var(--hair), 0 22px 36px -20px var(--shadow); }
-.langs__start h2 { margin-top: clamp(18px, 2vw, 26px); }
-.langs__start p { margin-top: 0.7rem; font-size: clamp(1.04rem, 1.5vw, 1.2rem); color: var(--muted); text-wrap: balance; }
-.langs__start .nobr { white-space: nowrap; }
-.langs__start .btn { margin-top: clamp(22px, 2.4vw, 30px); border: 0; font-family: inherit; cursor: pointer; }
+.try[hidden] { display: none; }
+.langs__try { display: none; margin-top: clamp(16px, 2vw, 26px); color: var(--muted); }
+.langs__try .nobr { white-space: nowrap; }
+.langs.is-try .langs__try { display: block; }
 .langs.is-try { display: grid; align-items: center; }
 .langs.is-try > * { grid-area: 1 / 1; min-width: 0; transition: opacity 0.4s ease 0.22s, visibility 0s; }
 .langs.is-try .langs__next { display: none; }
-.langs.is-try .langs__grid { margin-top: clamp(26px, 3.4vw, 44px); }
-.langs.is-try.is-pick .langs__start, .langs.is-try:not(.is-pick) .langs__pick, .langs.is-try.is-call .langs__pick, .langs.is-try:not(.is-call) .try { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+.langs.is-try.is-call .langs__pick, .langs.is-try:not(.is-call) .try { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s 0.2s; }
 .try { display: flex; flex-direction: column; align-items: center; }
 .try__mouth { display: block; width: clamp(170px, 15vw, 190px); aspect-ratio: 1060 / 871; transform: rotate(-7deg); }
 .try__say { display: grid; align-content: center; justify-items: center; gap: 0.45rem; min-height: 8rem; margin-top: 0.2rem; transition: opacity 0.2s ease; }
@@ -912,8 +892,6 @@ html:not(.js) .pick { display: none; }
   align-items: center;
   gap: clamp(36px, 5vw, 64px) clamp(32px, 6vw, 88px);
 }
-.how__shot { order: -1; justify-self: center; } /* the phone on the left; on a phone the words come first */
-.how__on a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .how__copy > p:not(.talk__note) { margin-top: 1.2rem; font-size: clamp(1.04rem, 1.5vw, 1.15rem); max-width: 46ch; text-wrap: balance; color: var(--muted); }
 
 /* Works with how you already learn: pick what you use, and the two together open underneath; again, and it closes */
@@ -1049,23 +1027,56 @@ html:not(.js) .withs { display: none; }
 }
 .shot__screen img.is-on { opacity: 1; }
 
-/* The features' phone: screens drawn in the page (phones.js), sized from the screen's own width (cqw), like a picture.
-   Changing screens, the new one pushes the old one out to the left, never showing through it. */
+/* The phones on the home page: screens drawn in the page (phones.js), sized from the screen's own width (cqw), like a
+   picture. A screen opens from the right over the one before it, which moves aside a little, and goes back out there. */
 .scrs { container-type: size; background: #111; }
 .scr { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-system); transform: translateX(100%); visibility: hidden; transition: transform 0.6s var(--ease), visibility 0s linear 0.6s; }
-/* only the screen on (and, during the push, the one leaving) is drawn: a waiting one sits right at the edge, and a
+/* only the screen on (and, while they change, the one leaving) is drawn: a waiting one sits right at the edge, and a
    rounded pixel of it would show as a light line along the phone's frame */
 .scr.is-on { transform: none; visibility: visible; transition: transform 0.6s var(--ease), visibility 0s; }
-.scr.was-on { transform: translateX(-100%); }
+.scr.was-on { transform: translateX(-30%); }
+.is-cut *, .is-cut *::before { transition: none !important; }
+/* the finger, in the films */
+.tap { position: absolute; z-index: 5; width: 13cqw; height: 13cqw; margin: -6.5cqw 0 0 -6.5cqw; border-radius: 50%; background: rgba(70, 60, 50, 0.38); opacity: 0; transform: scale(1.5); transition: opacity 0.2s ease, transform 0.24s var(--ease); pointer-events: none; }
+.tap.is-down { opacity: 1; transform: none; }
+.scr--call ~ .tap { background: rgba(140, 132, 122, 0.5); }
 html:not(.js) .scr:not(.is-on) { display: none; }
 .scr img { opacity: 1; transition: none; }
 .scr__bar { position: absolute; top: 6.4cqw; left: 13cqw; right: 8.6cqw; display: flex; justify-content: space-between; align-items: center; font-size: 4.3cqw; font-weight: 600; letter-spacing: -0.01em; }
 .scr__bar svg { width: 15.4cqw; height: auto; fill: currentColor; }
 
+/* Home: the phone to call Anna with. It floats; tapped, its screen lights up green and it rings */
+.scr--home { color: #1b1814; background: #f6f2eb; }
+.scr--home.was-on { transform: none; } /* the call comes up from below, over it */
+.hm__me, .hm__act { position: absolute; top: 16.4cqw; display: grid; place-items: center; height: 9cqw; width: 11cqw; border-radius: 99px; background: #fdfcf8; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.08); }
+.hm__me { left: 5cqw; font-size: 3.6cqw; font-weight: 600; }
+.hm__act { right: 5cqw; }
+.hm__act svg { width: 6cqw; }
+.hm__call { position: absolute; top: 74cqw; left: 21cqw; width: 58cqw; height: 58cqw; background: radial-gradient(closest-side, rgba(60, 40, 20, 0.11), rgba(60, 40, 20, 0)); transition: transform 0.25s var(--ease); }
+.hm__call.is-pressed { transform: scale(0.93); }
+.hm__phone { display: block; width: 100%; height: 100%; }
+.hm__min { font-family: var(--serif); font-weight: 500; transition: opacity 0.2s ease; }
+.hm__lit { opacity: 0; transition: opacity 0.35s ease; }
+.is-calling .hm__lit { opacity: 1; }
+.is-calling .hm__min { opacity: 0; }
+.hm__say { position: absolute; top: 135cqw; inset-inline: 0; text-align: center; font-family: var(--serif); font-size: 7.6cqw; font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  .hm__float { animation: hm-float 2.8s ease-in-out infinite alternate; }
+  .is-calling .hm__phone { animation: hm-ring 0.17s ease-in-out infinite alternate; }
+}
+@keyframes hm-float { from { transform: translateY(-1.3cqw) rotate(-2.4deg); } to { transform: translateY(1.3cqw) rotate(2.4deg); } }
+@keyframes hm-ring { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+
 /* A call: the mouth talks, the word Rusty gave you comes up under the name */
-.scr--call { color: #fff; background: radial-gradient(34cqw 34cqw at 50% 67cqw, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 100%), linear-gradient(#1c1a17, #0d0c0b); }
+.scr--call { color: #fff; background: linear-gradient(#1c1a17, #0d0c0b); transform: translateY(100%); }
+/* the light behind the mouth: white while Anna talks, green while it's your turn */
+.scr--call::before, .scr--call::after { content: ""; position: absolute; top: 28cqw; left: 11cqw; width: 78cqw; height: 78cqw; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0)); transition: opacity 0.45s ease; }
+.scr--call::after { opacity: 0; background: radial-gradient(closest-side, rgba(38, 176, 130, 0.42), rgba(38, 176, 130, 0)); }
+.scr--call.is-you::before { opacity: 0; }
+.scr--call.is-you::after { opacity: 1; }
+.cl__state { position: absolute; top: 114cqw; inset-inline: 0; text-align: center; font-size: 4cqw; color: rgba(255, 255, 255, 0.7); }
 .cl__time { position: absolute; top: 19cqw; right: 6.2cqw; font-size: 4cqw; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; }
-.cl__mouth { position: absolute; top: 49cqw; left: 29cqw; width: 42cqw; transform: rotate(-7deg); }
+.cl__mouth { position: absolute; z-index: 1; top: 49cqw; left: 29cqw; width: 42cqw; transform: rotate(-7deg); }
 .cl__mouth svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cl__name { position: absolute; top: 103cqw; inset-inline: 0; text-align: center; font-family: var(--serif); font-size: 7.6cqw; font-weight: 500; }
 .cl__word { position: absolute; top: 127.5cqw; inset-inline: 0; height: 8cqw; overflow: hidden; text-align: center; font-size: 4.5cqw; color: rgba(255, 255, 255, 0.72); }
@@ -1088,6 +1099,8 @@ html:not(.js) .scr:not(.is-on) { display: none; }
 .cl__btns .cl__cc { background: rgba(255, 255, 255, 0.22); }
 .cl__btns .cl__cc svg { color: #fff; }
 .cl__btns .cl__end { width: 19.3cqw; height: 19.3cqw; background: #e6453d; }
+.cl__btns .is-pressed { transform: scale(0.92); }
+.cl__btns i { transition: transform 0.25s var(--ease); }
 .cl__btns .cl__end svg { width: 46%; color: #fff; }
 
 /* Rusty calls you: the phone buzzes, briefly and softly, and rests in between */
@@ -1096,53 +1109,101 @@ html:not(.js) .scr:not(.is-on) { display: none; }
   2%, 10%, 18% { transform: translateX(-1.2px) rotate(-0.35deg); }
   6%, 14%, 22% { transform: translateX(1.2px) rotate(0.35deg); }
 }
-.feats__shot.is-ringing { animation: buzz 1.7s linear infinite; }
+.ben__shot--ring.is-ringing { animation: buzz 1.7s linear infinite; }
 
-/* Activity: the page arrives, the days fill in green one after another, the last calls slide in */
-.scr--act { color: #1b1814; background: #f6f2eb; }
-.ac__back { position: absolute; top: 15.8cqw; left: 4cqw; display: grid; place-items: center; width: 10.9cqw; height: 10.9cqw; border-radius: 50%; background: #fdfaf5; box-shadow: 0 1cqw 3cqw rgba(60, 40, 20, 0.1); }
+/* Activity, as the app draws it: the days fill in green one after another, the last calls slide in; then the page moves
+   up to the level */
+.scr--act, .scr--level, .scr--one { color: #1b1814; background: #f6f2eb; }
+.ac__page { position: absolute; inset: 0; transition: transform 0.9s var(--ease); }
+.is-down .ac__page { transform: translateY(-80cqw); }
+.ac__veil { position: absolute; inset: 0 0 auto; height: 34cqw; padding-top: 18.8cqw; text-align: center; font-size: 4.2cqw; background: linear-gradient(#f6f2eb 62%, rgba(246, 242, 235, 0)); opacity: 0; transition: opacity 0.4s ease; }
+.ac__veil b { font-weight: 600; }
+.is-down .ac__veil { opacity: 1; }
+.ac__back { position: absolute; top: 15.8cqw; left: 4cqw; display: grid; place-items: center; width: 10.9cqw; height: 10.9cqw; border-radius: 50%; background: #fdfaf5; box-shadow: 0 1cqw 3cqw rgba(60, 40, 20, 0.1); transition: transform 0.25s var(--ease); }
+.ac__back.is-pressed { transform: scale(0.9); }
 .ac__back svg { width: 45%; }
-.ac__title { position: absolute; top: 29.6cqw; left: 4cqw; font-family: var(--serif); font-size: 9.4cqw; font-weight: 500; letter-spacing: -0.01em; }
+.ac__title { position: absolute; top: 28.4cqw; left: 4cqw; font-family: var(--serif); font-size: 9.4cqw; font-weight: 500; letter-spacing: -0.01em; }
 .ac__card { position: absolute; top: 42.8cqw; left: 5.1cqw; right: 5.1cqw; padding: 4cqw 3.9cqw 4.6cqw; border-radius: 6.2cqw; background: #fff; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.06); }
 .ac__seg { display: grid; grid-template-columns: 1fr 1fr; padding: 0.9cqw; border-radius: 99px; background: #ebe6de; font-size: 3.4cqw; font-weight: 600; text-align: center; }
 .ac__seg span { padding: 1.9cqw 0; border-radius: 99px; color: #6d655c; }
 .ac__seg span:first-child { color: #1b1814; background: #fff; box-shadow: 0 0.3cqw 1cqw rgba(0, 0, 0, 0.08); }
-.ac__month { margin-top: 4.6cqw; font-size: 2.7cqw; font-weight: 500; color: #7b736a; }
-.ac__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.1cqw; margin: 1.6cqw 0 0; padding: 0; list-style: none; }
-.ac__days li { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2.1cqw; background: #f5f3f0; }
+.ac__month { margin-top: 4.6cqw; font-size: 2.7cqw; font-weight: 500; color: #7b736a; text-align: left; }
+.ac__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.1cqw; margin: 2cqw 0 0; padding: 0; list-style: none; }
+.ac__days li { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; padding: 1.5cqw 0 0 1.7cqw; border-radius: 2.4cqw; background: #ebebea; color: #7b736a; font-size: 2.3cqw; font-weight: 600; line-height: 1; text-align: left; transition: color 0.4s ease var(--d, 0s); }
 .ac__days .is-gap { background: none; }
-.ac__days .is-miss { background: #ebebea; transition: background-color 0.5s ease var(--d, 0s); }
-/* a day with a call fills from the bottom, like a glass */
-.ac__days .is-call::before { content: ""; position: absolute; inset: 0; background: #0b8a66; transform-origin: 50% 100%; transition: transform 0.7s var(--ease) var(--d, 0s); }
-.scr--act.is-from .ac__days .is-call::before { transform: scaleY(0); transition: none; }
-.scr--act.is-from .ac__days .is-miss { background: #f5f3f0; transition: none; }
+.ac__days .is-next { background: #f8f7f5; color: #a9a29a; }
+.ac__days .is-call { color: rgba(251, 246, 239, 0.85); }
+.ac__days .is-call::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0b8a66; transform-origin: 50% 100%; transition: transform 0.7s var(--ease) var(--d, 0s); }
+.scr--act.is-from .ac__days .is-call { color: #7b736a; }
+.scr--act.is-from .ac__days .is-call::before { transform: scaleY(0); }
 .ac__head { position: absolute; left: 6cqw; right: 6cqw; display: flex; justify-content: space-between; font-size: 3.7cqw; font-weight: 600; }
-.ac__head--calls { top: 135cqw; }
-.ac__head--level { top: 185.5cqw; }
+.ac__head--calls { top: 137cqw; }
+.ac__head--level { top: 190cqw; }
 .ac__head span { font-weight: 400; color: #7b736a; }
-.ac__calls { position: absolute; top: 142.5cqw; left: 5.1cqw; display: flex; gap: 2.6cqw; margin: 0; padding: 0; list-style: none; }
-.ac__calls li { flex: none; width: 32.1cqw; height: 37.6cqw; padding: 3.4cqw; border-radius: 4.7cqw; background: #fff; transition: transform 0.8s var(--ease) var(--d, 0s), opacity 0.5s ease var(--d, 0s); }
-.ac__calls li:nth-child(2) { --d: 0.12s; }
-.ac__calls li:nth-child(3) { --d: 0.24s; }
-.scr--act.is-from .ac__calls li { transform: translateX(60cqw); opacity: 0; transition: none; }
-.ac__calls b { display: grid; justify-items: center; width: 11.5cqw; padding: 1.4cqw 0 1cqw; border-radius: 2.2cqw; background: #1b1814; color: #fff; font-size: 2.3cqw; font-weight: 700; line-height: 1; }
+.ac__calls { position: absolute; top: 144.5cqw; left: 5.1cqw; display: flex; gap: 2.6cqw; margin: 0; padding: 0; list-style: none; text-align: left; }
+.ac__calls li { flex: none; width: 32.1cqw; height: 37.6cqw; padding: 3.4cqw; border-radius: 4.7cqw; background: #fff; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.05); transition: transform 0.35s var(--ease); }
+.ac__calls li.is-pressed, .ac__tiles > .is-pressed { transform: scale(0.95); }
+.ac__calls b { display: grid; justify-items: center; width: 11.5cqw; padding: 1.4cqw 0 1cqw; border-radius: 2.4cqw; background: #e9e4db; font-size: 2.3cqw; font-weight: 700; line-height: 1; }
 .ac__calls b span { font-size: 4.7cqw; font-weight: 600; margin-top: 0.4cqw; }
 .ac__calls p { margin-top: 3.2cqw; padding-top: 3.4cqw; border-top: 1px solid #e6e1d9; font-size: 3.2cqw; line-height: 1.45; }
 .ac__calls em, .ac__calls p span { display: block; font-style: normal; }
 .ac__calls em { color: #0b8a66; }
-.ac__tiles { position: absolute; top: 193.5cqw; left: 5.1cqw; right: 5.1cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw; }
-.ac__tiles > div { position: relative; height: 40cqw; border-radius: 4.7cqw; background: #fff; }
-/* the level: a glass ball that fills like a liquid */
-.ac__ball i { position: absolute; top: 5cqw; left: 50%; width: 22cqw; height: 22cqw; margin-left: -11cqw; overflow: hidden; border-radius: 50%; background: #f1efeb; box-shadow: inset 0 0 0 0.4cqw #e4e0d9; }
-.ac__ball i::before { content: ""; position: absolute; inset: 0; top: 52%; background: #5fb89a; border-radius: 50% 50% 0 0 / 1.4cqw 1.4cqw 0 0; transition: transform 1.4s var(--ease) 1.2s; }
-.scr--act.is-from .ac__ball i::before { transform: translateY(100%); transition: none; }
+.ac__tiles { position: absolute; top: 197.5cqw; left: 5.1cqw; right: 5.1cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2cqw; }
+.ac__tiles > div { position: relative; height: 38.5cqw; border-radius: 4.7cqw; background: #fff; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.05); transition: transform 0.35s var(--ease); }
+.ac__tiles b { position: absolute; bottom: 3.6cqw; inset-inline: 0; text-align: center; font-size: 3.7cqw; font-weight: 600; }
+.ac__ball canvas { position: absolute; top: 3cqw; left: 50%; width: 27cqw; height: 27cqw; margin-left: -13.5cqw; }
 /* the skills: a small cloud of dots */
 .ac__tiles .ac__cloud { background-image:
-  radial-gradient(circle at 34% 30%, #0b8a66 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 52% 22%, #f5cc5e 1.3cqw, transparent 1.4cqw),
-  radial-gradient(circle at 62% 38%, #0b8a66 1.6cqw, transparent 1.7cqw), radial-gradient(circle at 44% 46%, #d9d3ca 1.2cqw, transparent 1.3cqw),
-  radial-gradient(circle at 28% 52%, #f5cc5e 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 70% 56%, #0b8a66 1.2cqw, transparent 1.3cqw),
-  radial-gradient(circle at 56% 62%, #f5cc5e 1.5cqw, transparent 1.6cqw), radial-gradient(circle at 40% 70%, #0b8a66 1.3cqw, transparent 1.4cqw),
-  radial-gradient(circle at 74% 26%, #d9d3ca 1.1cqw, transparent 1.2cqw), radial-gradient(circle at 22% 34%, #d9d3ca 1cqw, transparent 1.1cqw); }
+  radial-gradient(circle at 36% 24%, #0b8a66 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 52% 15%, #f5cc5e 1.3cqw, transparent 1.4cqw),
+  radial-gradient(circle at 61% 30%, #0b8a66 1.6cqw, transparent 1.7cqw), radial-gradient(circle at 46% 37%, #d9d3ca 1.2cqw, transparent 1.3cqw),
+  radial-gradient(circle at 31% 43%, #f5cc5e 1.4cqw, transparent 1.5cqw), radial-gradient(circle at 68% 46%, #0b8a66 1.2cqw, transparent 1.3cqw),
+  radial-gradient(circle at 56% 52%, #f5cc5e 1.5cqw, transparent 1.6cqw), radial-gradient(circle at 42% 60%, #0b8a66 1.3cqw, transparent 1.4cqw),
+  radial-gradient(circle at 71% 21%, #d9d3ca 1.1cqw, transparent 1.2cqw), radial-gradient(circle at 26% 29%, #d9d3ca 1cqw, transparent 1.1cqw); }
+
+/* The level's page: the ball that fills, and how much of each level is known */
+.lv__title { position: absolute; top: 18.4cqw; inset-inline: 0; text-align: center; font-size: 4.2cqw; font-weight: 600; }
+.lv__ball { position: absolute; top: 34cqw; left: 0; width: 100%; height: 88cqw; font-family: var(--font-system); }
+.lv__big { position: absolute; top: 132cqw; left: 6cqw; font-size: 3.7cqw; color: rgba(27, 24, 20, 0.64); }
+.lv__big b { margin-right: 1cqw; font-family: var(--serif); font-size: 11cqw; font-weight: 500; color: #1b1814; }
+.lv__bands { position: absolute; top: 151cqw; left: 6cqw; right: 6cqw; display: grid; gap: 3.4cqw; font-size: 3.7cqw; }
+.lv__bands p { display: grid; grid-template-columns: 7cqw 1fr 18cqw; align-items: center; gap: 3cqw; }
+.lv__bands b { text-align: left; }
+.lv__bands span { text-align: right; color: rgba(27, 24, 20, 0.64); }
+.lv__bands p > i { height: 1.5cqw; overflow: hidden; border-radius: 99px; background: rgba(27, 24, 20, 0.08); }
+.lv__bands i i { display: block; width: var(--w); height: 100%; border-radius: 99px; background: #0b8a66; transition: width 1s var(--ease); }
+.lv__bands p:nth-child(2) i i { transition-delay: 0.1s; }
+.is-from .lv__bands i i { width: 0; }
+
+/* A call's page: the call as a waveform, red where it came out wrong; that part tapped, it says what to say next time */
+.on__page { position: absolute; top: 31cqw; inset-inline: 5.1cqw; text-align: left; }
+.on__title { padding-left: 1cqw; font-family: var(--serif); font-size: 7.6cqw; font-weight: 500; line-height: 1.15; }
+.on__day { margin: 1.4cqw 0 5cqw 1cqw; font-size: 3.6cqw; color: rgba(27, 24, 20, 0.64); }
+.on__card { margin-top: 3.5cqw; padding: 5cqw; border-radius: 6cqw; background: #fff; box-shadow: 0 1cqw 4cqw rgba(60, 40, 20, 0.06); }
+.on__wave { display: flex; justify-content: space-between; height: 15cqw; }
+.on__wave span { display: flex; align-items: center; gap: 0.55cqw; height: 100%; color: rgba(27, 24, 20, 0.32); transition: color 0.3s ease; }
+.on__wave i { width: 0.95cqw; height: calc(var(--h) * 100%); border-radius: 9px; background: currentColor; transition: height 0.8s var(--ease) var(--d, 0s); }
+.is-from .on__wave i { height: 0.95cqw; }
+.on__wave .is-fix { color: #e6453d; }
+.is-said .on__wave span { color: rgba(27, 24, 20, 0.14); }
+.is-said .on__wave .is-fix { color: rgba(230, 69, 61, 0.4); }
+.is-said .on__wave span:nth-child(3) { color: #e6453d; }
+.on__said { display: grid; grid-template-rows: 0fr; opacity: 0; font-size: 4cqw; line-height: 1.35; transition: grid-template-rows 0.45s var(--ease), opacity 0.3s ease; }
+.is-said .on__said { grid-template-rows: 1fr; opacity: 1; }
+.on__said > div { overflow: hidden; }
+.on__said p { display: flex; align-items: center; justify-content: space-between; color: rgba(27, 24, 20, 0.64); }
+.on__said p:first-child { display: block; padding-top: 4.5cqw; }
+.on__said p + p { margin-top: 1.6cqw; color: #1b1814; }
+.on__said em { font-style: normal; color: #e6453d; }
+.on__said b { font-weight: 600; }
+.on__said svg { width: 5cqw; }
+.on__four { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5cqw 4cqw; font-size: 3.5cqw; color: rgba(27, 24, 20, 0.64); }
+.on__four b { display: block; font-family: var(--serif); font-size: 5.8cqw; font-weight: 500; line-height: 1.2; color: #1b1814; }
+.on__rows { padding: 0 5cqw; font-size: 4cqw; }
+.on__rows p { display: flex; align-items: center; gap: 2cqw; padding: 3.8cqw 0; }
+.on__rows p + p { border-top: 1px solid rgba(27, 24, 20, 0.07); }
+.on__rows span { flex: 1; }
+.on__rows em { font-style: normal; color: rgba(27, 24, 20, 0.64); }
+.on__rows svg { width: 3.4cqw; color: rgba(27, 24, 20, 0.4); }
 
 /* Fit: the half-circle level gauge on the left, A1 to B2 highlighted, and the words on the right */
 .fit { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
@@ -1364,77 +1425,26 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
 .zoom__copy h2 { font-size: clamp(2.6rem, 6.6vw, 5.5rem); line-height: 1.03; letter-spacing: -0.028em; }
 .zoom__copy p:last-child { max-width: 44ch; margin-top: 1.1rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: rgba(255, 255, 255, 0.9); }
 
-/* Features: a list on the left; the open item's photo, big, on the right */
-.feats {
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-}
-.feats h2 { max-width: 14ch; }
-.fi-list { margin-top: clamp(24px, 4vw, 40px); border-top: 1px solid var(--hair); }
-.fi { border-bottom: 1px solid var(--hair); }
-.fi__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 18px 2px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  text-align: left;
-  cursor: pointer;
-}
-.fi__head > span { flex: 1; opacity: 0.55; transition: opacity 0.3s ease; }
-.fi.is-on .fi__head > span, .fi__head:hover > span { opacity: 1; }
-.fi__arrow {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--hair);
-  transition: transform 0.5s var(--ease), background 0.3s ease, color 0.3s ease;
-}
-.fi.is-on .fi__arrow { transform: rotate(90deg); background: var(--ink); color: var(--bg); border-color: transparent; }
-.fi__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
-.fi.is-on .fi__body { grid-template-rows: 1fr; }
-.fi__body > div { overflow: hidden; }
-.fi__body p { max-width: 46ch; padding: 0 2px 20px; color: var(--muted); }
-.feats__stage { position: relative; }
-/* The phone stands in front of the photo's corner */
-.feats__shot {
-  position: absolute;
-  left: -9%;
-  bottom: -6%;
-  width: 41%;
-  transition: opacity 0.5s ease, transform 0.8s var(--ease);
-}
-.feats__media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: color-mix(in srgb, var(--ink) 8%, var(--bg));
-  box-shadow: 0 0 0 1px var(--hair), 0 40px 70px -40px var(--shadow);
-}
-.feats__media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.07);
-  transition: opacity 0.9s var(--ease), transform 1.4s var(--ease);
-}
-.feats__media img.is-on { opacity: 1; transform: none; }
+/* What Rusty does: three cards in a row, each with a phone that comes up from its lower edge (phones.js moves them) */
+.bens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); margin: 0; padding: 0; list-style: none; }
+.ben { padding: clamp(24px, 2.6vw, 36px) clamp(18px, 2vw, 28px) 0; overflow: hidden; text-align: center; }
+.ben h3 { font-size: clamp(1.4rem, 2.1vw, 1.75rem); }
+.ben > p { margin-top: 0.45rem; color: var(--muted); text-wrap: balance; }
+.ben__shot { width: min(236px, 84%); margin: clamp(22px, 2.4vw, 32px) auto -22px; }
+
+/* Two cards side by side: the languages (.langs), and what Rusty remembers (.knows) */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); max-width: var(--wrap); margin: 0 auto var(--section); padding: 0 var(--pad); }
+.two .langs { width: auto; max-width: none; margin: 0; }
+.two > section { display: grid; align-content: center; min-height: 500px; padding: clamp(30px, 3.4vw, 46px) clamp(20px, 3vw, 44px); }
+.two h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); line-height: 1.12; }
+.two .langs__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 360px; margin: clamp(14px, 1.8vw, 24px) auto 0; }
+.two .lang__flag { width: clamp(104px, 10vw, 132px); }
+.knows__list { margin: clamp(16px, 2vw, 26px) 0 0; padding: 0; list-style: none; }
+.knows__list li { padding: 13px 0; font-size: 1.06rem; }
+.knows__list li + li { border-top: 1px solid var(--hair); }
+.knows .say { justify-self: start; margin-top: clamp(14px, 1.8vw, 22px); border-radius: 24px 24px 24px 7px; background: var(--green-soft); box-shadow: none; }
+.knows__on { margin-top: clamp(20px, 2.2vw, 28px); }
+.knows__on a { color: var(--ink); font-weight: 600; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* Full-width photo sections: the photo drifts a little slower than the page (script.js sets --y). */
 .payoff, .closing { position: relative; overflow: hidden; color: #fff; background: #2a231c; }
@@ -2148,10 +2158,11 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .foot-card { grid-row: auto; aspect-ratio: 16 / 9; max-height: 340px; justify-content: space-between; }
   .foot-card img { object-position: 62% 40%; }
   .site-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
-  .feats { grid-template-columns: 1fr; }
-  .feats__stage { order: -1; margin-bottom: 26px; }
-  .feats__media { aspect-ratio: 4 / 3; }
-  .feats__shot { left: auto; right: 5%; bottom: -9%; width: 29%; }
+  /* the three cards become a row that slides sideways, out to the edges */
+  .bens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 330px); margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .bens::-webkit-scrollbar { display: none; }
+  .ben { scroll-snap-align: start; }
+  .two { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Phones */
@@ -2185,7 +2196,6 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .call, .how, .fit { grid-template-columns: 1fr; }
   .player { max-width: none; }
   .how { gap: 36px; }
-  .how__shot { order: 0; }
   .langs__grid { flex-wrap: nowrap; gap: 8px; }
   .lang__flag { width: min(25vw, 112px); }
   .lang__name { font-size: 1.14rem; }
@@ -2242,6 +2252,6 @@ html:not(.js) .say-at + .say-at { margin-top: 18px; }
   .wl, .wl::backdrop, .site-head, .menu, .menu-scrim, .menu__col li, .menu__card img { transition: none !important; }
   .js .zoom { height: auto; --q: 1; --c: 1; }
   .js .zoom__stage { position: relative; }
-  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .withs, .photo img, .dock, .fi__body, .feats__media img, .feats__shot, .shot__screen img, .scr, .cl__roll, .ac__days li, .ac__days li::before, .ac__calls li, .ac__ball i::before, .pick::before, .js .trait, .js .trait.is-on, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
+  .btn, .theme-toggle::before, .theme-toggle svg, .arrow, .app__icon, .withs, .photo img, .dock, .shot__screen img, .scr, .cl__roll, .ac__days li, .ac__days li::before, .ac__calls li, .pick::before, .js .say-at, .js .say-at.is-on, .lang__roll { transition: none; }
   .btn:hover, .app:hover .app__icon, .card:hover .photo img { transform: none; }
 }

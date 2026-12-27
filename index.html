@@ -22,7 +22,7 @@
        <meta name="apple-itunes-app" content="app-id=XXXXXXXXXX"> -->
   <link rel="icon" type="image/png" href="rusty_appicon.png?v=2">
   <link rel="apple-touch-icon" href="art/touch-icon.png?v=2">
-  <link rel="stylesheet" href="styles.css?v=20270147">
+  <link rel="stylesheet" href="styles.css?v=20270151">
   <!-- Set the theme before first paint so there's no flash. Saved choice wins, otherwise follow the system. -->
   <script>
     (function () {
@@ -227,139 +227,116 @@
       </div>
     </section>
 
-    <!-- What's in the app: a list on one side, a big photo for the open item on the other -->
+    <!-- What Rusty does, at a glance: three cards, each with a screen of the app that moves (phones.js draws the call, rings
+         the phone and fills in Activity). Without JavaScript each stands still, finished. On phones the row slides sideways. -->
     <section class="feats" id="features" aria-labelledby="features-title">
-      <div class="feats__list">
-        <h2 id="features-title" class="reveal" style="--i:1">One teacher. Many ways to keep talking.</h2>
-        <ul class="fi-list reveal" style="--i:2">
-          <li class="fi is-on">
-            <button class="fi__head" type="button" aria-expanded="true" aria-controls="fi-0" data-i="0">
-              <span>Call anytime</span>
-              <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="fi__body" id="fi-0"><div><p>Open Rusty and talk: about your day, your trip, last week’s class. Ten minutes a day are free.</p></div></div>
-          </li>
-          <li class="fi">
-            <button class="fi__head" type="button" aria-expanded="false" aria-controls="fi-1" data-i="1">
-              <span>Rusty calls you</span>
-              <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="fi__body" id="fi-1"><div><p>Pick a time, and your phone rings. Pick up and talk, like you would with a friend.</p></div></div>
-          </li>
-          <li class="fi">
-            <button class="fi__head" type="button" aria-expanded="false" aria-controls="fi-2" data-i="2">
-              <span>See yourself improve</span>
-              <svg class="fi__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="fi__body" id="fi-2"><div><p>The days you talked and what each call added, your level, the words you know, and a stamp for every stage from A1 to B2. It all comes from how you actually talk, not from quizzes.</p></div></div>
-          </li>
-        </ul>
-      </div>
-      <!-- Each feature: a photo, and the real screen in a phone in front of it -->
-      <div class="feats__stage reveal reveal--scale" style="--i:1">
-        <div class="feats__media">
-          <img class="is-on" src="photos/table-voice-side-01.jpg" alt="A woman at home talks into her phone." style="object-position: 60% 40%" data-i="0" loading="lazy">
-          <img src="photos/wood-wall-checking-phone-01.jpg" alt="A woman looks down at her phone as it rings." style="object-position: 60% 30%" data-i="1" loading="lazy">
-          <img src="photos/checking-app-by-window.jpg" alt="A woman by a window looks at her phone." style="object-position: 62% 40%" data-i="2" loading="lazy">
-        </div>
-        <!-- The phone: three screens of the app, drawn here so they move (phones.js). The call talks, the phone rings and
-             buzzes, Activity fills in. Without JavaScript each one stands still in its finished state. -->
-        <div class="shot feats__shot">
-          <div class="shot__screen scrs">
-            <div class="scr scr--call is-on" data-i="0" role="img" aria-label="A call with Nadine, the teacher: her mouth talks, her words come up as captions, and the word “Pilze”, mushrooms, comes up on the screen.">
+      <h2 id="features-title" class="visually-hidden">What Rusty does</h2>
+      <ul class="bens">
+        <li class="ben glass reveal" style="--i:0">
+          <h3>Call anytime</h3>
+          <p>Ten minutes a day are free.</p>
+          <div class="shot ben__shot"><div class="shot__screen scrs" role="img" aria-label="Rusty in use: a tap on “Call Anna”, the phone rings, Anna picks up and talks in Russian. Her words come up as captions, and so does a new word: “грибы”, mushrooms.">
+            <div class="scr scr--home">
+              <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
+              <span class="hm__me">L</span>
+              <span class="hm__act"><svg viewBox="0 0 24 18"><path d="M2.2 9.2h3.6a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1H2.2a1 1 0 0 1-1-1v-5.800a1 1 0 0 1 1-1zM10.200 5.400h3.600a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-3.600a1 1 0 0 1-1-1V6.400a1 1 0 0 1 1-1zM18.200 1h3.600a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3.600a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              <div class="hm__call"><div class="hm__float"><svg class="hm__phone" viewBox="176 197 1700 1700">
+                <defs><clipPath id="hm-glass"><path d="M931.5 355C948.9 354.3 966 357.6 982.8 359.7L1067.9 370.6L1293.4 399.1L1337.8 404.7C1371.1 408.9 1399.7 414 1417.7 445.8C1424.8 458.2 1428.7 473.2 1428.7 487.5C1428.7 505.3 1422 523.1 1417.7 540.2L1391.7 643.2L1261.1 1156.6L1157.9 1563.4L1147.7 1603.2C1139.2 1637.3 1131.7 1661.2 1100.2 1680.7C1088.9 1687.8 1075.7 1692.7 1062.3 1693.8C1045 1695.3 1028.7 1690.4 1012 1686.5L944 1670.5L683.1 1608.4L651 1600.5C614.5 1592.2 582.7 1584.1 568.5 1545C557.7 1515.2 566.1 1490.3 573.9 1461.4L604.3 1346.8L738.9 840.4L836.4 472.9C842 452.7 845.6 430.8 853.9 411.4C866.8 381.2 899 357.6 931.9 355.4Z"/></clipPath><linearGradient id="hm-green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#42b88f"/><stop offset="1" stop-color="#0b8a66"/></linearGradient></defs>
+                <path d="M549 1622.5C555.1 1624 560.4 1629.5 565.8 1632.7C575.5 1638.5 585.7 1642.9 596.6 1645.9L943.1 1728.4L998 1741.5C1041 1751.9 1076.3 1759.5 1118.3 1738.8C1149.8 1723.3 1175.4 1696.2 1187.7 1663.2C1194.9 1643.9 1198.7 1623.2 1203.8 1603.3L1251.9 1414.4L1417.6 762.1L1466.5 569C1475.1 533.6 1489 497.8 1485.7 460.8C1483.7 438.7 1475.4 417.1 1462.1 399.4C1457.5 393.4 1440.4 377.8 1439 373.5C1452.4 377.5 1471.2 393.4 1482.1 402.4C1519.9 433.7 1543.3 473.4 1538.7 524.2C1537 543.8 1530.4 563.2 1525.7 582.2L1502.2 674.7L1306.7 1444.2L1260.3 1625.8L1250.9 1662.4L1246.7 1672.2L1244.7 1686.2C1238.2 1711 1219.5 1737.3 1200.4 1753.9C1170.3 1780 1129.6 1794.7 1089.7 1791.8C1060.5 1789.7 1031.4 1780.4 1003 1773.5L914.2 1752.3L893.4 1745.9L876.2 1743.3L698.8 1700.7C674.4 1694.6 645.9 1690.1 622.7 1680.8C602.4 1672.6 584.6 1658.5 568.4 1644.1C561.8 1638.1 552.5 1631 549 1622.5Z" fill="#e0c7b1"/><path d="M1439 373.5C1442 382.9 1459.5 388.5 1466.4 396.1C1480.4 411.5 1487.6 435.7 1489.6 455.9C1493.7 496.5 1479.9 534.2 1470.5 573L1421.6 766.1L1256.1 1417.6L1207.8 1607.3C1202.7 1627.2 1198.9 1647.9 1191.7 1667.2C1179.1 1700.9 1151.9 1729.9 1118.9 1744.4C1064.4 1768.3 1010.4 1750.1 956 1736.5L682.2 1671.3L585 1647.5L572.6 1641.9C567.9 1638.6 553.5 1620.9 548.5 1624C533.7 1604.2 519.8 1585.6 513.1 1561.4C502.9 1524.2 513.5 1488.6 523.1 1452.6L539.7 1390.2L604.1 1148.6L765.4 543.9L791.7 445.2L807.3 390.8C820.1 358.8 844.9 332.8 875 316.5C916.9 293.9 955.3 302.2 999.8 307.7L1186.8 330.7L1357.6 351.9C1377.4 354.2 1424.3 359.7 1439 373.5Z" fill="#fbf6ef"/><path d="M931.5 355C948.9 354.3 966 357.6 982.8 359.7L1067.9 370.6L1293.4 399.1L1337.8 404.7C1371.1 408.9 1399.7 414 1417.7 445.8C1424.8 458.2 1428.7 473.2 1428.7 487.5C1428.7 505.3 1422 523.1 1417.7 540.2L1391.7 643.2L1261.1 1156.6L1157.9 1563.4L1147.7 1603.2C1139.2 1637.3 1131.7 1661.2 1100.2 1680.7C1088.9 1687.8 1075.7 1692.7 1062.3 1693.8C1045 1695.3 1028.7 1690.4 1012 1686.5L944 1670.5L683.1 1608.4L651 1600.5C614.5 1592.2 582.7 1584.1 568.5 1545C557.7 1515.2 566.1 1490.3 573.9 1461.4L604.3 1346.8L738.9 840.4L836.4 472.9C842 452.7 845.6 430.8 853.9 411.4C866.8 381.2 899 357.6 931.9 355.4Z" fill="#181611"/>
+                <g class="hm__min" transform="matrix(.984 .18 -.25 .968 993 1023)" text-anchor="middle" fill="#fbf6ef"><text y="45" font-size="270">10</text><text y="166" font-size="118" opacity=".6">min</text></g>
+                <g class="hm__lit" clip-path="url(#hm-glass)"><rect x="480" y="320" width="980" height="1400" fill="url(#hm-green)"/><g transform="translate(993 1023)"><g class="hm__horn"><path transform="translate(-168 -168) scale(14)" d="M7.1 3.6c.6-.5 1.5-.4 2 .2l1.900 2.500c.4.6.4 1.300 0 1.900L9.800 9.800c-.2.3-.2.6 0 .9a11 11 0 0 0 3.500 3.500c.3.2.6.2.9 0l1.600-1.200c.6-.4 1.300-.4 1.900 0l2.500 1.900c.6.5.7 1.400.2 2l-1.500 1.900c-.8 1-2.100 1.400-3.300 1C9.600 18 6 14.400 4.200 8.400c-.4-1.200 0-2.500 1-3.300z" fill="#fbf6ef"/></g></g></g>
+                <path d="M1066.5 412C1082.6 410.2 1108.5 416.6 1124.9 418.6L1210.4 430.1C1223.5 434.4 1229.7 448.4 1225.9 461.4C1222.5 473.2 1210.5 480.9 1198.5 480.9L1100.2 468.3C1087.5 466.8 1065.4 466.7 1054.8 459.7C1035.2 446.7 1044.7 415.6 1067 412.5Z" fill="#262420"/>
+              </svg></div></div>
+              <p class="hm__say">Call Anna</p>
+            </div>
+            <div class="scr is-on scr--call">
               <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
               <span class="cl__time">1:34</span>
               <div class="cl__mouth"><svg aria-hidden="true"></svg></div>
-              <p class="cl__name">Nadine</p>
-              <p class="cl__word"><span class="cl__roll"><span><b lang="de">Pilze</b><i>·</i>mushrooms</span><span><b lang="de">lecker</b><i>·</i>delicious</span></span></p>
-              <p class="cl__cap" lang="de">Und was hast du mit den Pilzen gekocht?</p>
+              <p class="cl__name">Anna</p>
+              <p class="cl__state"></p>
+              <p class="cl__word"><span class="cl__roll"><span><b lang="ru">грибы</b><i>·</i>mushrooms</span><span><b lang="ru">вкусно</b><i>·</i>tasty</span></span></p>
+              <p class="cl__cap" lang="ru">Грибы! И что ты из них готовишь?</p>
               <div class="cl__btns" aria-hidden="true">
                 <i class="cl__cc"><svg viewBox="0 0 24 24"><path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8.5a2.5 2.5 0 0 1-2.5 2.5h-7l-4.6 3.6c-.5.4-1.2 0-1.2-.6v-3H5A2.5 2.5 0 0 1 2.5 15V6.5A2.5 2.5 0 0 1 5 4z" fill="currentColor"/><path d="M6.5 9h11M6.5 12.5h7" stroke="#2a2724" stroke-width="1.7" stroke-linecap="round"/></svg></i>
                 <i class="cl__end"><svg viewBox="0 0 24 24"><path d="M12 9c3.3 0 6.5.9 8.6 2.6.6.5.8 1.3.5 2l-.9 2c-.3.7-1.1 1-1.8.8l-3-1c-.6-.2-1-.8-1-1.4v-1.6a13 13 0 0 0-4.8 0V14c0 .6-.4 1.2-1 1.4l-3 1c-.7.2-1.5-.1-1.8-.8l-.9-2c-.3-.7-.1-1.5.5-2C5.5 9.9 8.7 9 12 9z" fill="currentColor"/></svg></i>
                 <i><svg viewBox="0 0 24 24"><path d="M3.5 9.5h3.2L11.5 5v14l-4.8-4.5H3.5z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>
               </div>
             </div>
-            <div class="scr scr--ring" data-i="1">
-              <img src="screens/ringing.jpg?v=1" alt="An iPhone ringing: an incoming call from Rusty, with Decline and Accept." width="644" height="1400" loading="lazy">
+          </div></div>
+        </li>
+        <li class="ben glass reveal" style="--i:1">
+          <h3>Rusty calls you</h3>
+          <p>Pick a time, and your phone rings.</p>
+          <div class="shot ben__shot ben__shot--ring"><div class="shot__screen scrs">
+            <div class="scr is-on scr--ring">
+              <img src="screens/ringing.jpg?v=2" alt="An iPhone ringing: Anna is calling, with Decline and Accept." width="644" height="1400" loading="lazy">
             </div>
-            <div class="scr scr--act" data-i="2" role="img" aria-label="Rusty’s Activity page: December, the days with a call filling in green one after another, and the last calls with what each one added, like “+5 words”.">
+          </div></div>
+        </li>
+        <li class="ben glass reveal" style="--i:2">
+          <h3>See yourself improve</h3>
+          <p>Your words and level, call by call.</p>
+          <div class="shot ben__shot"><div class="shot__screen scrs" role="img" aria-label="Rusty’s Activity page in use: the days with a call are green. A tap on the level opens a ball that fills up, 38% of the skills, A2. A tap on a call opens it as a waveform, and a tap on a red part shows what to say next time.">
+            <div class="scr is-on scr--act">
+              <div class="ac__page">
+                <p class="ac__title">Activity</p>
+                <div class="ac__card">
+                  <p class="ac__seg"><span>Month</span><span>Year</span></p>
+                  <p class="ac__month">December 2026</p>
+                  <ol class="ac__days"><li class="is-gap"></li><li class="is-call">1</li><li class="is-call">2</li><li class="is-call">3</li><li class="is-call">4</li><li class="is-call">5</li><li class="is-call">6</li><li class="is-call">7</li><li class="is-call">8</li><li class="is-call">9</li><li class="is-call">10</li><li class="is-call">11</li><li class="is-miss">12</li><li class="is-miss">13</li><li class="is-miss">14</li><li class="is-call">15</li><li class="is-call">16</li><li class="is-call">17</li><li class="is-next">18</li><li class="is-next">19</li><li class="is-next">20</li><li class="is-next">21</li><li class="is-next">22</li><li class="is-next">23</li><li class="is-next">24</li><li class="is-next">25</li><li class="is-next">26</li><li class="is-next">27</li><li class="is-next">28</li><li class="is-next">29</li><li class="is-next">30</li><li class="is-next">31</li></ol>
+                </div>
+                <p class="ac__head ac__head--calls">Recent activity<span>See all</span></p>
+                <ul class="ac__calls">
+                  <li><b>DEC<span>17</span></b><p>8:24 minutes<em>+5 words</em></p></li>
+                  <li><b>DEC<span>16</span></b><p>6:09 minutes<span>+5 words</span></p></li>
+                  <li><b>DEC<span>15</span></b><p>6:55 minutes<span>+2 skills</span></p></li>
+                </ul>
+                <p class="ac__head ac__head--level">Level</p>
+                <div class="ac__tiles">
+                  <div class="ac__ball"><canvas></canvas><b>A2</b></div>
+                  <div class="ac__cloud"><b>30 skills</b></div>
+                </div>
+              </div>
+              <div class="ac__veil"><b>Activity</b></div>
               <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
               <span class="ac__back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <p class="ac__title">Activity</p>
-              <div class="ac__card">
-                <p class="ac__seg"><span>Month</span><span>Year</span></p>
-                <p class="ac__month">December 2026</p>
-                <ol class="ac__days"><li class="is-gap"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li class="is-miss"></li><li class="is-miss"></li><li class="is-miss"></li><li class="is-call"></li><li class="is-call"></li><li class="is-call"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-              </div>
-              <p class="ac__head ac__head--calls">Recent activity<span>See all</span></p>
-              <ul class="ac__calls">
-                <li><b>DEC<span>17</span></b><p>8:24 minutes<em>+5 words</em></p></li>
-                <li><b>DEC<span>16</span></b><p>6:09 minutes<span>+5 words</span></p></li>
-                <li><b>DEC<span>15</span></b><p>6:55 minutes<span>+2 skills</span></p></li>
-              </ul>
-              <p class="ac__head ac__head--level">Level</p>
-              <div class="ac__tiles">
-                <div class="ac__ball"><i></i></div>
-                <div class="ac__cloud"></div>
+            </div>
+            <div class="scr scr--level">
+              <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
+              <span class="ac__back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <p class="lv__title">A2</p>
+              <canvas class="lv__ball"></canvas>
+              <p class="lv__big"><b>38%</b> of the skills proven</p>
+              <div class="lv__bands"><p><b>A1</b><i><i style="--w:88%"></i></i><span>22 of 25</span></p><p><b>A2</b><i><i style="--w:31%"></i></i><span>8 of 26</span></p><p><b>B1</b><i><i style="--w:0%"></i></i><span>0 of 18</span></p><p><b>B2</b><i><i style="--w:0%"></i></i><span>0 of 10</span></p></div>
+            </div>
+            <div class="scr scr--one">
+              <div class="scr__bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 72 14"><path d="M1 10h3v3H1zM6 7.5h3V13H6zM11 5h3v8h-3zM16 2h3v11h-3z"/><path d="M33.5 12.6 31 10a3.6 3.6 0 0 1 5 0zM28.6 7.6l1.4 1.4a5 5 0 0 1 7 0l1.4-1.4a7 7 0 0 0-9.8 0zm-2.2-2.2 1.4 1.4a8.3 8.3 0 0 1 11.4 0l1.4-1.4a10.2 10.2 0 0 0-14.2 0z"/><rect x="46" y="2" width="21" height="11" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="48" y="4" width="17" height="7" rx="1.8"/><path d="M68.5 6v3a1.6 1.6 0 0 0 0-3z" opacity=".4"/></svg></div>
+              <span class="ac__back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div class="on__page">
+                <p class="on__title">Mushrooms and soup</p>
+                <p class="on__day">Today · 8:24 minutes</p>
+                <div class="on__card">
+                  <div class="on__wave"><span><i style="--h:0.7"></i><i style="--h:1"></i><i style="--h:0.4"></i></span><span><i style="--h:0.8"></i><i style="--h:0.8"></i><i style="--h:0.4"></i></span><span class="is-fix"><i style="--h:0.5"></i><i style="--h:0.6"></i><i style="--h:0.5"></i><i style="--h:0.7"></i></span><span><i style="--h:0.5"></i><i style="--h:0.4"></i><i style="--h:0.2"></i><i style="--h:0.7"></i><i style="--h:0.5"></i></span><span><i style="--h:0.5"></i><i style="--h:1"></i></span><span><i style="--h:0.7"></i><i style="--h:1"></i><i style="--h:0.4"></i></span><span><i style="--h:0.6"></i><i style="--h:0.7"></i><i style="--h:1"></i><i style="--h:0.6"></i><i style="--h:0.8"></i></span><span class="is-fix"><i style="--h:0.4"></i><i style="--h:0.55"></i></span><span><i style="--h:0.2"></i><i style="--h:0.7"></i><i style="--h:0.4"></i><i style="--h:0.9"></i></span><span><i style="--h:0.7"></i></span><span><i style="--h:0.5"></i><i style="--h:0.8"></i><i style="--h:0.8"></i></span><span><i style="--h:0.5"></i><i style="--h:0.7"></i><i style="--h:0.5"></i></span><span><i style="--h:0.3"></i><i style="--h:0.4"></i></span><span><i style="--h:0.7"></i></span></div>
+                  <div class="on__said"><div lang="ru"><p>Я был в лесу <em>с моя сестра</em>.</p><p><b>с моей сестрой</b><svg viewBox="0 0 24 24"><path d="M3.5 9.5h3.2L11.5 5v14l-4.800-4.500H3.500z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/><path d="M15 9a4.200 4.200 0 0 1 0 6M17.600 6.600a7.600 7.600 0 0 1 0 10.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></p></div></div>
+                </div>
+                <div class="on__card on__four"><p><b>All of it</b>understood</p><p><b>92%</b>in Russian</p><p><b>5 words</b>an answer</p><p><b>9 in 10</b>came out right</p></div>
+                <div class="on__card on__rows"><p><span>New words</span><em>5</em><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></p><p><span>Next time, say</span><em>2</em><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></p><p><span>Read the call</span><em></em><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+          </div></div>
+        </li>
+      </ul>
     </section>
 
-    <!-- How Rusty adapts to you, three ways: what it remembers, how fast it goes, what it talks about. Each is something
-         the app does: the life it keeps and asks about, the wishes it holds on to for later calls (and a step easier after a
-         hard one), and grammar practised through your own life. Only what you say and what Rusty learns from it; the phone shows the rest. -->
-    <section class="how" id="knows" aria-labelledby="knows-title">
-      <div class="how__copy">
-        <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
-        <fieldset class="pick reveal" style="--i:1">
-          <legend class="visually-hidden">What Rusty adapts</legend>
-          <label><input type="radio" name="trait" value="memory" checked><span>Memory</span></label>
-          <label><input type="radio" name="trait" value="pace"><span>Pace</span></label>
-          <label><input type="radio" name="trait" value="interests"><span>Interests</span></label>
-        </fieldset>
-        <div class="traits reveal" style="--i:2">
-          <div class="trait is-on" data-trait="memory">
-            <div class="say say--you"><span class="visually-hidden">You say: </span><p>My sister is getting married in June.</p></div>
-            <h3>Rusty now knows you have a sister.</h3>
-            <p>On Friday, it asks about the wedding.</p>
-          </div>
-          <div class="trait" data-trait="pace">
-            <div class="say say--you"><span class="visually-hidden">You say: </span><p>Not so fast, please.</p></div>
-            <h3>Rusty now knows to slow down.</h3>
-            <p>On your next call, too.</p>
-          </div>
-          <div class="trait" data-trait="interests">
-            <div class="say say--you"><span class="visually-hidden">You say: </span><p>On Sunday I’m playing padel.</p></div>
-            <h3>Rusty now knows you play padel.</h3>
-            <p>So you practise the past tense by talking about padel.</p>
-          </div>
-        </div>
-        <p class="how__on reveal" style="--i:3"><a href="how.html">See how it works</a></p>
-      </div>
-      <!-- The app's real screens, with an example learner -->
-      <div class="shot how__shot reveal reveal--scale" style="--i:1">
-        <div class="shot__screen">
-          <img class="is-on" data-trait="memory" src="screens/knows.jpg?v=1" alt="The app’s page with what Rusty knows about you: “Moving to Lisbon in March”, “Anna · sister, getting married in June”, and topics to avoid." width="644" height="1400" loading="lazy">
-          <img data-trait="pace" src="screens/pace.jpg?v=1" alt="Rusty during a call, with the question written on the screen: “Was machst du am Wochenende?”" width="644" height="1400" loading="lazy">
-          <img data-trait="interests" src="screens/interests.jpg?v=1" alt="Rusty during a call, with the word “gewonnen”, won." width="644" height="1400" loading="lazy">
-        </div>
-      </div>
-    </section>
+    <!-- Two cards side by side: the languages, and what Rusty remembers about you. -->
+    <div class="two">
 
-    <!-- Try Rusty (try.js), in one card that changes in place: the invitation (.langs__start), the flags (.langs__pick), and a
-         30-second live call in that language (.try). When there's no call left today, or the server can't be reached, the
-         card is just the flags, and they open the waiting list. The flags wave and say hello (script.js). To add a
-         language: copy an <li> and put its flag in art/ (plain paths, no transforms). -->
+    <!-- The languages, and Try Rusty (try.js) in the same card: a flag (.langs__pick) starts a 30-second live call in that
+         language (.try). When there's no call left today, or the server can't be reached, the flags open the waiting list.
+         The flags wave and say hello (script.js). To add a language: copy an <li> and put its flag in art/ (plain paths,
+         no transforms). -->
     <section class="langs" id="languages" aria-labelledby="langs-title">
-      <div class="langs__start" hidden>
-        <img src="rusty_appicon.png?v=2" alt="" width="104" height="104">
-        <h2>Try Rusty now.</h2>
-        <p>A <span class="nobr">30-second</span> call, right here. Mistakes welcome.</p>
-        <button class="btn btn--lg langs__go" type="button">Get started</button>
-      </div>
       <div class="langs__pick">
       <h2 id="langs-title" class="reveal">What do you want to speak?</h2>
       <ul class="langs__grid" data-stagger>
@@ -380,7 +357,8 @@
           <span class="lang__name"><span class="lang__roll"><span>French</span><span lang="fr" aria-hidden="true">Bonjour&#8239;!</span></span></span>
         </a></li>
       </ul>
-      <p class="langs__next reveal">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
+      <p class="langs__try">Tap one for a <span class="nobr">30-second</span> call, right here.</p>
+      <p class="langs__next">Waiting for another one? <a href="#waitlist" data-language="other">Ask for it</a></p>
       </div>
       <div class="try" hidden>
         <svg class="try__mouth" aria-hidden="true"></svg>
@@ -397,6 +375,21 @@
         <p class="visually-hidden" role="status"></p>
       </div>
     </section>
+
+    <!-- What Rusty remembers, and what it does with it. The app really keeps these; the learner is an example. -->
+    <section class="knows glass" id="knows" aria-labelledby="knows-title">
+      <h2 id="knows-title" class="reveal">Rusty gets to know you.</h2>
+      <ul class="knows__list" data-stagger>
+        <li>Moving to Lisbon in March</li>
+        <li>Your sister gets married in June</li>
+        <li>Padel on Sundays</li>
+        <li>A dog called Max</li>
+      </ul>
+      <div class="say reveal"><span class="visually-hidden">Rusty says: </span><p>So, how are the plans for your sister’s wedding?</p></div>
+      <p class="knows__on"><a href="how.html">See how it works</a></p>
+    </section>
+
+    </div>
 
     <!-- Who it's for: a half-circle scale you can slide along, A1 to B2 in green. Each level says something you could say by
          then, one small story that grows; below and above Rusty's range it says where to go instead (script.js). -->
@@ -660,10 +653,10 @@
     <a class="btn btn--small" href="#waitlist" tabindex="-1">Join the list</a>
   </div>
 
-  <script src="script.js?v=20270142"></script>
+  <script src="script.js?v=20270143"></script>
   <script src="mouth.js?v=20270125"></script>
-  <script src="try.js?v=20270128"></script>
-  <script src="phones.js?v=20270131"></script>
+  <script src="try.js?v=20270129"></script>
+  <script src="phones.js?v=20270133"></script>
   <script src="voices.js?v=20270125" defer></script>
 </body>
 </html>

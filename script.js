@@ -169,39 +169,6 @@
     frame();
   }
 
-  /* Features: one item open at a time, its photo on the right. Moves on by itself every
-     few seconds while on screen, until the visitor picks one. */
-  var fItems = document.querySelectorAll('.fi');
-  var fPics = document.querySelectorAll('.feats__media img');
-  /* how long each one stays: the call is a whole little conversation (phones.js) */
-  var fStay = [20400, 6000, 8000];
-  if (fItems.length) {
-    var fNow = 0, fTimer = null, fPicked = false, fSeen = false;
-    var showFeat = function (i) {
-      fNow = i;
-      fItems.forEach(function (li, k) {
-        li.classList.toggle('is-on', k === i);
-        li.querySelector('.fi__head').setAttribute('aria-expanded', k === i ? 'true' : 'false');
-      });
-      fPics.forEach(function (img) { img.classList.toggle('is-on', Number(img.getAttribute('data-i')) === i); });
-      if (window.RustyPhones) window.RustyPhones.show(i);
-    };
-    var stopFeat = function () { clearTimeout(fTimer); fTimer = null; };
-    var runFeat = function () {
-      if (fTimer || fPicked || reduce || !fSeen) return;
-      fTimer = setTimeout(function () { fTimer = null; showFeat((fNow + 1) % fItems.length); runFeat(); }, fStay[fNow] || 6000);
-    };
-    fItems.forEach(function (li, i) {
-      li.querySelector('.fi__head').addEventListener('click', function () { fPicked = true; stopFeat(); showFeat(i); });
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        fSeen = entries[0].isIntersecting;
-        if (fSeen) runFeat(); else stopFeat();
-      }, { threshold: 0.4 }).observe(document.querySelector('.feats'));
-    }
-  }
-
   /* Headlines on the home page: wrap each word so it can rise out of its line (styles.css, ".split").
      The headline keeps its full text as a label for screen readers. */
   function splitHeadline(h) {
@@ -623,19 +590,6 @@
   });
 })();
 
-/* How Rusty adapts: pick one, and its example and the phone change with it. */
-(function () {
-  var pick = document.querySelector('.pick');
-  if (!pick) return;
-  function show() {
-    var on = pick.querySelector('input:checked');
-    pick.style.setProperty('--at', Array.prototype.indexOf.call(pick.querySelectorAll('input'), on));
-    document.querySelectorAll('#knows [data-trait]').forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-trait') === on.value); });
-  }
-  pick.addEventListener('change', show);
-  show(); /* a browser going back keeps what was picked */
-})();
-
 /* Works with how you already learn: pick an app, and the two together open underneath. The same app again closes it. */
 (function () {
   var card = document.querySelector('.pairing');
@@ -763,11 +717,8 @@
         setTimeout(function () { l.classList.remove('is-hello'); }, after + 2000 + i * 750);
       });
     };
-    /* Behind the invitation of Try Rusty (try.js), they wait until it's their turn */
-    var card = list.closest('.langs');
-    if (card.matches('.is-try:not(.is-pick)')) card.querySelector('.langs__go').addEventListener('click', function () { greet(1100); }, { once: true });
-    else greet(1300);
-  }, { threshold: 0.7 });
+    greet(1300);
+  }, { threshold: 0.5 });
   hello.observe(list);
 })();
 
