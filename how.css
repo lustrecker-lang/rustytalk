@@ -216,7 +216,7 @@ html:not(.js) :is(.hops__plot, .hops__ask, .find__chart, .four, .maps, .life__ne
 .closer__time { grid-column: 1 / 3; padding: 10px clamp(18px, 2.6vw, 32px) 18px; }
 
 /* The levels and their sixteen stamps, on glass over a photo. A click on one says what you can do by then (#stamp). */
-.stamps { position: relative; display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.1fr); gap: clamp(12px, 1.6vw, 20px); width: calc(100% - 2 * clamp(10px, 2vw, 24px)); max-width: 1680px; margin: 0 auto var(--section); padding: clamp(10px, 3.4vw, 52px); border-radius: var(--radius); overflow: hidden; overflow: clip; color: #fff; background: #2a231c; }
+.stamps { position: relative; display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.1fr); gap: clamp(12px, 1.6vw, 20px); width: calc(100% - 2 * var(--edge)); max-width: var(--frame); margin: 0 auto var(--section); padding: clamp(10px, 3.4vw, 52px); border-radius: var(--radius); overflow: hidden; overflow: clip; color: #fff; background: #2a231c; }
 .stamps__media { position: absolute; inset: 0; }
 .stamps__media img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
 .stamps__media::after { content: ""; position: absolute; inset: 0; background: rgba(14, 10, 6, 0.16); }
