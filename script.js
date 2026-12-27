@@ -792,3 +792,65 @@
   }, { threshold: 0.6 });
   io.observe(dial);
 })();
+
+/* Rusty gets to know you (index.html, #knows): lines go out from the learner in the middle to what Rusty learned. One is
+   lit at a time, and underneath stands what Rusty makes of it. It moves on by itself while on screen, until one is picked. */
+(function () {
+  var web = document.querySelector('.web');
+  if (!web) return;
+  var you = web.querySelector('.web__you'), svg = web.querySelector('svg');
+  var picks = [].slice.call(web.querySelectorAll('button')), says = document.querySelectorAll('.web__says p');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg', now = 0, timer = 0, picked = false;
+  var lines = picks.map(function (_, i) {
+    var g = document.createElementNS(NS, 'g');
+    g.style.setProperty('--i', i);
+    g.innerHTML = '<path pathLength="1"/><path class="web__lit" pathLength="1"/><circle r="3.5"/>';
+    svg.appendChild(g);
+    return g;
+  });
+  /* Each line leaves the picture towards its own corner and arrives straight at its words: from the middle for the two
+     beside the picture, from below or above for the others */
+  var draw = function () {
+    var box = web.getBoundingClientRect(), W = web.clientWidth, H = web.clientHeight;
+    if (!W) return;
+    var cx = you.offsetLeft + you.offsetWidth / 2, cy = you.offsetTop + you.offsetHeight / 2, R = you.offsetWidth / 2 + 7;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    picks.forEach(function (b, i) {
+      var li = b.parentNode, side = i % 2 ? 1 : -1, row = Math.floor(i / 2) - 1;
+      var x, y, bend = Math.min(W * 0.1, 44);
+      if (row) { x = cx + side * W * 0.27; y = row < 0 ? li.offsetTop + li.offsetHeight + 9 : li.offsetTop - 9; }
+      else { x = side < 0 ? li.offsetLeft + li.offsetWidth + 9 : li.offsetLeft - 9; y = cy; }
+      var a = row ? Math.atan2(row, side) : (side > 0 ? 0 : Math.PI);
+      var sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R;
+      var d = 'M' + sx + ' ' + sy + 'C' + (sx + Math.cos(a) * bend * 0.6) + ' ' + (sy + Math.sin(a) * bend * 0.6) + ' ' + x + ' ' + (y - row * bend) + ' ' + x + ' ' + y;
+      lines[i].querySelectorAll('path').forEach(function (p) { p.setAttribute('d', d); });
+      lines[i].querySelector('circle').setAttribute('cx', x);
+      lines[i].querySelector('circle').setAttribute('cy', y);
+    });
+  };
+  var show = function (i) {
+    now = i;
+    picks.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+    lines.forEach(function (g, k) { g.classList.toggle('is-on', k === i); });
+    says.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+  };
+  /* round the picture, like a clock */
+  var ROUND = [0, 1, 3, 5, 4, 2];
+  var next = function () {
+    clearTimeout(timer);
+    if (picked || still) return;
+    timer = setTimeout(function () { show(ROUND[(ROUND.indexOf(now) + 1) % ROUND.length]); next(); }, 3800);
+  };
+  picks.forEach(function (b, i) { b.addEventListener('click', function () { picked = true; clearTimeout(timer); show(i); }); });
+  draw();
+  window.addEventListener('resize', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (still || !('IntersectionObserver' in window)) { web.classList.add('is-in'); show(0); return; }
+  new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) { clearTimeout(timer); return; }
+    draw();
+    if (!web.classList.contains('is-in')) { web.classList.add('is-in'); setTimeout(function () { if (!picked) show(0); next(); }, 1500); }
+    else next();
+  }, { threshold: 0.45 }).observe(web);
+})();
